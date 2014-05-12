@@ -328,3 +328,6 @@ When the gridis defined, it is possible to update it :
 
 ### Data transfer with SAMP
 TODO
+
+### Convert VOTable to JSON
+To make easier the interface with VO services, a converter is available by calling the following command: `mizar.convertVotable2Json(URL);`
