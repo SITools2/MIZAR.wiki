@@ -1,7 +1,7 @@
-## Overview
+## 1 - Overview
 MizarAPI is a sky visualization tool running in a browser and able to both embed Mizar in a web page and to handle it through its JavaScript API.
 
-## Embedding in a web page
+## 2 - Embedding in a web page
 
 ` <!-- you can skip the following line if your page already integrates the jQuery library --> `<br/>
 ` <script type="text/javascript" src="http://voparis-sitools.obspm.fr/sitools/app/api/v1/jquery-1.9.1.min.js" charset="utf-8"></script> ` <br/><br/>
@@ -13,11 +13,11 @@ MizarAPI is a sky visualization tool running in a browser and able to both embed
  &nbsp;&nbsp;   ` var mizar = new MizarApi('#mizarApi-div', navigation);` <br/>
 ` </script> `<br/>
 
-## JavaScript API
+## 3 - JavaScript API
 This JavaScript will let you to create your own instance of Mizar bound to a given div element of your web page. This API provides methods to interact in your web page with the navigation, data and services of MIZAR. A description of this API is available as below.
 
 
-### Create a Mizar instance
+### 3.1 - Create a Mizar instance
 Insert the embedding code in your web page. After calling the ` var navigation = {}; var mizar = new MizarApi('#mizarApi-div', navigation);`, <br/>the variable mizar is the reference to Mizar instance.<br/>
 <br/>
 The different options for navigation object are the following :
@@ -45,7 +45,7 @@ The different options for navigation object are the following :
 </tr>
 </table>
 
-### Set the GUI elements
+### 3.2 - Set the GUI elements
 When embedding Mizar in the web page, it is possible to set visible or not some GUI elements. In the following table, you will find the different method to call so that you can control wich element you want to make enable/disable.
 
 <table border="0">
@@ -78,19 +78,19 @@ When embedding Mizar in the web page, it is possible to set visible or not some 
 </tr>
 </table>
 
-### Point to a given location
+### 3.3 - Point to a given location
 To point a given location with Mizar, use the following method `moveTo(position)` where position can be expressed as:
 * coordinates in hms/dms in the reference frame : `mizar.moveTo("0:42:14.33 41:16:7.5")`
 * coordinates in degree in the reference frame : `mizar.moveTo("11.11 41.3")`
 * object name : `mizar.moveTo("m31")`
 
-### Get the current fov
+### 3.4 - Get the current fov
 `mizar.getCurrentFov();`
 
-### Move to a FOV level
+### 3.5 - Move to a FOV level
 To set the FOV level with Mizar, use the following method `moveFovTo(fovNumber)` where fovNumber can be expressed in the following range : 0 < number < 180
 
-### Set a predefined background survey
+### 3.6 - Set a predefined background survey
 To set a background survey with Mizar, use the following method `setBackgroundSurvey(name)` where name can be : 
 * WISE RGB 
 * SpitzerI1I2I4color  
@@ -113,7 +113,7 @@ To set a background survey with Mizar, use the following method `setBackgroundSu
 * Ka DR4-33GHz-9.1mm
 * K DR4-23Ghz-13mm 
 
-### Set a custom background survey
+### 3.7 - Set a custom background survey
 To set a custom background survey, use the following command `setCustomBackgroundSurvey(ID, URL, coordinateSystem, options)` where the ID is the unique identifier of a layer, URL is the URL of the HIPS (Healpix images) and coordinateSystem is either EQ (Equatorial J2000) or GAL (Galactic). The options are described as below : 
 <table>
 <tr>
@@ -139,13 +139,13 @@ To set a custom background survey, use the following command `setCustomBackgroun
 </tr>
 </table>
 
-### Add a layer
+### 3.8 - Add a layer
 Three types of layers are available with Mizar : 
 * openSearch layer : Must be used if you want to display overlays with a number of records > 1000. The openSearch layer allows to clients to search data on the server according to Healpix and order number. 
 * geoJson layer : Must be used if you want to load the whole file in memory to display overlay.
 * HIPS layer : Must be used to display only images
 
-#### openSearch layer
+#### 3.8.1 - openSearch layer
 To add an opensearch Layer, use the following command: <br/>
 `var myOpenSearchLayer = new MizarApi.openSearchLayer(ID, URL, options)`<br/>
 `mizar.addLayer(myOpenSearchLayer)`<br/>
@@ -190,15 +190,7 @@ where the available options are the following:
 </tr>
 </table>
 
-When the layer is defined, it is possible to update it : 
-* the opacity `myOpenSearchLayer.setOpacity(20)`
-* the visibility of the layer `myOpenSearchLayer.setVisible(false)`
-
-In addition, it is also possible to know if a MOC exists and to display it:<br/>
-`var mocIsDefined = myOpenSearchLayer.hasMoc();` <br/>
-`myOpenSearchLayer.setMocVisible(true);`
-
-#### geoJson layer
+#### 3.8.2 - geoJson layer
 To add a geoJson Layer, use the following command: <br/>
 `var myOpenSearchLayer = new MizarApi.geoJsonLayer(ID, URL, options)`<br/>
 `mizar.addLayer(myOpenSearchLayer)`<br/>
@@ -237,12 +229,7 @@ where the available options are the following:
 </tr>
 </table>
 
-When the layer is defined, it is possible to update it : 
-* the opacity `myOpenSearchLayer.setOpacity(20)`
-* the visibility of the layer `myOpenSearchLayer.setVisible(false)`
-
-
-#### HIPS layer
+#### 3.8.3 - HIPS layer
 To add a HIPS Layer, use the following command: <br/>
 `var myOpenSearchLayer = new MizarApi.HIPSLayer(ID, URL, options)`<br/>
 `mizar.addLayer(myOpenSearchLayer)`<br/>
@@ -284,17 +271,7 @@ where the available options are the following:
 </tr>
 </table>
 
-When the layer is defined, it is possible to update : 
-* the opacity `myOpenSearchLayer.setOpacity(20)`
-* the visibility of the layer `myOpenSearchLayer.setVisible(false)`
-
-### Remove a record from a layer
-To remove a record from a layer, use the following method: `myOpenSearchLayer.removeRecord(IDRecord)`
-
-### Remove a layer
-To remove a layer, use the following method: `mizar.removeLayer(IDLayer)`
-
-### Add grid information
+### 3.9 - Add grid information
 In addition to data, adaptative grid information can be displayed as below: <br/>
 `var grid = new MizarApi.Grid(ID, coordinateSystem, options);`<br/>
 `mizar.addGrid(grid);`<br/>
@@ -326,74 +303,76 @@ where coordinateSystel is either EQ or GAL. The options are described in the fol
 </tr>
 </table>
 
-When the gridis defined, it is possible to update it : 
-* the opacity `grid.setOpacity(20)`
-* the visibility of the layer `grid.setVisible(false)`
+### 3.10 - Remove a record from a layer
+To remove a record from a layer, use the following method: `mizar.removeRecord(urn)`
 
+### 3.11 - Remove a layer
+To remove a layer, use the following method: `mizar.removeLayer(IDLayer)`
 
-### Data transfer with SAMP
+### 3.12 - Data transfer with SAMP
 TODO
 
-### Convert VOTable to JSON
+### 3.13 - Convert VOTable to JSON
 To make easier the interface with VO services, a converter is available by calling the following command: `mizar.convertVotable2Json(URL);`
 
-### Get all ID Records
+### 3.14 - Get all ID Records
 To get all ID layers, use the following method : `mizar.getLayersID();`
 
-### Get a Layer
-`mizar.getLayer(layerID)`
+### 3.15 - Get all ID from a layer
+To get all ID from a layer, use the following method : `mizar.getRecordsID(layerID)`
 
-### Get all ID from a layer
-To get all ID from a layer, use the following method : `mizar.getLayer(layerID).getIDRecords()`
-
-### Highlight a shape
+### 3.16 - Highlight a shape
 This feature allows to hightlight a shape (point or polygon) by calling the following method `mizar.setHighLight(idList)` where is idLidt is an array of ID. Each ID is an URL composed as it : `urn:<layerName>:<recordID>`.
 
-### Get metadata from an ID
+### 3.17 - Get metadata from an ID
 `mizar.getMetadata(urn)`
 
-### Handle opacity
+### 3.18 - Handle opacity
 `mizar.setOpacity(layerID, boolean)`
 
-### Handle visibility
-`mizar.setVisibility(layerID, boolean)`
+### 3.19 - Handle visibility
+`mizar.setVisible(layerID, boolean)`
 
-### Search among visible layers and the current viewport
-`mizar.search()`
+### 3.20 - Handle visibility and its coverage for an existing MOC
+`var mocIsDefined = mizar.hasMoc(layerID)` <br/>
+`if (mocIsDefined) { mizar.setMocVisible(layerId, boolean); var coverageValue = mizar.getCoverage(); }`
 
-### Handling rendering
+### 3.21 - xmatch MOC and make it visible
+`var coverageValue = mizar.xmatch(layerIDArray);`
+`mizar.setXmatchVisible(boolean);`
+
+### 3.23 - Handling rendering
 `mizar.getRenderingStatus()` returns "finished" when the rendering is over
 
-## Usage scenario
-#### Init mizar
+## 4 - Usage scenario
+### 4.1 - Init mizar
 ` var navigation = {};`<br/>
 ` var mizar = new MizarApi('#mizarApi-div', navigation);`
-#### Define a background
+### 4.2 - Define a background
 ` var status = mizar.setBackgroundSurvey("IRIS");`
-#### Define layers
+### 4.3 - Define layers
 ` var myOpenSearchLayer = new MizarApi.openSearchLayer("myLayerID-0","https://example.com/test",{})`<br/>
 ` status = mizar.addLayer(myOpenSearchLayer );`
-#### Move to m31
+### 4.4 - Move to m31
 ` mizar.moveTo("m31");`<br/>
 ` while (mizar.getRenderingStatus()!="finished") {` Rendering background, layer and nameResolver - Warning : Handling Error <br/>
     `sleep(60);` <br/>
 ` }`
-#### Ajust FOV
+### 4.5 - Ajust FOV
 ` var fov = mizar.getCurrentFov();`<br/>
 ` if (fov < 20) { mizar.moveFovTo(20)} `
-#### Search on defined layers in the current viewport
-` mizar.search();` <br/>
+### 4.6 -  Search on defined layers in the current viewport
 ` while (mizar.getRenderingStatus() != "finished") {`<br/>
 &nbsp;    `sleep(60);` <br/>
 ` }` 
-#### Get the current layers and properties and change them
+### 4.7 - Get the current layers and properties and change them
 ` mizar.setVisibility("myLayerID-0",false);`<br/>
 ` var layers = mizar.getLayers();`<br/>
 ` for(var layer in layers) {`<br/>
-&nbsp;`    var booleanVisible = mizar.getVisibility(LayerID);`<br/>
+&nbsp;`    var booleanVisible = mizar.getVisible(LayerID);`<br/>
 &nbsp;`    var opacity mizar.getOpacity(LayerID);`<br/>
 &nbsp;`    if (layer.getID() == "myLayerID-0") {`<br/>
-&nbsp;&nbsp;`       mizar.setVisibility(layer.getID(), true);`<br/>
+&nbsp;&nbsp;`       mizar.setVisible(layer.getID(), true);`<br/>
 &nbsp;&nbsp;`       mizar.setOpacity(layer.getID(),60);`<br/>
 &nbsp;`    }`<br/>
 ` }`<br/>
@@ -401,7 +380,7 @@ This feature allows to hightlight a shape (point or polygon) by calling the foll
 &nbsp;    `sleep(60);` <br/>
 ` }` <br/>
 ` sleep(60);`<br/>`
-#### Browse metadata for a specific layer and highlight them for each record
+### 4.8 - Browse metadata for a specific layer and highlight them for each record
 ` var metadataList = mizar.getMetadata("myLayerID-0");`<br/>
 ` for(var metadata in metadataList["features"] ) {`<br/>
 &nbsp;`    var identifier = metadata["properties"]["identifier"];`<br/>
