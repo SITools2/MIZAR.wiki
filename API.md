@@ -187,7 +187,7 @@ where the available options are the following:
 </tr>
 </table>
 
-When the layer is defined, it is possible to update : 
+When the layer is defined, it is possible to update it : 
 * the opacity `myOpenSearchLayer.setOpacity(20)`
 * the visibility of the layer `myOpenSearchLayer.setVisible(false)`
 
@@ -234,7 +234,7 @@ where the available options are the following:
 </tr>
 </table>
 
-When the layer is defined, it is possible to update : 
+When the layer is defined, it is possible to update it : 
 * the opacity `myOpenSearchLayer.setOpacity(20)`
 * the visibility of the layer `myOpenSearchLayer.setVisible(false)`
 
@@ -288,6 +288,42 @@ When the layer is defined, it is possible to update :
 
 ### Remove a layer
 To remove a layer, use the following method: `mizar.removeLayer(myOpenSearchLayer)`
+
+### Add grid information
+In addition to data, adaptative grid information can be displayed as below: <br/>
+`var grid = new MizarApi.Grid(coordinateSystem, options);`<br/>
+`mizar.addGrid(grid);`<br/>
+where coordinateSystel is either EQ or GAL. The options are described in the following table:
+<table border="0">
+<tr>
+<th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
+</tr>
+<tr>
+<td>category</td><td>Category where the grid is grouped</td><td>A string</td><td>&nbsp;</td>
+</tr>
+<tr>
+<td>name</td><td>Name of the grid</td><td>A string</td><td>&nbsp;</td>
+</tr>
+<tr>
+<td>visible</td><td>Set to true when the grid must be visible</td><td>Either true or false</td><td>true</td>
+</tr>
+<tr>
+<td>color</td><td>Set the color of the grid</td><td>a color</td><td>white</td>
+</tr>
+<tr>
+<td>latFormat</td><td>Type of format for displaying the latitude</td><td>Either DMS or Deg</td><td>Deg</td>
+</tr>
+<tr>
+<td>longFormat</td><td>Type of format for displaying the lonfitude</td><td>Either HMS or Deg</td><td>Deg</td>
+</tr>
+<tr>
+<td>opacity</td><td>Opacity of the grid</td><td>0 <= opacity <= 100</td><td>100</td>
+</tr>
+</table>
+
+When the gridis defined, it is possible to update it : 
+* the opacity `grid.setOpacity(20)`
+* the visibility of the layer `grid.setVisible(false)`
 
 
 ### Data transfer with SAMP
