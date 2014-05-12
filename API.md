@@ -290,5 +290,5 @@ When the layer is defined, it is possible to update :
 To remove a layer, use the following method: `mizar.removeLayer(myOpenSearchLayer)`
 
 
-### Transfer data with SAMP
+### Data transfer with SAMP
 TODO
