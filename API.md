@@ -84,6 +84,9 @@ To point a given location with Mizar, use the following method `moveTo(position)
 * coordinates in degree in the reference frame : `mizar.moveTo("11.11 41.3")`
 * object name : `mizar.moveTo("m31")`
 
+### Get the current fov
+`mizar.getCurrentFov();`
+
 ### Move to a FOV level
 To set the FOV level with Mizar, use the following method `moveFovTo(fovNumber)` where fovNumber can be expressed in the following range : 0 < number < 180
 
@@ -111,7 +114,7 @@ To set a background survey with Mizar, use the following method `setBackgroundSu
 * K DR4-23Ghz-13mm 
 
 ### Set a custom background survey
-To set a custom background survey, use the following command `setCustomBackgroundSurvey(URL, coordinateSystem, options)` wherethe URL is the URL of the HIPS (Healpix images) and coordinateSystem is either EQ (Equatorial J2000) or GAL (Galactic). The options are described as below : 
+To set a custom background survey, use the following command `setCustomBackgroundSurvey(ID, URL, coordinateSystem, options)` where the ID is the unique identifier of a layer, URL is the URL of the HIPS (Healpix images) and coordinateSystem is either EQ (Equatorial J2000) or GAL (Galactic). The options are described as below : 
 <table>
 <tr>
 <th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
@@ -144,7 +147,7 @@ Three types of layers are available with Mizar :
 
 #### openSearch layer
 To add an opensearch Layer, use the following command: <br/>
-`var myOpenSearchLayer = new MizarApi.openSearchLayer(URL, options)`<br/>
+`var myOpenSearchLayer = new MizarApi.openSearchLayer(ID, URL, options)`<br/>
 `mizar.addLayer(myOpenSearchLayer)`<br/>
 where the available options are the following:
 <table border="0">
@@ -197,7 +200,7 @@ In addition, it is also possible to know if a MOC exists and to display it:<br/>
 
 #### geoJson layer
 To add a geoJson Layer, use the following command: <br/>
-`var myOpenSearchLayer = new MizarApi.geoJsonLayer(URL, options)`<br/>
+`var myOpenSearchLayer = new MizarApi.geoJsonLayer(ID, URL, options)`<br/>
 `mizar.addLayer(myOpenSearchLayer)`<br/>
 where the available options are the following:
 <table border="0">
@@ -241,7 +244,7 @@ When the layer is defined, it is possible to update it :
 
 #### HIPS layer
 To add a HIPS Layer, use the following command: <br/>
-`var myOpenSearchLayer = new MizarApi.HIPSLayer(URL, options)`<br/>
+`var myOpenSearchLayer = new MizarApi.HIPSLayer(ID, URL, options)`<br/>
 `mizar.addLayer(myOpenSearchLayer)`<br/>
 where the available options are the following:
 <table border="0">
@@ -285,13 +288,15 @@ When the layer is defined, it is possible to update :
 * the opacity `myOpenSearchLayer.setOpacity(20)`
 * the visibility of the layer `myOpenSearchLayer.setVisible(false)`
 
+### Remove a record from a layer
+To remove a record from a layer, use the following method: `myOpenSearchLayer.removeRecord(IDRecord)`
 
 ### Remove a layer
-To remove a layer, use the following method: `mizar.removeLayer(myOpenSearchLayer)`
+To remove a layer, use the following method: `mizar.removeLayer(IDLayer)`
 
 ### Add grid information
 In addition to data, adaptative grid information can be displayed as below: <br/>
-`var grid = new MizarApi.Grid(coordinateSystem, options);`<br/>
+`var grid = new MizarApi.Grid(ID, coordinateSystem, options);`<br/>
 `mizar.addGrid(grid);`<br/>
 where coordinateSystel is either EQ or GAL. The options are described in the following table:
 <table border="0">
@@ -331,3 +336,73 @@ TODO
 
 ### Convert VOTable to JSON
 To make easier the interface with VO services, a converter is available by calling the following command: `mizar.convertVotable2Json(URL);`
+
+### Get all ID Records
+To get all ID layers, use the following method : `mizar.getLayersID();`
+
+### Get a Layer
+`mizar.getLayer(layerID)`
+
+### Get all ID from a layer
+To get all ID from a layer, use the following method : `mizar.getLayer(layerID).getIDRecords()`
+
+### Highlight a shape
+This feature allows to hightlight a shape (point or polygon) by calling the following method `mizar.setHighLight(idList)` where is idLidt is an array of ID. Each ID is an URL composed as it : `urn:<layerName>:<recordID>`.
+
+### Get metadata from an ID
+`mizar.getMetadata(urn)`
+
+### Handle opacity
+`mizar.setOpacity(layerID, boolean)`
+
+### Handle visibility
+`mizar.setVisibility(layerID, boolean)`
+
+### Search among visible layers and the current viewport
+`mizar.search()`
+
+## Usage scenario
+#### Init mizar
+` var navigation = new Array();`<br/>
+` var mizar = new MizarApi('#mizarApi-div', navigation);`
+#### Define a background
+` var status = mizar.setBackgroundSurvey("IRIS");`
+#### Define layers
+` var myOpenSearchLayer = new MizarApi.openSearchLayer("myLayerID-0","https://example.com/test","{}")`<br/>
+` status = mizar.addLayer(myOpenSearchLayer );`
+#### Move to m31
+` mizar.moveTo("m31");`<br/>
+` while (mizar.getRenderingStatus()!="finished") {` Rendering background, layer and nameResolver - Warning : Handling Error <br/>
+    `sleep(60);` <br/>
+` }`
+#### Ajust FOV
+` var fov = mizar.getCurrentFov();`<br/>
+` if (fov < 20) { mizar.moveFovTo(20)} `
+#### Search on defined layers in the current viewport
+` mizar.search();` <br/>
+` while (mizar.getRenderingStatus() != "finished") {`<br/>
+&nbsp;    `sleep(60);` <br/>
+` }` 
+#### Get the current layers and properties and change them
+` mizar.setVisibility("myLayerID-0",false);`<br/>
+` var layers = mizar.getLayers();`<br/>
+` for(var layer in layers) {`<br/>
+&nbsp;`    var booleanVisible = mizar.getVisibility(LayerID);`<br/>
+&nbsp;`    var opacity mizar.getOpacity(LayerID);`<br/>
+&nbsp;`    if (layer.getID() == "myLayerID-0") {`<br/>
+&nbsp;&nbsp;`       mizar.setVisibility(layer.getID(), true);`<br/>
+&nbsp;&nbsp;`       mizar.setOpacity(layer.getID(),60);`<br/>
+&nbsp;`    }`<br/>
+` }`<br/>
+` while (mizar.getRenderingStatus() != "finished") {`<br/>
+&nbsp;    `sleep(60);` <br/>
+` }` <br/>
+` sleep(60);`<br/>`
+#### Browse metadata for a specific layer and highlight them for each record
+` var metadataList = mizar.getMetadata("myLayerID-0");`<br/>
+` for(var metadata in metadataList["features"] ) {`<br/>
+&nbsp;`    var identifier = metadata["properties"]["identifier"];`<br/>
+&nbsp;`    sleep(10);`<br/>
+&nbsp;`    mizar.setHighLight(["myLayerID-0:"+identifier]);`<br/>
+` }`<br/>
+
