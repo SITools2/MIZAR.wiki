@@ -9,7 +9,7 @@ MizarAPI is a sky visualization tool running in a browser and able to both embed
 ` <div id="mizarApi-div" style="width:400px;height:400px;"></div>` <br/>
 ` <script type="text/javascript" src="http://voparis-sitools.obspm.fr/app/api/v1/mizarApi.min.js" charset="utf-8"></script>` <br/>
 ` <script type="text/javascript">` <br/>
- &nbsp;&nbsp;   ` var navigation = new Array(); `<br/>
+ &nbsp;&nbsp;   ` var navigation = {}; `<br/>
  &nbsp;&nbsp;   ` var mizar = new MizarApi('#mizarApi-div', navigation);` <br/>
 ` </script> `<br/>
 
@@ -18,7 +18,7 @@ This JavaScript will let you to create your own instance of Mizar bound to a giv
 
 
 ### Create a Mizar instance
-Insert the embedding code in your web page. After calling the ` var navigation = new Array(); var mizar = new MizarApi('#mizarApi-div', navigation);`, <br/>the variable mizar is the reference to Mizar instance.<br/>
+Insert the embedding code in your web page. After calling the ` var navigation = {}; var mizar = new MizarApi('#mizarApi-div', navigation);`, <br/>the variable mizar is the reference to Mizar instance.<br/>
 <br/>
 The different options for navigation object are the following :
 <table border="0">
@@ -361,14 +361,17 @@ This feature allows to hightlight a shape (point or polygon) by calling the foll
 ### Search among visible layers and the current viewport
 `mizar.search()`
 
+### Handling rendering
+`mizar.getRenderingStatus()` returns "finished" when the rendering is over
+
 ## Usage scenario
 #### Init mizar
-` var navigation = new Array();`<br/>
+` var navigation = {};`<br/>
 ` var mizar = new MizarApi('#mizarApi-div', navigation);`
 #### Define a background
 ` var status = mizar.setBackgroundSurvey("IRIS");`
 #### Define layers
-` var myOpenSearchLayer = new MizarApi.openSearchLayer("myLayerID-0","https://example.com/test","{}")`<br/>
+` var myOpenSearchLayer = new MizarApi.openSearchLayer("myLayerID-0","https://example.com/test",{})`<br/>
 ` status = mizar.addLayer(myOpenSearchLayer );`
 #### Move to m31
 ` mizar.moveTo("m31");`<br/>
@@ -405,4 +408,3 @@ This feature allows to hightlight a shape (point or polygon) by calling the foll
 &nbsp;`    sleep(10);`<br/>
 &nbsp;`    mizar.setHighLight(["myLayerID-0:"+identifier]);`<br/>
 ` }`<br/>
-
