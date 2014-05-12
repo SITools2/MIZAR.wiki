@@ -90,60 +90,12 @@ To point a given location with Mizar, use the following method `moveTo(position)
 ### 3.5 - Move to a FOV level
 To set the FOV level with Mizar, use the following method `moveFovTo(fovNumber)` where fovNumber can be expressed in the following range : 0 < number < 180
 
-### 3.6 - Set a predefined background survey
-To set a background survey with Mizar, use the following method `setBackgroundSurvey(name)` where name can be : 
-* WISE RGB 
-* SpitzerI1I2I4color  
-* IRIS
-* 2MASS
-* RASS
-* NVSS
-* DSS
-* SDSS
-* PlanckCMB
-* Planck-HFI-857
-* Planck-HFI-545
-* Planck-HFI-353
-* Planck-HFI-217
-* Planck-HFI-143
-* Planck-HFI-100
-* W DR4-94GHz-3.2mm
-* V DR4-61GHz-4.9mm
-* Q DR4-41GHz-7.3mm
-* Ka DR4-33GHz-9.1mm
-* K DR4-23Ghz-13mm 
-
-### 3.7 - Set a custom background survey
-To set a custom background survey, use the following command `setCustomBackgroundSurvey(ID, URL, coordinateSystem, options)` where the ID is the unique identifier of a layer, URL is the URL of the HIPS (Healpix images) and coordinateSystem is either EQ (Equatorial J2000) or GAL (Galactic). The options are described as below : 
-<table>
-<tr>
-<th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
-</tr>
-<tr>
-<td>name</td><td>Name of the layer, which can be displayed</td><td>A short string</td><td>&nbsp;</td>
-</tr>
-<tr>
-<td>description</td><td>Description of the layer, which can be displayed</td><td>A long string</td><td>&nbsp;</td>
-</tr>
-<tr>
-<td>attribution</td><td>Attribution of the layer, which is displayed</td><td>A HTML string</td><td>&nbsp;</td>
-</tr>
-<tr>
-<td>numberOfLevels</td><td>Nnumber of levels of HIPS</td><td>A numerical value >= 3 </td><td>5</td>
-</tr>
-<tr>
-<td>dataType</td><td>HIPS dataType</td><td>Either jpg or png</td><td>jpg</td>
-</tr>
-<tr>
-<td>fitsSupported</td><td>Set to true when FITS is available in HIPS. This allows to load the FITS in a histogram and to change the cut</td><td>Either true or false</td><td>false</td>
-</tr>
-</table>
-
-### 3.8 - Add a layer
-Three types of layers are available with Mizar : 
+### 3.6 - Add a layer
+four types of layers are available with Mizar : 
 * openSearch layer : Must be used if you want to display overlays with a number of records > 1000. The openSearch layer allows to clients to search data on the server according to Healpix and order number. 
 * geoJson layer : Must be used if you want to load the whole file in memory to display overlay.
 * HIPS layer : Must be used to display only images
+* background layer based on HIPS
 
 #### 3.8.1 - openSearch layer
 To add an opensearch Layer, use the following command: <br/>
@@ -271,6 +223,89 @@ where the available options are the following:
 </tr>
 </table>
 
+### 3.8.4 - Set a predefined background survey
+To set a background survey with Mizar, use the following method `setBackgroundSurvey(name)` where name can be : 
+* WISE RGB 
+* SpitzerI1I2I4color  
+* IRIS
+* 2MASS
+* RASS
+* NVSS
+* DSS
+* SDSS
+* PlanckCMB
+* Planck-HFI-857
+* Planck-HFI-545
+* Planck-HFI-353
+* Planck-HFI-217
+* Planck-HFI-143
+* Planck-HFI-100
+* W DR4-94GHz-3.2mm
+* V DR4-61GHz-4.9mm
+* Q DR4-41GHz-7.3mm
+* Ka DR4-33GHz-9.1mm
+* K DR4-23Ghz-13mm 
+
+### 3.8.5 - Set a custom background survey
+To set a custom background survey, use the following command `setCustomBackgroundSurvey(ID, URL, coordinateSystem, options)` where the ID is the unique identifier of a layer, URL is the URL of the HIPS (Healpix images) and coordinateSystem is either EQ (Equatorial J2000) or GAL (Galactic). The options are described as below : 
+<table>
+<tr>
+<th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
+</tr>
+<tr>
+<td>name</td><td>Name of the layer, which can be displayed</td><td>A short string</td><td>&nbsp;</td>
+</tr>
+<tr>
+<td>description</td><td>Description of the layer, which can be displayed</td><td>A long string</td><td>&nbsp;</td>
+</tr>
+<tr>
+<td>attribution</td><td>Attribution of the layer, which is displayed</td><td>A HTML string</td><td>&nbsp;</td>
+</tr>
+<tr>
+<td>numberOfLevels</td><td>Nnumber of levels of HIPS</td><td>A numerical value >= 3 </td><td>5</td>
+</tr>
+<tr>
+<td>dataType</td><td>HIPS dataType</td><td>Either jpg or png</td><td>jpg</td>
+</tr>
+<tr>
+<td>fitsSupported</td><td>Set to true when FITS is available in HIPS. This allows to load the FITS in a histogram and to change the cut</td><td>Either true or false</td><td>false</td>
+</tr>
+</table>
+
+### 3.8.6 Operations on layers
+
+#### 3.8.6.1 - Get all ID layers
+To get all ID layers, use the following method : `mizar.getLayersID();`
+
+#### 3.8.6.2 - Get all ID from a layer
+To get all ID from a layer, use the following method : `mizar.getRecordsID(layerID)`
+
+#### 3.8.6.3 - Remove a layer
+To remove a layer, use the following method: `mizar.removeLayer(IDLayer)`
+
+#### 3.8.6.4 - Remove a record from a layer
+To remove a record from a layer, use the following method: `mizar.removeRecord(urn)`
+
+#### 3.8.6.5 - Get metadata from an ID
+`mizar.getMetadata(urn)`
+
+#### 3.8.6.6 - Handle opacity
+`mizar.setOpacity(layerID, boolean)`
+
+#### 3.8.6.7 - Handle visibility
+`mizar.setVisible(layerID, boolean)`
+
+#### 3.8.6.8 - Highlight a shape
+This feature allows to hightlight a shape (point or polygon) by calling the following method `mizar.setHighLight(urnList)` where is urnList is an array of URN. Each URN is formed as it : `urn:<layerName>:<recordID>`.
+
+#### 3.8.6.9 - Handle visibility and its coverage for an existing MOC
+`var mocIsDefined = mizar.hasMoc(layerID)` <br/>
+`if (mocIsDefined) { mizar.setMocVisible(layerId, boolean); var coverageValue = mizar.getCoverage(); }`
+
+#### 3.8.6.10 - xmatch MOC and make it visible
+`var coverageValue = mizar.xmatch(layerIDArray);`
+`mizar.setXmatchVisible(boolean);`
+
 ### 3.9 - Add grid information
 In addition to data, adaptative grid information can be displayed as below: <br/>
 `var grid = new MizarApi.Grid(ID, coordinateSystem, options);`<br/>
@@ -303,45 +338,14 @@ where coordinateSystel is either EQ or GAL. The options are described in the fol
 </tr>
 </table>
 
-### 3.10 - Remove a record from a layer
-To remove a record from a layer, use the following method: `mizar.removeRecord(urn)`
-
-### 3.11 - Remove a layer
-To remove a layer, use the following method: `mizar.removeLayer(IDLayer)`
-
-### 3.12 - Data transfer with SAMP
+### 3.10 - Data transfer with SAMP
 TODO
 
-### 3.13 - Convert VOTable to JSON
+### 3.11 - Convert VOTable to JSON
 To make easier the interface with VO services, a converter is available by calling the following command: `mizar.convertVotable2Json(URL);`
 
-### 3.14 - Get all ID Records
-To get all ID layers, use the following method : `mizar.getLayersID();`
-
-### 3.15 - Get all ID from a layer
-To get all ID from a layer, use the following method : `mizar.getRecordsID(layerID)`
-
-### 3.16 - Highlight a shape
-This feature allows to hightlight a shape (point or polygon) by calling the following method `mizar.setHighLight(idList)` where is idLidt is an array of ID. Each ID is an URL composed as it : `urn:<layerName>:<recordID>`.
-
-### 3.17 - Get metadata from an ID
-`mizar.getMetadata(urn)`
-
-### 3.18 - Handle opacity
-`mizar.setOpacity(layerID, boolean)`
-
-### 3.19 - Handle visibility
-`mizar.setVisible(layerID, boolean)`
-
-### 3.20 - Handle visibility and its coverage for an existing MOC
-`var mocIsDefined = mizar.hasMoc(layerID)` <br/>
-`if (mocIsDefined) { mizar.setMocVisible(layerId, boolean); var coverageValue = mizar.getCoverage(); }`
-
-### 3.21 - xmatch MOC and make it visible
-`var coverageValue = mizar.xmatch(layerIDArray);`
-`mizar.setXmatchVisible(boolean);`
-
-### 3.23 - Handling rendering
+### 3.12 - Handling rendering
+This methods allows the user to know that the rendering of layers is over. The rendering concerns the layers and the movoTo method.<br/>
 `mizar.getRenderingStatus()` returns "finished" when the rendering is over
 
 ## 4 - Usage scenario
