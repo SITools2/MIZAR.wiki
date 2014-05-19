@@ -101,11 +101,6 @@ To set the FOV level with Mizar, use the following method `setZoom(fovInDegrees)
 * TODO : Explain better the difference between openSearch and geoJson. Do you
 mean that geoJson should be used with number of objects less than
 1000?
-* TODO : Explain here what is the selection of background HIPS layers and
-what's the difference between #3 and #4.
-* TODO : You name 4 possible layer types whereas below you give 5 (the fifth is
-custom background which is technically same as background probably,
-but fix anyway).
 
 five types of layers are available with Mizar : 
 * openSearch layer : Must be used if you want to display overlays with a number of records > 1000. The openSearch layer allows clients to search data on the server according to Healpix and order number. 
