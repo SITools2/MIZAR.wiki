@@ -107,11 +107,12 @@ what's the difference between #3 and #4.
 custom background which is technically same as background probably,
 but fix anyway).
 
-four types of layers are available with Mizar : 
+five types of layers are available with Mizar : 
 * openSearch layer : Must be used if you want to display overlays with a number of records > 1000. The openSearch layer allows clients to search data on the server according to Healpix and order number. 
 * geoJson layer : Must be used if you want to load the whole file in memory to display overlay.
 * HIPS layer : Must be used to display only images
 * background layer based on HIPS
+* grid coordinates
 
 #### 3.6.1 - openSearch layer
 To add an opensearch Layer, use the following command:
@@ -153,7 +154,7 @@ where the available options are the following:
 <td>moc</td><td>The MOC URL</td><td>an URL</td><td>&nbsp;</td>
 </tr>
 <tr>
-<td>opacity</td><td>The layer opacity</td><td>0 <= opacity <= 100 </td><td>100</td>
+<td>opacity</td><td>The layer opacity</td><td>A decimal in [0, 1] </td><td>1</td>
 </tr>
 <tr>
 <td>availableServices</td><td>Set the services that can applied on the layer</td><td>TO DO</td><td>TO DO</td>
@@ -188,7 +189,7 @@ where the available options are the following:
 <td>minOrder</td><td>the Healpix order (according to the FOV of the viewport) from which the clients queries the server. We needs this parameter because openSearchLayer can be interfaced with VO servers. And, the VO servers do not support the pagination and some of them cut the response after a certain number of rows. In order to insure the coherence of the data representation when the clien zoom in, we need to define the order from which the response is not cut</td><td>A number > 3</td><td>5</td>
 </tr>
 <tr>
-<td>visible</td><td>Set to true to make the layer visble</td><td>Either true or false</td><td>true</td>
+<td>visible</td><td>Set to true to make the layer visible</td><td>Either true or false</td><td>true</td>
 </tr>
 <tr>
 <td>color</td><td>HTML color of the overlay. If none, an automatic color is set</td><td>HTML color</td><td>&nbsp;</td>
@@ -246,7 +247,8 @@ where the available options are the following:
 </tr>
 </table>
 
-### 3.6.4 - Set a predefined background survey
+#### 3.6.4 - background layer
+##### 3.6.4.1 - Set a predefined background survey
 * TODO : Specify from where these surveys are served.
 To set a background survey with Mizar, use the following method `setBackgroundSurvey(name)` where name can be : 
 * WISE RGB 
@@ -270,7 +272,7 @@ To set a background survey with Mizar, use the following method `setBackgroundSu
 * Ka DR4-33GHz-9.1mm
 * K DR4-23Ghz-13mm 
 
-### 3.6.5 - Set a custom background survey
+##### 3.6.4.2 - Set a custom background survey
 To set a custom background survey, use the following command `setCustomBackgroundSurvey(ID, URL, coordinateSystem, options)` where the ID is the unique identifier of a layer, URL is the URL of the HIPS (Healpix images) and coordinateSystem is either EQ (Equatorial J2000) or GAL (Galactic). The options are described as below : 
 <table>
 <tr>
@@ -293,6 +295,40 @@ To set a custom background survey, use the following command `setCustomBackgroun
 </tr>
 <tr>
 <td>fitsSupported</td><td>Set to true when FITS is available in HIPS. This allows to load the FITS in a histogram and to change the cut</td><td>Either true or false</td><td>false</td>
+</tr>
+</table>
+
+### 3.6.6 - Add grid information
+In addition to data, adaptative grid information can be displayed as below: <br/>
+```
+var grid = new MizarWidget.Grid(ID, coordinateSystem, options);
+mizar.addGrid(grid);
+```
+where coordinateSystem is either EQ or GAL and ID is an unique identifier to handle the grid (e.g remove a layer through its on ID). The options are described in the following table:
+<table border="0">
+<tr>
+<th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
+</tr>
+<tr>
+<td>category</td><td>Category where the grid is grouped in the GUI</td><td>A string</td><td>&nbsp;</td>
+</tr>
+<tr>
+<td>name</td><td>Name of the grid in the GUI</td><td>A string</td><td>&nbsp;</td>
+</tr>
+<tr>
+<td>visible</td><td>Set to true when the grid must be visible</td><td>Either true or false</td><td>true</td>
+</tr>
+<tr>
+<td>color</td><td>Set the color of the grid (RGB code, RGB code in hex, human color)</td><td>a color</td><td>white</td>
+</tr>
+<tr>
+<td>latFormat</td><td>Type of format for displaying the latitude</td><td>Either DMS or Deg</td><td>Deg</td>
+</tr>
+<tr>
+<td>longFormat</td><td>Type of format for displaying the longitude</td><td>Either HMS or Deg</td><td>Deg</td>
+</tr>
+<tr>
+<td>opacity</td><td>Opacity of the grid. When 0 is set, the layer is not visible anymore</td><td>A decimal value in [0, 1]</td><td>1</td>
 </tr>
 </table>
 
@@ -334,50 +370,13 @@ var coverageValue = mizar.xmatch(layerIDArray);
 mizar.setXmatchVisible(boolean);
 ```
 
-### 3.7 - Add grid information
-* TODO : Describe ID and coordinateSystem parameters, mention that parameters in the current table are all 
-within `option` dictionary.category -- not clear, explain (see the General remarks too) - name -- not clear, explain (see the General remarks too) - color -- give naming system you accept (human names, RGB in hex, etc) -(see the General remarks too) - lonfitude --> longitude - opacity -- give valid range and "units"
-
-In addition to data, adaptative grid information can be displayed as below: <br/>
-```
-var grid = new MizarWidget.Grid(ID, coordinateSystem, options);
-mizar.addGrid(grid);
-```
-where coordinateSystel is either EQ or GAL. The options are described in the following table:
-<table border="0">
-<tr>
-<th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
-</tr>
-<tr>
-<td>category</td><td>Category where the grid is grouped</td><td>A string</td><td>&nbsp;</td>
-</tr>
-<tr>
-<td>name</td><td>Name of the grid</td><td>A string</td><td>&nbsp;</td>
-</tr>
-<tr>
-<td>visible</td><td>Set to true when the grid must be visible</td><td>Either true or false</td><td>true</td>
-</tr>
-<tr>
-<td>color</td><td>Set the color of the grid</td><td>a color</td><td>white</td>
-</tr>
-<tr>
-<td>latFormat</td><td>Type of format for displaying the latitude</td><td>Either DMS or Deg</td><td>Deg</td>
-</tr>
-<tr>
-<td>longFormat</td><td>Type of format for displaying the lonfitude</td><td>Either HMS or Deg</td><td>Deg</td>
-</tr>
-<tr>
-<td>opacity</td><td>Opacity of the grid</td><td>0 <= opacity <= 100</td><td>100</td>
-</tr>
-</table>
-
-### 3.8 - Data transfer with SAMP
+### 3.7 - Data transfer with SAMP
 TODO : Bear in mind that a website may already implement specific SAMP logics, so you should be careful not to break existing SAMP functionality with your own one.
 
-### 3.9 - Convert VOTable to JSON
+### 3.8 - Convert VOTable to JSON
 To make easier the interface with VO services, a converter is available by calling the following command: `mizar.convertVotable2Json(URL);`
 
-### 3.10 - Handling rendering
+### 3.9 - Handling rendering
 TODO : Specify returned result format.
 
 This methods allows the user to know that the rendering of layers is over. The rendering concerns the layers and the movoTo method.<br/>
