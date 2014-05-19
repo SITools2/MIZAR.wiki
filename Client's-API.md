@@ -1,24 +1,31 @@
 ## 1 - Overview
-MizarAPI is a sky visualization tool running in a browser and able to both embed Mizar in a web page and to handle it through its JavaScript API.
+Mizar Widget is a sky visualization tool running in a browser and able to both embed Mizar in a web page and to handle it through its JavaScript API.
 
 ## 2 - Embedding in a web page
 
-` <!-- you can skip the following line if your page already integrates the jQuery library --> `<br/>
-` <script type="text/javascript" src="http://voparis-sitools.obspm.fr/sitools/app/api/v1/jquery-1.9.1.min.js" charset="utf-8"></script> ` <br/><br/>
-` <!-- insert this snippet where you want MizarAPI viewer to appear and after the loading of jQuery -->` <br/>
-` <div id="mizarApi-div" style="width:400px;height:400px;"></div>` <br/>
-` <script type="text/javascript" src="http://voparis-sitools.obspm.fr/app/api/v1/mizarApi.min.js" charset="utf-8"></script>` <br/>
-` <script type="text/javascript">` <br/>
- &nbsp;&nbsp;   ` var navigation = {}; `<br/>
- &nbsp;&nbsp;   ` var mizar = new MizarApi('#mizarApi-div', navigation);` <br/>
-` </script> `<br/>
+``` 
+<!-- you can skip the following line if your page already integrates the jQuery library --> 
+<script type="text/javascript" src="http://voparis-sitools.obspm.fr/sitools/app/api/v1/jquery-1.9.1.min.js" charset="utf-8"></script>
+<!-- insert this snippet where you want MizarWidget viewer to appear and after the loading of jQuery -->
+<div id="mizarWidget-div" style="width:400px;height:400px;"></div>
+<script type="text/javascript" src="http://voparis-sitools.obspm.fr/app/api/v1/mizarWidget.min.js" charset="utf-8"></script>
+<script type="text/javascript">
+var navigation = {};
+var mizar = new MizarWidget('#mizarWidget-div', navigation);
+</script>
+```
 
 ## 3 - JavaScript API
 This JavaScript will let you to create your own instance of Mizar bound to a given div element of your web page. This API provides methods to interact in your web page with the navigation, data and services of MIZAR. A description of this API is available as below.
 
 
 ### 3.1 - Create a Mizar instance
-Insert the embedding code in your web page. After calling the ` var navigation = {}; var mizar = new MizarApi('#mizarApi-div', navigation);`, <br/>the variable mizar is the reference to Mizar instance.<br/>
+Insert the embedding code in your web page. After calling the 
+```
+var navigation = {}; 
+var mizar = new MizarWidget('#mizarWidget-div', navigation);
+```
+, the variable mizar is the reference to Mizar instance.<br/>
 <br/>
 The different options for navigation object are the following :
 <table border="0">
@@ -98,9 +105,11 @@ four types of layers are available with Mizar :
 * background layer based on HIPS
 
 #### 3.8.1 - openSearch layer
-To add an opensearch Layer, use the following command: <br/>
-`var myOpenSearchLayer = new MizarApi.openSearchLayer(ID, URL, options)`<br/>
-`mizar.addLayer(myOpenSearchLayer)`<br/>
+To add an opensearch Layer, use the following command:
+```
+var myOpenSearchLayer = new MizarWidget.openSearchLayer(ID, URL, options)
+mizar.addLayer(myOpenSearchLayer)
+```
 where the available options are the following:
 <table border="0">
 <tr>
@@ -144,8 +153,10 @@ where the available options are the following:
 
 #### 3.8.2 - geoJson layer
 To add a geoJson Layer, use the following command: <br/>
-`var myOpenSearchLayer = new MizarApi.geoJsonLayer(ID, URL, options)`<br/>
-`mizar.addLayer(myOpenSearchLayer)`<br/>
+```
+var myOpenSearchLayer = new MizarWidget.geoJsonLayer(ID, URL, options)
+mizar.addLayer(myOpenSearchLayer)
+```
 where the available options are the following:
 <table border="0">
 <tr>
@@ -182,9 +193,11 @@ where the available options are the following:
 </table>
 
 #### 3.8.3 - HIPS layer
-To add a HIPS Layer, use the following command: <br/>
-`var myOpenSearchLayer = new MizarApi.HIPSLayer(ID, URL, options)`<br/>
-`mizar.addLayer(myOpenSearchLayer)`<br/>
+To add a HIPS Layer, use the following command:
+```
+var myOpenSearchLayer = new MizarWidget.HIPSLayer(ID, URL, options)
+mizar.addLayer(myOpenSearchLayer)
+```
 where the available options are the following:
 <table border="0">
 <tr>
@@ -299,17 +312,23 @@ To remove a record from a layer, use the following method: `mizar.removeRecord(u
 This feature allows to hightlight a shape (point or polygon) by calling the following method `mizar.setHighLight(urnList)` where is urnList is an array of URN. Each URN is formed as it : `urn:<layerName>:<recordID>`.
 
 #### 3.8.6.9 - Handle visibility and its coverage for an existing MOC
-`var mocIsDefined = mizar.hasMoc(layerID)` <br/>
-`if (mocIsDefined) { mizar.setMocVisible(layerId, boolean); var coverageValue = mizar.getCoverage(); }`
+```
+var mocIsDefined = mizar.hasMoc(layerID)
+if (mocIsDefined) { mizar.setMocVisible(layerId, boolean); var coverageValue = mizar.getCoverage(); }
+```
 
 #### 3.8.6.10 - xmatch MOC and make it visible
-`var coverageValue = mizar.xmatch(layerIDArray);`
-`mizar.setXmatchVisible(boolean);`
+```
+var coverageValue = mizar.xmatch(layerIDArray);
+mizar.setXmatchVisible(boolean);
+```
 
 ### 3.9 - Add grid information
 In addition to data, adaptative grid information can be displayed as below: <br/>
-`var grid = new MizarApi.Grid(ID, coordinateSystem, options);`<br/>
-`mizar.addGrid(grid);`<br/>
+```
+var grid = new MizarWidget.Grid(ID, coordinateSystem, options);
+mizar.addGrid(grid);
+```
 where coordinateSystel is either EQ or GAL. The options are described in the following table:
 <table border="0">
 <tr>
@@ -350,44 +369,59 @@ This methods allows the user to know that the rendering of layers is over. The r
 
 ## 4 - Usage scenario
 ### 4.1 - Init mizar
-` var navigation = {};`<br/>
-` var mizar = new MizarApi('#mizarApi-div', navigation);`
+``` 
+var navigation = {};
+var mizar = new MizarWidget('#mizarWidget-div', navigation);
+```
 ### 4.2 - Define a background
 ` var status = mizar.setBackgroundSurvey("IRIS");`
 ### 4.3 - Define layers
-` var myOpenSearchLayer = new MizarApi.openSearchLayer("myLayerID-0","https://example.com/test",{})`<br/>
-` status = mizar.addLayer(myOpenSearchLayer );`
+```
+var myOpenSearchLayer = new MizarWidget.openSearchLayer("myLayerID-0","https://example.com/test",{})
+status = mizar.addLayer(myOpenSearchLayer );
+```
 ### 4.4 - Move to m31
-` mizar.moveTo("m31");`<br/>
-` while (mizar.getRenderingStatus()!="finished") {` Rendering background, layer and nameResolver - Warning : Handling Error <br/>
-    `sleep(60);` <br/>
-` }`
+```
+mizar.moveTo("m31");
+while (mizar.getRenderingStatus()!="finished") { Rendering background, layer and nameResolver - Warning : Handling Error
+    sleep(60);
+}
+```
 ### 4.5 - Ajust FOV
-` var fov = mizar.getCurrentFov();`<br/>
-` if (fov < 20) { mizar.moveFovTo(20)} `
+```
+var fov = mizar.getCurrentFov();
+if (fov < 20) { mizar.moveFovTo(20)} 
+```
 ### 4.6 -  Search on defined layers in the current viewport
-` while (mizar.getRenderingStatus() != "finished") {`<br/>
-&nbsp;    `sleep(60);` <br/>
-` }` 
+```
+while (mizar.getRenderingStatus() != "finished") {
+  sleep(60);
+}
+``` 
 ### 4.7 - Get the current layers and properties and change them
-` mizar.setVisibility("myLayerID-0",false);`<br/>
-` var layers = mizar.getLayers();`<br/>
-` for(var layer in layers) {`<br/>
-&nbsp;`    var booleanVisible = mizar.getVisible(LayerID);`<br/>
-&nbsp;`    var opacity mizar.getOpacity(LayerID);`<br/>
-&nbsp;`    if (layer.getID() == "myLayerID-0") {`<br/>
-&nbsp;&nbsp;`       mizar.setVisible(layer.getID(), true);`<br/>
-&nbsp;&nbsp;`       mizar.setOpacity(layer.getID(),60);`<br/>
-&nbsp;`    }`<br/>
-` }`<br/>
-` while (mizar.getRenderingStatus() != "finished") {`<br/>
-&nbsp;    `sleep(60);` <br/>
-` }` <br/>
-` sleep(60);`<br/>`
+``` 
+mizar.setVisibility("myLayerID-0",false);
+var layers = mizar.getLayers();
+for(var layer in layers) {
+    var booleanVisible = mizar.getVisible(LayerID);
+    var opacity mizar.getOpacity(LayerID);
+    if (layer.getID() == "myLayerID-0") {
+       mizar.setVisible(layer.getID(), true);
+       mizar.setOpacity(layer.getID(),60);
+    }
+}
+
+while (mizar.getRenderingStatus() != "finished") {
+  sleep(60);
+}
+sleep(60);
+```
 ### 4.8 - Browse metadata for a specific layer and highlight them for each record
-` var metadataList = mizar.getMetadata("myLayerID-0");`<br/>
-` for(var metadata in metadataList["features"] ) {`<br/>
-&nbsp;`    var identifier = metadata["properties"]["identifier"];`<br/>
-&nbsp;`    sleep(10);`<br/>
-&nbsp;`    mizar.setHighLight(["myLayerID-0:"+identifier]);`<br/>
-` }`<br/>
+```
+var metadataList = mizar.getMetadata("myLayerID-0");
+for(var metadata in metadataList["features"] ) {
+    var identifier = metadata["properties"]["identifier"];
+    sleep(10);
+    mizar.setHighLight(["myLayerID-0:"+identifier]);
+}
+```
