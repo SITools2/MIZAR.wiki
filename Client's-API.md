@@ -33,7 +33,7 @@ The different options for navigation object are the following :
 <th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
 </tr>
 <tr>
-<td>initTarget</td><td>The initial position when Mizar starts</td><td>An array with the coordinates in degree in ICRS in the defined coordinate system</td><td>[0,0]</td>
+<td>initTarget</td><td>The initial position when Mizar starts</td><td>An array with coordinates (latitude and longitude) in decimal degrees in the system defined by initCoordinateSystems parameter</td><td>[0,0]</td>
 </tr>
 <tr>
 <td>initCoordinateSystem</td><td>The coordinate system of initTarget</td><td>Either EQ or GAL</td><td>EQ</td>
@@ -53,7 +53,7 @@ The different options for navigation object are the following :
 </table>
 
 ### 3.2 - Set the GUI elements
-When embedding Mizar in the web page, it is possible to set visible or not some GUI elements. In the following table, you will find the different method to call so that you can control wich element you want to make enable/disable.
+When embedding Mizar in the web page, it is possible to show or hide some GUI elements. In the following table, you will find the different method to call so that you can control wich element you want to show/hide.
 
 <table border="0">
 <tr>
@@ -69,7 +69,7 @@ When embedding Mizar in the web page, it is possible to set visible or not some 
 <td>2D map</td><td>The 2D map to know the position in the sky</td><td>set2dMapGui(boolean)</td><td>false</td>
 </tr>
 <tr>
-<td>ShortenerUrl</td><td>The link to share an intance with another user</td><td>setShortenerUrlGui(boolean)</td><td>false</td>
+<td>ShortenerUrl</td><td>The link to share the current Mizar widget view</td><td>setShortenerUrlGui(boolean)</td><td>false</td>
 </tr>
 <tr>
 <td>Samp</td><td>The Samp protocol to allow communication between VO tools</td><td>setSampGui(boolean)</td><td>false</td>
@@ -86,25 +86,34 @@ When embedding Mizar in the web page, it is possible to set visible or not some 
 </table>
 
 ### 3.3 - Point to a given location
-To point a given location with Mizar, use the following method `moveTo(position)` where position can be expressed as:
-* coordinates in hms/dms in the reference frame : `mizar.moveTo("0:42:14.33 41:16:7.5")`
-* coordinates in degree in the reference frame : `mizar.moveTo("11.11 41.3")`
-* object name : `mizar.moveTo("m31")`
+To point to a given location with Mizar, use the following method `goTo(position)` where position can be expressed as:
+* coordinates in hms/dms in the reference frame : `mizar.goTo("0:42:14.33 41:16:7.5")`
+* coordinates in decimal degree in the reference frame : `mizar.goTo("11.11 41.3")`
+* object name : `mizar.goTo("m31")`
 
 ### 3.4 - Get the current fov
 `mizar.getCurrentFov();`
 
-### 3.5 - Move to a FOV level
-To set the FOV level with Mizar, use the following method `moveFovTo(fovNumber)` where fovNumber can be expressed in the following range : 0 < number < 180
+### 3.5 - Go to a FOV level
+To set the FOV level with Mizar, use the following method `setZoom(fovInDegrees)` where fovInDegrees is expressed in decimal degrees and takes the value in range  [0, 180]
 
 ### 3.6 - Add a layer
+* TODO : Explain better the difference between openSearch and geoJson. Do you
+mean that geoJson should be used with number of objects less than
+1000?
+* TODO : Explain here what is the selection of background HIPS layers and
+what's the difference between #3 and #4.
+* TODO : You name 4 possible layer types whereas below you give 5 (the fifth is
+custom background which is technically same as background probably,
+but fix anyway).
+
 four types of layers are available with Mizar : 
-* openSearch layer : Must be used if you want to display overlays with a number of records > 1000. The openSearch layer allows to clients to search data on the server according to Healpix and order number. 
+* openSearch layer : Must be used if you want to display overlays with a number of records > 1000. The openSearch layer allows clients to search data on the server according to Healpix and order number. 
 * geoJson layer : Must be used if you want to load the whole file in memory to display overlay.
 * HIPS layer : Must be used to display only images
 * background layer based on HIPS
 
-#### 3.8.1 - openSearch layer
+#### 3.6.1 - openSearch layer
 To add an opensearch Layer, use the following command:
 ```
 var myOpenSearchLayer = new MizarWidget.openSearchLayer(ID, URL, options)
@@ -129,7 +138,7 @@ where the available options are the following:
 <td>attribution</td><td>The layer attribution</td><td>A HTML string </td><td>&nbsp;</td>
 </tr>
 <tr>
-<td>minOrder</td><td>the Healpix order (according to the FOV of the viewport) from which the clients queries the server. We needs this parameter because openSearchLayer can be interfaced with VO servers. And, the VO servers do not support the pagination and some of them cuts the response after a certain number of rows. In order to insure the coherence of the data representation when the clien zoom in, we need to define the order from which the response is not cut</td><td>A number > 3</td><td>5</td>
+<td>minOrder</td><td>the Healpix order (according to the FOV of the viewport) from which the clients queries the server. We need this parameter because openSearchLayer can be interfaced with VO servers. And, the VO servers do not support the pagination and some of them cuts the response after a certain number of rows. In order to ensure the coherence of the data representation when the clien zoom in, we need to define the order from which the response is not cut</td><td>A number > 3</td><td>5</td>
 </tr>
 <tr>
 <td>visible</td><td>Set to true to make the layer visble</td><td>Either true or false</td><td>true</td>
@@ -151,7 +160,7 @@ where the available options are the following:
 </tr>
 </table>
 
-#### 3.8.2 - geoJson layer
+#### 3.6.2 - geoJson layer
 To add a geoJson Layer, use the following command: <br/>
 ```
 var myOpenSearchLayer = new MizarWidget.geoJsonLayer(ID, URL, options)
@@ -176,7 +185,7 @@ where the available options are the following:
 <td>attribution</td><td>The layer attribution</td><td>A HTML string </td><td>&nbsp;</td>
 </tr>
 <tr>
-<td>minOrder</td><td>the Healpix order (according to the FOV of the viewport) from which the clients queries the server. We needs this parameter because openSearchLayer can be interfaced with VO servers. And, the VO servers do not support the pagination and some of them cuts the response after a certain number of rows. In order to insure the coherence of the data representation when the clien zoom in, we need to define the order from which the response is not cut</td><td>A number > 3</td><td>5</td>
+<td>minOrder</td><td>the Healpix order (according to the FOV of the viewport) from which the clients queries the server. We needs this parameter because openSearchLayer can be interfaced with VO servers. And, the VO servers do not support the pagination and some of them cut the response after a certain number of rows. In order to insure the coherence of the data representation when the clien zoom in, we need to define the order from which the response is not cut</td><td>A number > 3</td><td>5</td>
 </tr>
 <tr>
 <td>visible</td><td>Set to true to make the layer visble</td><td>Either true or false</td><td>true</td>
@@ -192,7 +201,8 @@ where the available options are the following:
 </tr>
 </table>
 
-#### 3.8.3 - HIPS layer
+#### 3.6.3 - HIPS layer
+* TODO : dataType -- confusion between the meaning from 3.6.1, 3.6.2 and 3.6.3, 3.6.4, 3.6.5
 To add a HIPS Layer, use the following command:
 ```
 var myOpenSearchLayer = new MizarWidget.HIPSLayer(ID, URL, options)
@@ -236,7 +246,8 @@ where the available options are the following:
 </tr>
 </table>
 
-### 3.8.4 - Set a predefined background survey
+### 3.6.4 - Set a predefined background survey
+* TODO : Specify from where these surveys are served.
 To set a background survey with Mizar, use the following method `setBackgroundSurvey(name)` where name can be : 
 * WISE RGB 
 * SpitzerI1I2I4color  
@@ -259,7 +270,7 @@ To set a background survey with Mizar, use the following method `setBackgroundSu
 * Ka DR4-33GHz-9.1mm
 * K DR4-23Ghz-13mm 
 
-### 3.8.5 - Set a custom background survey
+### 3.6.5 - Set a custom background survey
 To set a custom background survey, use the following command `setCustomBackgroundSurvey(ID, URL, coordinateSystem, options)` where the ID is the unique identifier of a layer, URL is the URL of the HIPS (Healpix images) and coordinateSystem is either EQ (Equatorial J2000) or GAL (Galactic). The options are described as below : 
 <table>
 <tr>
@@ -272,10 +283,10 @@ To set a custom background survey, use the following command `setCustomBackgroun
 <td>description</td><td>Description of the layer, which can be displayed</td><td>A long string</td><td>&nbsp;</td>
 </tr>
 <tr>
-<td>attribution</td><td>Attribution of the layer, which is displayed</td><td>A HTML string</td><td>&nbsp;</td>
+<td>attribution</td><td>Copyright of the layer, which is displayed</td><td>A HTML string</td><td>&nbsp;</td>
 </tr>
 <tr>
-<td>numberOfLevels</td><td>Nnumber of levels of HIPS</td><td>A numerical value >= 3 </td><td>5</td>
+<td>numberOfLevels</td><td>Number of levels of HIPS</td><td>A numerical value >= 3 </td><td>5</td>
 </tr>
 <tr>
 <td>dataType</td><td>HIPS dataType</td><td>Either jpg or png</td><td>jpg</td>
@@ -285,45 +296,48 @@ To set a custom background survey, use the following command `setCustomBackgroun
 </tr>
 </table>
 
-### 3.8.6 Operations on layers
+### 3.6.6 Operations on layers
 
-#### 3.8.6.1 - Get all ID layers
+#### 3.6.6.1 - Get all ID layers
 To get all ID layers, use the following method : `mizar.getLayersID();`
 
-#### 3.8.6.2 - Get all ID from a layer
+#### 3.6.6.2 - Get all ID from a layer
 To get all ID from a layer, use the following method : `mizar.getRecordsID(layerID)`
 
-#### 3.8.6.3 - Remove a layer
+#### 3.6.6.3 - Remove a layer
 To remove a layer, use the following method: `mizar.removeLayer(IDLayer)`
 
-#### 3.8.6.4 - Remove a record from a layer
+#### 3.6.6.4 - Remove a record from a layer
 To remove a record from a layer, use the following method: `mizar.removeRecord(urn)`
 
-#### 3.8.6.5 - Get metadata from an ID
+#### 3.6.6.5 - Get metadata from an ID
 `mizar.getMetadata(urn)`
 
-#### 3.8.6.6 - Handle opacity
+#### 3.6.6.6 - Handle opacity
 `mizar.setOpacity(layerID, boolean)`
 
-#### 3.8.6.7 - Handle visibility
+#### 3.6.6.7 - Handle visibility
 `mizar.setVisible(layerID, boolean)`
 
-#### 3.8.6.8 - Highlight a shape
+#### 3.6.6.8 - Highlight a shape
 This feature allows to hightlight a shape (point or polygon) by calling the following method `mizar.setHighLight(urnList)` where is urnList is an array of URN. Each URN is formed as it : `urn:<layerName>:<recordID>`.
 
-#### 3.8.6.9 - Handle visibility and its coverage for an existing MOC
+#### 3.6.6.9 - Handle visibility and its coverage for an existing MOC
 ```
 var mocIsDefined = mizar.hasMoc(layerID)
 if (mocIsDefined) { mizar.setMocVisible(layerId, boolean); var coverageValue = mizar.getCoverage(); }
 ```
 
-#### 3.8.6.10 - xmatch MOC and make it visible
+#### 3.6.6.10 - xmatch MOC and make it visible
 ```
 var coverageValue = mizar.xmatch(layerIDArray);
 mizar.setXmatchVisible(boolean);
 ```
 
-### 3.9 - Add grid information
+### 3.7 - Add grid information
+* TODO : Describe ID and coordinateSystem parameters, mention that parameters in the current table are all 
+within `option` dictionary.category -- not clear, explain (see the General remarks too) - name -- not clear, explain (see the General remarks too) - color -- give naming system you accept (human names, RGB in hex, etc) -(see the General remarks too) - lonfitude --> longitude - opacity -- give valid range and "units"
+
 In addition to data, adaptative grid information can be displayed as below: <br/>
 ```
 var grid = new MizarWidget.Grid(ID, coordinateSystem, options);
@@ -357,49 +371,47 @@ where coordinateSystel is either EQ or GAL. The options are described in the fol
 </tr>
 </table>
 
-### 3.10 - Data transfer with SAMP
-TODO
+### 3.8 - Data transfer with SAMP
+TODO : Bear in mind that a website may already implement specific SAMP logics, so you should be careful not to break existing SAMP functionality with your own one.
 
-### 3.11 - Convert VOTable to JSON
+### 3.9 - Convert VOTable to JSON
 To make easier the interface with VO services, a converter is available by calling the following command: `mizar.convertVotable2Json(URL);`
 
-### 3.12 - Handling rendering
+### 3.10 - Handling rendering
+TODO : Specify returned result format.
+
 This methods allows the user to know that the rendering of layers is over. The rendering concerns the layers and the movoTo method.<br/>
 `mizar.getRenderingStatus()` returns "finished" when the rendering is over
 
-## 4 - Usage scenario
-### 4.1 - Init mizar
+## 4 - Usage example
 ``` 
+<!-- Init mizar -->
 var navigation = {};
 var mizar = new MizarWidget('#mizarWidget-div', navigation);
-```
-### 4.2 - Define a background
-` var status = mizar.setBackgroundSurvey("IRIS");`
-### 4.3 - Define layers
-```
+
+<!-- Define a background -->
+var status = mizar.setBackgroundSurvey("IRIS");
+
+<!-- Define layers -->
 var myOpenSearchLayer = new MizarWidget.openSearchLayer("myLayerID-0","https://example.com/test",{})
 status = mizar.addLayer(myOpenSearchLayer );
-```
-### 4.4 - Move to m31
-```
-mizar.moveTo("m31");
-while (mizar.getRenderingStatus()!="finished") { Rendering background, layer and nameResolver - Warning : Handling Error
+
+<!-- Go to m31 -->
+mizar.goTo("m31");
+while (mizar.getRenderingStatus()!="finished") {
     sleep(60);
 }
-```
-### 4.5 - Ajust FOV
-```
+
+<!-- Adjust FOV -->
 var fov = mizar.getCurrentFov();
-if (fov < 20) { mizar.moveFovTo(20)} 
-```
-### 4.6 -  Search on defined layers in the current viewport
-```
+if (fov < 20) { mizar.setZoom(20)} 
+
+<!-- Search on defined layers in the current viewport -->
 while (mizar.getRenderingStatus() != "finished") {
   sleep(60);
 }
-``` 
-### 4.7 - Get the current layers and properties and change them
-``` 
+
+<!-- Get the current layers and properties and change them -->
 mizar.setVisibility("myLayerID-0",false);
 var layers = mizar.getLayers();
 for(var layer in layers) {
@@ -415,9 +427,8 @@ while (mizar.getRenderingStatus() != "finished") {
   sleep(60);
 }
 sleep(60);
-```
-### 4.8 - Browse metadata for a specific layer and highlight them for each record
-```
+
+<!-- Browse metadata for a specific layer and highlight them for each record -->
 var metadataList = mizar.getMetadata("myLayerID-0");
 for(var metadata in metadataList["features"] ) {
     var identifier = metadata["properties"]["identifier"];
