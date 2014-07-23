@@ -7,27 +7,62 @@ Mizar Widget is a sky visualization tool running in a browser and able to both e
 <!-- you can skip the following line if your page already integrates the jQuery library --> 
 <script type="text/javascript" src="http://voparis-sitools.obspm.fr/sitools/app/api/v1/jquery-1.9.1.min.js" charset="utf-8"></script>
 <!-- insert this snippet where you want MizarWidget viewer to appear and after the loading of jQuery -->
-<div id="mizarWidget-div" style="width:400px;height:400px;"></div>
+<div id="mizarWidget-div" width="400" height="400"></div>
 <script type="text/javascript" src="http://voparis-sitools.obspm.fr/app/api/v1/mizarWidget.min.js" charset="utf-8"></script>
 <script type="text/javascript">
-var navigation = {};
-var mizar = new MizarWidget('#mizarWidget-div', navigation);
+window.onload = function(){
+    var options = {};
+    var mizar = new MizarWidget('#mizarWidget-div', options);
+}
 </script>
 ```
 
 ## 3 - JavaScript API
 This JavaScript will let you to create your own instance of Mizar bound to a given div element of your web page. This API provides methods to interact in your web page with the navigation, data and services of MIZAR. A description of this API is available as below.
 
-
 ### 3.1 - Create a Mizar instance
-Insert the embedding code in your web page. After calling the 
+Insert the embedding code in your web page. 
 ```
-var navigation = {}; 
-var mizar = new MizarWidget('#mizarWidget-div', navigation);
+var options = {
+    "coordSystem": "EQ",
+    "stats": {
+        "visible": true
+    },
+    "sitoolsBaseUrl": "http://voparis-sitools.obspm.fr/sitools",
+    "navigation": {
+        "initTarget": [0,0],
+        "initFov": 20,
+        "minFov": 0.001,
+        "zoomFactor": 0
+    },
+    "nameResolver": {
+       "zoomFov": 2
+    }
+};
+var mizar = new MizarWidget('#mizarWidget-div', options);
 ```
-, the variable mizar is the reference to Mizar instance.<br/>
+
+After calling, the variable mizar is the reference to Mizar instance.<br/>
 <br/>
-The different options for navigation object are the following :
+The different options are the following : 
+
+Basic options:
+<table border="0">
+<tr>
+<th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
+</tr>
+<tr>
+<td>coordSystem</td><td>The initial coordinate system</td><td>Either EQ or GAL</td><td>EQ</td>
+</tr>
+<tr>
+<td>sitoolsBaseUrl</td><td>The url to SiTools2 server</td><td>String</td><td>http://demonstrator.telespazio.com/sitools (TBD)</td>
+</tr>
+<tr>
+<td>debug</td><td>Mode debug</td><td>Either true or false</td><td>false</td>
+</tr>
+</table>
+
+Navigation:
 <table border="0">
 <tr>
 <th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
@@ -36,24 +71,71 @@ The different options for navigation object are the following :
 <td>initTarget</td><td>The initial position when Mizar starts</td><td>An array with coordinates (latitude and longitude) in decimal degrees in the system defined by initCoordinateSystems parameter</td><td>[0,0]</td>
 </tr>
 <tr>
-<td>initCoordinateSystem</td><td>The coordinate system of initTarget</td><td>Either EQ or GAL</td><td>EQ</td>
+<td>minFov</td><td>The minimum field of view that Mizar can reach</td><td>A numerical value > 0</td><td>0.001</td>
 </tr>
 <tr>
-<td>initMinFov</td><td>The minimum field of view that Mizar can reach</td><td>A numerical value > 0</td><td>0.001</td>
+<td>initFov</td><td>The field of view in degree of the viewport when Mizar starts</td><td>0 &lt; A numerical value &lt; 180</td><td>20</td>
 </tr>
 <tr>
-<td>initFov</td><td>the field of view in degree of the viewport when Mizar starts</td><td>0 &lt; A numerical value &lt; 180</td><td>20</td>
+<td>zoomFactor</td><td>The zoom factor that is applied when the user zooms in/out</td><td>A numerical value >= 0</td><td>0</td>
 </tr>
 <tr>
-<td>initZoomFactor</td><td>The zoom factor that is applied when the user zooms in/out</td><td>A numerical value >= 0</td><td>0</td>
-</tr>
-<tr>
-<td>inertia</td><td>Use the inertia effect of the globe</td><td>Either True or False</td><td>False</td>
+<td>inertia</td><td>Use the inertia effect of the globe</td><td>Either true or false</td><td>false</td>
 </tr>
 </table>
 
+Stats:
+<table border="0">
+<tr>
+<th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
+</tr>
+<tr>
+<td>verbose</td><td>Verbose mode</td><td>Either true or false</td><td>false</td>
+</tr>
+<tr>
+<td>visible</td><td>Is visible</td><td>Either true or false</td><td>false</td>
+</tr>
+</table>
+
+In order to take the full benefit from using Mizar, there are services which are provided by SiTools2.
+Basically the initialization of "sitoolsBaseUrl" will be sufficient, but if you want to use your own service, it's still possible by defining "baseUrl" property for the following services:
+<table border="0">
+<tr>
+<th>Service</th><th>Option name</th>
+</tr>
+<tr>
+<td>Name resolver</td><td>nameResolver</td>
+</tr>
+<tr>
+<td>Reverse name resolver</td><td>reverseNameResolver</td>
+</tr>
+<tr>
+<td>Moc service</td><td>coverageService</td>
+</tr>
+<tr>
+<td>Solar objects</td><td>solarObjects</td>
+</tr>
+<tr>
+<td>Cut out</td><td>cutOut</td>
+</tr>
+<tr>
+<td>Healpix cut</td><td>healpixCut</td>
+</tr>
+<tr>
+<td>Context sharing</td><td>shortener</td>
+</tr>
+<tr>
+<td>Interconnection between applications using SAMP</td><td>votable2geojson</td>
+</tr>
+</table>
+
+Example:
+"nameResolver": {
+    "baseUrl" : "http://demonstrator.telespazio.com/sitools/project/mizar/plugin/nameResolver"
+}
+
 ### 3.2 - Set the GUI elements
-When embedding Mizar in the web page, it is possible to show or hide some GUI elements. In the following table, you will find the different method to call so that you can control wich element you want to show/hide.
+When embedding Mizar in the web page, it is possible to show or hide some GUI elements. In the following table, you will find the different methods to call so that you can control which element you want to show/hide.
 
 <table border="0">
 <tr>
@@ -83,6 +165,9 @@ When embedding Mizar in the web page, it is possible to show or hide some GUI el
 <tr>
 <td>ReverseNameResolver</td><td>The reverse name resolver GUI</td><td>setReverseNameResolverGui(boolean)</td><td>false</td>
 </tr>
+<tr>
+<td>Image viewer</td><td>The loaded images viewer</td><td>setImageViewerGui(boolean)</td><td>false</td>
+</tr>
 </table>
 
 ### 3.3 - Point to a given location
@@ -102,36 +187,57 @@ To set the FOV level with Mizar, use the following method `setZoom(fovInDegrees)
 mean that geoJson should be used with number of objects less than
 1000?
 
-five types of layers are available with Mizar : 
-* openSearch layer : Must be used if you want to display overlays with a number of records > 1000. The openSearch layer allows clients to search data on the server according to Healpix and order number. 
-* geoJson layer : Must be used if you want to load the whole file in memory to display overlay.
+Five types of layers are available with Mizar : 
+* OpenSearch layer : Must be used if you want to display overlays with a number of records > 1000. The openSearch layer allows clients to search data on the server according to Healpix and order number. 
+* GeoJson layer : Must be used if you want to load the whole file in memory to display overlay.
 * HIPS layer : Must be used to display only images
-* background layer based on HIPS
-* grid coordinates
+* Grid coordinates
 
-#### 3.6.1 - openSearch layer
+#### 3.6.1 - OpenSearch layer
 To add an opensearch Layer, use the following command:
 ```
-var myOpenSearchLayer = new MizarWidget.openSearchLayer(ID, URL, options)
-mizar.addLayer(myOpenSearchLayer)
+var openSearchDesc = {
+    "category": "Herschel-SAG4",
+    "type": "DynamicOpenSearch",
+    "dataType": "line",
+    "name": "Pacs-SAG4-Herschel",
+    "serviceUrl": "http://demonstrator.telespazio.com/sitools/oherschel",
+    "visible": false,
+    "description": "SAG-4 : Evolution of interstellar dust (Herschel Guaranteed Time Key Project prepared by the ISM Specialist Astronomy Group of the SPIRE consortium) ",
+    "attribution": "SAG4 provided by <a href=\"http://idoc-herschel.ias.u-psud.fr/\" target=\"_blank\"><img width='28' height='16' src=\"/sitools/upload/idoc.svg\" /></a>",
+    "minOrder": 4,
+    "availableServices": [ "OpenSearch", "Moc", "XMatch" ]
+}
+mizar.addLayer(openSearchDesc);
 ```
-where the available options are the following:
+where the description contains the following properties:
 <table border="0">
 <tr>
 <th>Key</th><th>Description</th><th>Expected Value</th><th>Default value</th>
 </tr>
 <tr>
+<td colspan="4" align="center">Required</td></tr>
+<tr>
+<tr>
+<td>type</td><td>The layer type</td><td>DynamicOpenSearch</td><td>/</td>
+</tr>
+<tr>
+<td>name</td><td>The layer name</td><td>A short string </td><td>/</td>
+</tr>
+<tr>
+<td>serviceUrl</td><td>The url to opensearch service</td><td>A short string </td><td>/</td>
+</tr>
+<tr style="background-color: rgb(213, 247, 255);">
+<td colspan="4" align="center">Optionnal</td></tr>
+<tr>
 <td>category</td><td>the category name to group the layer within a menu</td><td>A short string </td>
-<td>&nbsp;</td>
+<td>"Other"</td>
 </tr>
 <tr>
-<td>name</td><td>The layer name</td><td>A short string </td><td>&nbsp;</td>
+<td>description</td><td>The layer description</td><td>A long string </td><td>""</td>
 </tr>
 <tr>
-<td>description</td><td>The layer description</td><td>A long string </td><td>&nbsp;</td>
-</tr>
-<tr>
-<td>attribution</td><td>The layer attribution</td><td>A HTML string </td><td>&nbsp;</td>
+<td>attribution</td><td>The layer attribution</td><td>A HTML string </td><td>""</td>
 </tr>
 <tr>
 <td>minOrder</td><td>the Healpix order (according to the FOV of the viewport) from which the clients queries the server. We need this parameter because openSearchLayer can be interfaced with VO servers. And, the VO servers do not support the pagination and some of them cuts the response after a certain number of rows. In order to ensure the coherence of the data representation when the clien zoom in, we need to define the order from which the response is not cut</td><td>A number > 3</td><td>5</td>
@@ -140,10 +246,10 @@ where the available options are the following:
 <td>visible</td><td>Set to true to make the layer visble</td><td>Either true or false</td><td>true</td>
 </tr>
 <tr>
-<td>color</td><td>HTML color of the overlay. If none, an automatic color is set</td><td>HTML color</td><td>&nbsp;</td>
+<td>color</td><td>HTML color of the overlay. If none, an automatic color is set</td><td>HTML color</td><td>Random color</td>
 </tr>
 <tr>
-<td>dataType</td><td>Datatype to represent in the menu</td><td>Either line or point</td><td>&nbsp;</td>
+<td>dataType</td><td>Datatype to represent in the menu</td><td>Either line or point</td><td>"line"</td>
 </tr>
 <tr>
 <td>moc</td><td>The MOC URL</td><td>an URL</td><td>&nbsp;</td>
@@ -159,8 +265,19 @@ where the available options are the following:
 #### 3.6.2 - geoJson layer
 To add a geoJson Layer, use the following command: <br/>
 ```
-var myOpenSearchLayer = new MizarWidget.geoJsonLayer(ID, URL, options)
-mizar.addLayer(myOpenSearchLayer)
+var geoJsonDesc = {
+    "category": "Other",
+    "type": "GeoJSON",
+    "name": "Herschel testing layer",
+    "description": "Herschel response used for testing",
+    "data": {
+        "type": "JSON",
+        "url": "data/responseHerschel.json",
+    },
+    "visible": true,
+    "pickable" : true
+};
+var geoJsonLayer = mizar.addLayer(geoJsonDesc);
 ```
 where the available options are the following:
 <table border="0">
@@ -244,8 +361,15 @@ where the available options are the following:
 
 #### 3.6.4 - background layer
 ##### 3.6.4.1 - Set a predefined background survey
-* TODO : Specify from where these surveys are served.
-To set a background survey with Mizar, use the following method `setBackgroundSurvey(name)` where name can be : 
+There are several background surveys that are predefined by Mizar, which you can find in "data/backgroundSurveys.json".
+
+To set a background survey with Mizar, use the following snippet :
+`
+mizarWidget.subscribe("backgroundSurveysReady", function() {
+    mizarWidget.setBackgroundSurvey(surveyName);
+});
+`
+Where `surveyName` can be : 
 * WISE RGB 
 * SpitzerI1I2I4color  
 * IRIS
@@ -336,7 +460,7 @@ To get all ID layers, use the following method : `mizar.getLayersID();`
 To get all ID from a layer, use the following method : `mizar.getRecordsID(layerID)`
 
 #### 3.6.6.3 - Remove a layer
-To remove a layer, use the following method: `mizar.removeLayer(IDLayer)`
+To remove a layer, use the following method: `mizar.removeLayer(layerID)`
 
 #### 3.6.6.4 - Remove a record from a layer
 To remove a record from a layer, use the following method: `mizar.removeRecord(urn)`
@@ -379,54 +503,53 @@ This methods allows the user to know that the rendering of layers is over. The r
 
 ## 4 - Usage example
 ``` 
-<!-- Init mizar -->
-var navigation = {};
-var mizar = new MizarWidget('#mizarWidget-div', navigation);
+// Init Mizar
+var options = {
+    navigation: {
+        "initTarget": [0,0]
+    },
+    nameResolver: {
+        "zoomFov": 2
+    }
+};
 
-<!-- Define a background -->
-var status = mizar.setBackgroundSurvey("IRIS");
+var mizar = new MizarWidget('#mizarWidget-div', options);
+mizar.subscribe("backgroundSurveysReady", function() {
+    // Define background survey once surveys are loaded
+    mizar.setBackgroundSurvey("IRIS");
+});
 
-<!-- Define layers -->
-var myOpenSearchLayer = new MizarWidget.openSearchLayer("myLayerID-0","https://example.com/test",{})
-status = mizar.addLayer(myOpenSearchLayer );
+// Define custom layer
+var openSearchDesc = {
+    type: "DynamicOpenSearch",
+    name: "MyLayerID-0",
+    serviceUrl: "https://example.com/test"
+};
+var myOpenSearchLayer = mizar.addLayer(openSearchDesc);
 
-<!-- Go to m31 -->
+// Go to m31
 mizar.goTo("m31");
-while (mizar.getRenderingStatus()!="finished") {
-    sleep(60);
-}
 
-<!-- Adjust FOV -->
+// Adjust FOV
 var fov = mizar.getCurrentFov();
 if (fov < 20) { mizar.setZoom(20)} 
 
-<!-- Search on defined layers in the current viewport -->
-while (mizar.getRenderingStatus() != "finished") {
-  sleep(60);
-}
+// Make open search layer visible
+myOpenSearchLayer.visible(true);
 
-<!-- Get the current layers and properties and change them -->
-mizar.setVisibility("myLayerID-0",false);
-var layers = mizar.getLayers();
-for(var layer in layers) {
-    var booleanVisible = mizar.getVisible(LayerID);
-    var opacity mizar.getOpacity(LayerID);
-    if (layer.getID() == "myLayerID-0") {
-       mizar.setVisible(layer.getID(), true);
-       mizar.setOpacity(layer.getID(),60);
-    }
-}
+// Wait while searching results arrive
+window.setTimeout(function(){
+    // Change opacity
+    myOpenSearchLayer.opacity(60);
+}, 10000);
 
-while (mizar.getRenderingStatus() != "finished") {
-  sleep(60);
-}
-sleep(60);
-
-<!-- Browse metadata for a specific layer and highlight them for each record -->
+/* TBD
+// Browse metadata for a specific layer and highlight them for each record
 var metadataList = mizar.getMetadata("myLayerID-0");
 for(var metadata in metadataList["features"] ) {
     var identifier = metadata["properties"]["identifier"];
     sleep(10);
     mizar.setHighLight(["myLayerID-0:"+identifier]);
 }
+*/
 ```
