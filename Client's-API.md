@@ -363,12 +363,8 @@ where the available options are the following:
 ##### 3.6.4.1 - Set a predefined background survey
 There are several background surveys that are predefined by Mizar, which you can find in "data/backgroundSurveys.json".
 
-To set a background survey with Mizar, use the following snippet :
-`
-mizarWidget.subscribe("backgroundSurveysReady", function() {
-    mizarWidget.setBackgroundSurvey(surveyName);
-});
-`
+To set a background survey with Mizar, use the following command :
+`mizarWidget.setBackgroundSurvey(surveyName);`
 Where `surveyName` can be : 
 * WISE RGB 
 * SpitzerI1I2I4color  
@@ -514,10 +510,7 @@ var options = {
 };
 
 var mizar = new MizarWidget('#mizarWidget-div', options);
-mizar.subscribe("backgroundSurveysReady", function() {
-    // Define background survey once surveys are loaded
-    mizar.setBackgroundSurvey("IRIS");
-});
+mizar.setBackgroundSurvey("IRIS");
 
 // Define custom layer
 var openSearchDesc = {
@@ -539,8 +532,8 @@ myOpenSearchLayer.visible(true);
 
 // Wait while searching results arrive
 window.setTimeout(function(){
-    // Change opacity
-    myOpenSearchLayer.opacity(60);
+    // Change opacity(must be between 0 and 1)
+    myOpenSearchLayer.opacity(0.3);
 }, 10000);
 
 /* TBD
