@@ -574,7 +574,7 @@ To change visibility of the given layer use `layer.visible(boolean)`.
 #### 3.6.6.9 - Highlight a shape
 This feature allows to hightlight a shape (point or polygon) by calling the following method `mizar.highlightObservation(featureData)` where featureData is an object containing : feature and layer.
 
-For more details see: explorer.html in examples folder. // TODO replace it by link
+For more details see [Explorer example](http://demonstrator.telespazio.com/mizar/examples/explorer.html)
 
 #### 3.6.6.10 - Request MOC for an existing layer
 `mizar.requestMoc(layer,callback);`
