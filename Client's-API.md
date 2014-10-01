@@ -157,7 +157,7 @@ When embedding Mizar in the web page, it is possible to show or hide some GUI el
 <td>Samp</td><td>The Samp protocol to allow communication between VO tools</td><td>setSampGui(boolean)</td><td>false</td>
 </tr>
 <tr>
-<td>Category</td><td>The Category menu</td><td>setCategoryGui(boolean)</td><td>false</td>
+<td>Category</td><td>The category menu</td><td>setCategoryGui(boolean)</td><td>false</td>
 </tr>
 <tr>
 <td>Angle distance</td><td>The angle distance GUI to measure an angle distance</td><td>setAngleDistanceGui(boolean)</td><td>false</td>
@@ -168,19 +168,26 @@ When embedding Mizar in the web page, it is possible to show or hide some GUI el
 <tr>
 <td>Image viewer</td><td>The loaded images viewer</td><td>setImageViewerGui(boolean)</td><td>false</td>
 </tr>
+<tr>
+<td>Position tracker</td><td>Position tracker to display the mouse position in current coordinate system</td><td>setPositionTrackerGui(boolean)</td><td>true</td>
+</tr>
 </table>
 
 ### 3.3 - Point to a given location
-To point to a given location with Mizar, use the following method `goTo(position)` where position can be expressed as:
+To point to a given location with Mizar, use the following method `goTo(position, callback)` where position can be expressed as:
 * coordinates in hms/dms in the reference frame : `mizar.goTo("0:42:14.33 41:16:7.5")`
 * coordinates in decimal degree in the reference frame : `mizar.goTo("11.11 41.3")`
-* object name : `mizar.goTo("m31")`
+* object name : `mizar.goTo("m31", function(response){ console.log(response.features) });`
+and callback is a function to be called on name resolver request success, which gets passed the result of search if the position has been expressed as object name.
 
 ### 3.4 - Get the current fov
+To get the current field of view(fov) use the following command:
 `mizar.getCurrentFov();`
 
 ### 3.5 - Go to a FOV level
-To set the FOV level with Mizar, use the following method `setZoom(fovInDegrees)` where fovInDegrees is expressed in decimal degrees and takes the value in range  [0, 180]
+To set the FOV level with Mizar, use the following method `mizar.setZoom(fovInDegrees, callback)` where:
+* fovInDegrees is expressed in decimal degrees and takes the value in range [0, 180]
+* callback is a function to be called at the end of animation.
 
 ### 3.6 - Add a layer
 * TODO : Explain better the difference between openSearch and geoJson. Do you
@@ -188,10 +195,11 @@ mean that geoJson should be used with number of objects less than
 1000?
 
 Five types of layers are available with Mizar : 
-* OpenSearch layer : Must be used if you want to display overlays with a number of records > 1000. The openSearch layer allows clients to search data on the server according to Healpix and order number. 
+* OpenSearch layer : Must be used if you want to display overlays with a number of records > 1000. The openSearch layer allows clients to search data on the server according to Healpix index and order numbers.
 * GeoJson layer : Must be used if you want to load the whole file in memory to display overlay.
 * HIPS layer : Must be used to display only images
 * Grid coordinates
+* Planet layers
 
 #### 3.6.1 - OpenSearch layer
 To add an opensearch Layer, use the following command:
@@ -217,7 +225,7 @@ where the description contains the following properties:
 </tr>
 <tr>
 <td colspan="4" align="center">Required</td></tr>
-<tr>
+</tr>
 <tr>
 <td>type</td><td>The layer type</td><td>DynamicOpenSearch</td><td>/</td>
 </tr>
@@ -228,8 +236,8 @@ where the description contains the following properties:
 <td>serviceUrl</td><td>The url to opensearch service</td><td>A short string </td><td>/</td>
 </tr>
 <tr style="background-color: rgb(213, 247, 255);">
-<td colspan="4" align="center">Optionnal</td></tr>
-<tr>
+<td colspan="4" align="center">Optional</td></tr>
+</tr>
 <td>category</td><td>the category name to group the layer within a menu</td><td>A short string </td>
 <td>"Other"</td>
 </tr>
@@ -262,8 +270,8 @@ where the description contains the following properties:
 </tr>
 </table>
 
-#### 3.6.2 - geoJson layer
-To add a geoJson Layer, use the following command: <br/>
+#### 3.6.2 - GeoJson layer
+To add a GeoJson Layer, use the following command: <br/>
 ```
 var geoJsonDesc = {
     "category": "Other",
@@ -285,11 +293,23 @@ where the available options are the following:
 <th>Key</th><th>Description</th><th>Expected Value</th><th>Default value</th>
 </tr>
 <tr>
-<td>category</td><td>the category name to group the layer within a menu</td><td>A short string </td>
-<td>&nbsp;</td>
+<td colspan="4" align="center">Required</td></tr>
 </tr>
 <tr>
 <td>name</td><td>The layer name</td><td>A short string </td><td>&nbsp;</td>
+</tr>
+<tr>
+<td>type</td><td>The layer type</td><td>GeoJSON</td><td>/</td>
+</tr>
+<tr>
+<td>data</td><td>The required value to represent the type of json</td><td>JSON/Star/Constellation/planets\nFor more details of each json data type see backgroundSurveys.json</td><td>/</td>
+</tr>
+<tr>
+<td colspan="4" align="center">Optional</td></tr>
+</tr>
+<tr>
+<td>category</td><td>the category name to group the layer within a menu</td><td>A short string </td>
+<td>&nbsp;</td>
 </tr>
 <tr>
 <td>description</td><td>The layer description</td><td>A long string </td><td>&nbsp;</td>
@@ -318,8 +338,17 @@ where the available options are the following:
 * TODO : dataType -- confusion between the meaning from 3.6.1, 3.6.2 and 3.6.3, 3.6.4, 3.6.5
 To add a HIPS Layer, use the following command:
 ```
-var myOpenSearchLayer = new MizarWidget.HIPSLayer(ID, URL, options)
-mizar.addLayer(myOpenSearchLayer)
+var myHipsLayerDesc = {
+    "category": "Image",
+    "type": "healpix",
+    "name": "LFIColor Planck",
+    "baseUrl" : "http://demonstrator.telespazio.com/sitools/Alasky/PLANCK/LFIColor30-44-70",
+    "description": "Planck survey from CDS",
+    "visible": false,
+    "attribution": "Planck backbround from <img width='48' height='32' src=\"css/images/cds.svg\" />",
+    "background": false
+};
+mizar.addLayer(myHipsLayerDesc)
 ```
 where the available options are the following:
 <table border="0">
@@ -327,11 +356,26 @@ where the available options are the following:
 <th>Key</th><th>Description</th><th>Expected Value</th><th>Default value</th>
 </tr>
 <tr>
-<td>category</td><td>the category name to group the layer within a menu</td><td>A short string </td>
-<td>&nbsp;</td>
+<td colspan="4" align="center">Required</td></tr>
 </tr>
 <tr>
 <td>name</td><td>The layer name</td><td>A short string </td><td>&nbsp;</td>
+</tr>
+<tr>
+<td>type</td><td>The layer type</td><td>"healpix"</td><td>/</td>
+</tr>
+<tr>
+<td>baseUrl</td><td>The URL of the HIPS (Healpix images)</td><td>URL</td><td>&nbsp;</td>
+</tr>
+<tr>
+<td>background</td><td>A boolean to indicate that layer is an overlay</td><td>false</td><td>/</td>
+</tr>
+<tr>
+<td colspan="4" align="center">Optional</td></tr>
+</tr>
+<tr>
+<td>category</td><td>the category name to group the layer within a menu</td><td>A short string </td>
+<td>&nbsp;</td>
 </tr>
 <tr>
 <td>description</td><td>The layer description</td><td>A long string </td><td>&nbsp;</td>
@@ -359,12 +403,12 @@ where the available options are the following:
 </tr>
 </table>
 
-#### 3.6.4 - background layer
+#### 3.6.4 - Background layer
 ##### 3.6.4.1 - Set a predefined background survey
 There are several background surveys that are predefined by Mizar, which you can find in "data/backgroundSurveys.json".
 
 To set a background survey with Mizar, use the following command :
-`mizarWidget.setBackgroundSurvey(surveyName);`
+`mizarWidget.setBackgroundSurvey(surveyName)`
 Where `surveyName` can be : 
 * WISE RGB 
 * SpitzerI1I2I4color  
@@ -388,16 +432,49 @@ Where `surveyName` can be :
 * K DR4-23Ghz-13mm 
 
 ##### 3.6.4.2 - Set a custom background survey
-To set a custom background survey, use the following command `setCustomBackgroundSurvey(ID, URL, coordinateSystem, options)` where the ID is the unique identifier of a layer, URL is the URL of the HIPS (Healpix images) and coordinateSystem is either EQ (Equatorial J2000) or GAL (Galactic). The options are described as below : 
+To set a custom background survey, use the following command:
+```
+var customSurveyDescription = {
+    "type": "healpix",
+    "name": "Planck LFIColor30-44-70",
+    "baseUrl": "http://demonstrator.telespazio.com/sitools/Alasky/PLANCK/LFIColor30-44-70",
+    "icon": "css/images/star_icon.png",
+    "visible": false,
+    "background": true,
+    "coordSystem": "GAL",
+    "attribution": "Planck background from <img width='24' height='16' src=\"http://demonstrator.telespazio.com/mizar/css/images/cds.svg\" />",
+    "numberOfLevels": 1
+};
+mizar.setCustomBackgroundSurvey(customSurveyDescription);
+```
+where the description options are described as below : 
 <table>
 <tr>
 <th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
 </tr>
 <tr>
+<td colspan="4" align="center">Required</td></tr>
+</tr>
+<tr>
 <td>name</td><td>Name of the layer, which can be displayed</td><td>A short string</td><td>&nbsp;</td>
 </tr>
 <tr>
+<td>type</td><td>The layer type</td><td>"healpix"</td><td>/</td>
+</tr>
+<tr>
+<td>baseUrl</td><td>The URL of the HIPS (Healpix images)</td><td>URL</td><td>&nbsp;</td>
+</tr>
+<tr>
+<td>background</td><td>A boolean to indicate that layer is a background</td><td>true</td><td>/</td>
+</tr>
+<tr>
+<td colspan="4" align="center">Optional</td></tr>
+</tr>
+<tr>
 <td>description</td><td>Description of the layer, which can be displayed</td><td>A long string</td><td>&nbsp;</td>
+</tr>
+<tr>
+<td>coordSystem</td><td>either EQ (Equatorial J2000) or GAL (Galactic)</td><td>Enum("EQ" or "GAL")</td><td>"EQ"</td>
 </tr>
 <tr>
 <td>attribution</td><td>Copyright of the layer, which is displayed</td><td>A HTML string</td><td>&nbsp;</td>
@@ -413,22 +490,43 @@ To set a custom background survey, use the following command `setCustomBackgroun
 </tr>
 </table>
 
-### 3.6.6 - Add grid information
+### 3.6.5 - Add grid information
 In addition to data, adaptative grid information can be displayed as below: <br/>
 ```
-var grid = new MizarWidget.Grid(ID, coordinateSystem, options);
-mizar.addGrid(grid);
+var = gridDesc = {
+    "category": "Coordinate systems",
+    "type": "coordinateGrid",
+    "name": "Equatorial grid",
+    "visible": false,
+    "coordSystem": "EQ",
+    "color": "white",
+    "latFormat": "DMS",
+    "longFormat": "HMS"
+}
+mizar.addLayer(gridDesc);
 ```
-where coordinateSystem is either EQ or GAL and ID is an unique identifier to handle the grid (e.g remove a layer through its on ID). The options are described in the following table:
+The grid description options are described in the following table:
 <table border="0">
 <tr>
 <th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
 </tr>
 <tr>
-<td>category</td><td>Category where the grid is grouped in the GUI</td><td>A string</td><td>&nbsp;</td>
+<td colspan="4" align="center">Required</td></tr>
 </tr>
 <tr>
 <td>name</td><td>Name of the grid in the GUI</td><td>A string</td><td>&nbsp;</td>
+</tr>
+<tr>
+<td>type</td><td>The layer type</td><td>"coordinateGrid"</td><td>/</td>
+</tr>
+<tr>
+<td colspan="4" align="center">Optional</td></tr>
+</tr>
+<tr>
+<td>category</td><td>Category where the grid is grouped in the GUI</td><td>A string</td><td>"Other"</td>
+</tr>
+<tr>
+<td>coordSystem</td><td>Coordinate system represented by grid</td><td>A string</td><td>EQ</td>
 </tr>
 <tr>
 <td>visible</td><td>Set to true when the grid must be visible</td><td>Either true or false</td><td>true</td>
@@ -449,47 +547,62 @@ where coordinateSystem is either EQ or GAL and ID is an unique identifier to han
 
 ### 3.6.6 Operations on layers
 
-#### 3.6.6.1 - Get all ID layers
-To get all ID layers, use the following method : `mizar.getLayersID();`
+#### 3.6.6.1 - Get all layers
+To get all layers, use the following method : `mizar.getLayers()`
 
-#### 3.6.6.2 - Get all ID from a layer
-To get all ID from a layer, use the following method : `mizar.getRecordsID(layerID)`
+#### 3.6.6.2 - Get layer
+To get a single layer, use `mizar.getLayer(layerName)` where layerName is name of layer defined in backgroundSurveys.json.
 
-#### 3.6.6.3 - Remove a layer
-To remove a layer, use the following method: `mizar.removeLayer(layerID)`
+#### 3.6.6.3 - Get all observations from a layer
+To get all observations from a layer, use the following method : `mizar.getLayer(layerName).features`
 
-#### 3.6.6.4 - Remove a record from a layer
-To remove a record from a layer, use the following method: `mizar.removeRecord(urn)`
+#### 3.6.6.4 - Remove a layer
+To remove a layer, use the following method: `mizar.removeLayer(layer)`
 
-#### 3.6.6.5 - Get metadata from an ID
-`mizar.getMetadata(urn)`
+#### 3.6.6.5 - Remove observation from a layer
+TODO : Currently its not possible with API
 
-#### 3.6.6.6 - Handle opacity
-`mizar.setOpacity(layerID, boolean)`
+#### 3.6.6.6 - Get metadata from an observation
+Each observation extracted from layer with command described in 3.6.6.3 has `properties` object containing all available metadata.
 
-#### 3.6.6.7 - Handle visibility
-`mizar.setVisible(layerID, boolean)`
+#### 3.6.6.7 - Handle opacity
+To change opacity of the given layer use `layer.opacity(value)`, where value must be in range [0, 1].
 
-#### 3.6.6.8 - Highlight a shape
-This feature allows to hightlight a shape (point or polygon) by calling the following method `mizar.setHighLight(urnList)` where is urnList is an array of URN. Each URN is formed as it : `urn:<layerName>:<recordID>`.
+#### 3.6.6.8 - Handle visibility
+To change visibility of the given layer use `layer.visible(boolean)`.
 
-#### 3.6.6.9 - Handle visibility and its coverage for an existing MOC
+#### 3.6.6.9 - Highlight a shape
+This feature allows to hightlight a shape (point or polygon) by calling the following method `mizar.highlightObservation(featureData)` where featureData is an object containing : feature and layer.
+
+For more details see: explorer.html in examples folder. // TODO replace it by link
+
+#### 3.6.6.10 - Request MOC for an existing layer
 ```
-var mocIsDefined = mizar.hasMoc(layerID)
-if (mocIsDefined) { mizar.setMocVisible(layerId, boolean); var coverageValue = mizar.getCoverage(); }
+mizar.requestMoc(layer,callback);
 ```
+where callback is a function to be called on success or fail of moc computation.
+The function gets passed one argument: mocLayer(null if no moc exists for the given layer);
+Once moc retrieved you can change its visibility like any other layer.
 
-#### 3.6.6.10 - xmatch MOC and make it visible
+For more details see moc.html in examples folder. // TODO replace it by link
+
+#### 3.6.6.11 - xMatch several MOCs
 ```
-var coverageValue = mizar.xmatch(layerIDArray);
-mizar.setXmatchVisible(boolean);
+var intersectionLayer = mizar.xMatch(layerArray);
 ```
+where layerArray is array of layers containing the MOC(not MOC layers themselves), which you want to intersect.
+
+For more details see moc.html in examples folder. // TODO replace it by link
 
 ### 3.7 - Data transfer with SAMP
 TODO : Bear in mind that a website may already implement specific SAMP logics, so you should be careful not to break existing SAMP functionality with your own one.
 
 ### 3.8 - Convert VOTable to JSON
-To make easier the interface with VO services, a converter is available by calling the following command: `mizar.convertVotable2Json(URL);`
+To make easier the interface with VO services, a converter is available by calling the following command: `mizar.convertVotable2JsonFromURL(url, callback)`, where url is the url to votable and callback is a function which gets passed the transformed JSON.
+
+You can also use `mizar.convertVotable2JsonFromXML(xml, callback)`, where xml is a string containing the xml to transform.
+
+Finally, to have a quick visualization of your votable, you can just drag'n'drop it on Mizar's canvas.
 
 ### 3.9 - Handling rendering
 TODO : Specify returned result format.
@@ -512,37 +625,64 @@ var options = {
 var mizar = new MizarWidget('#mizarWidget-div', options);
 mizar.setBackgroundSurvey("IRIS");
 
-// Define custom layer
-var openSearchDesc = {
-    type: "DynamicOpenSearch",
-    name: "MyLayerID-0",
-    serviceUrl: "https://example.com/test"
-};
-var myOpenSearchLayer = mizar.addLayer(openSearchDesc);
+mizar.sky.subscribe("baseLayersReady", function(){
 
-// Go to m31
-mizar.goTo("m31");
+    // Define custom layer
+    var openSearchDesc = {
+        type: "DynamicOpenSearch",
+        name: "MyLayerID-0",
+        serviceUrl: "https://example.com/test"
+    };
+    var myOpenSearchLayer = mizar.addLayer(openSearchDesc);
 
-// Adjust FOV
-var fov = mizar.getCurrentFov();
-if (fov < 20) { mizar.setZoom(20)} 
+    // Go to point of interest
+    mizar.goTo("m31", function(){
+        // Start search on open search layer
+        var startSearch = function()
+        {
+            // Make open search layer visible
+            myOpenSearchLayer.visible(true);
 
-// Make open search layer visible
-myOpenSearchLayer.visible(true);
+            // Wait while searching results arrive
+            window.setTimeout(function(){
+                console.log("Opacity changed");
+                // Change opacity
+                myOpenSearchLayer.opacity(0.3);
+            }, 10000);
+        }
 
-// Wait while searching results arrive
-window.setTimeout(function(){
-    // Change opacity(must be between 0 and 1)
-    myOpenSearchLayer.opacity(0.3);
-}, 10000);
+        // Adjust FOV
+        var fov = mizar.getCurrentFov();
+        if (fov[1] <= 2) {
+            // Since name resolver zoomFov is 0.2, we'll always pass here
+            mizar.setZoom(1, startSearch);
+        }
+        else
+        {
+            startSearch();
+        }
+    });
 
-/* TBD
-// Browse metadata for a specific layer and highlight them for each record
-var metadataList = mizar.getMetadata("myLayerID-0");
-for(var metadata in metadataList["features"] ) {
-    var identifier = metadata["properties"]["identifier"];
-    sleep(10);
-    mizar.setHighLight(["myLayerID-0:"+identifier]);
-}
-*/
+    // Zoom to predefined feature when added
+    // Add its fits
+    mizar.subscribe("features:added", function(featureData){
+        if ( myOpenSearchLayer.name == featureData.layer.name )
+        {
+            var features = featureData.features;
+            // OpenSearch layer loading ended
+            // Show received features
+            for ( var i=0; i<featureData.features.length; i++ )
+            {
+                var feature = featureData.features[i];
+                if ( feature.properties.identifier == "HST_11130_0U_WFPC2_F814W_PC" )
+                {
+                    // Go to the choosen observation and request fits
+                    mizar.goTo(feature.properties.Ra + " " + feature.properties.Dec, function() {
+                        mizar.requestFits( {feature:feature, layer: myOpenSearchLayer} );
+                    });
+                }
+            }
+        }
+    });
+});
 ```
