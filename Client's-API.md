@@ -560,7 +560,7 @@ To get all observations from a layer, use the following method : `mizar.getLayer
 To remove a layer, use the following method: `mizar.removeLayer(layer)`
 
 #### 3.6.6.5 - Remove observation from a layer
-TODO : Currently its not possible with API
+TODO : Currently there is no method to do this :(
 
 #### 3.6.6.6 - Get metadata from an observation
 Each observation extracted from layer with command described in 3.6.6.3 has `properties` object containing all available metadata.
@@ -577,25 +577,40 @@ This feature allows to hightlight a shape (point or polygon) by calling the foll
 For more details see: explorer.html in examples folder. // TODO replace it by link
 
 #### 3.6.6.10 - Request MOC for an existing layer
-```
-mizar.requestMoc(layer,callback);
-```
+`mizar.requestMoc(layer,callback);`
 where callback is a function to be called on success or fail of moc computation.
 The function gets passed one argument: mocLayer(null if no moc exists for the given layer);
 Once moc retrieved you can change its visibility like any other layer.
 
-For more details see moc.html in examples folder. // TODO replace it by link
+For more details see [Moc example](http://demonstrator.telespazio.com/mizar/examples/moc.html)
 
 #### 3.6.6.11 - xMatch several MOCs
-```
-var intersectionLayer = mizar.xMatch(layerArray);
-```
+`var intersectionLayer = mizar.xMatch(layerArray);`
 where layerArray is array of layers containing the MOC(not MOC layers themselves), which you want to intersect.
 
-For more details see moc.html in examples folder. // TODO replace it by link
+For more details see [Moc example](http://demonstrator.telespazio.com/mizar/examples/moc.html)
 
 ### 3.7 - Data transfer with SAMP
 TODO : Bear in mind that a website may already implement specific SAMP logics, so you should be careful not to break existing SAMP functionality with your own one.
+
+To benefit SAMP communication between Mizar and other application supporting SAMP protocol you'll need to activate the following GUI's:
+```
+mizar.setSampGui(true);
+mizar.setCategoryGui(true);
+```
+To register Mizar on SAMP Hub, just click on ![](https://raw.githubusercontent.com/TPZF/RTWeb3D/master/app/css/images/samp_off.png) icon, then click on "Register" button.
+Once Mizar is registered, there are several scenarios become available:
+* Send the VOTable and images from Hub application to visualize in Mizar
+* Send background in viewport to other application:
+    - Choose the layer with Fits support
+    - Toggle fits
+    - Click on export button
+* Send fits of the given observation
+    - Show layer containing observations
+    - Click on observation which you want to be sent
+    - Click on ![](https://raw.githubusercontent.com/TPZF/RTWeb3D/master/app/css/images/exportSamp.png)
+* Send cutout-ed observation via samp(TODO : check it with background layers)
+* On every movement Mizar sends "coord.pointAt.sky" message with eye center ra/dec coordinates
 
 ### 3.8 - Convert VOTable to JSON
 To make easier the interface with VO services, a converter is available by calling the following command: `mizar.convertVotable2JsonFromURL(url, callback)`, where url is the url to votable and callback is a function which gets passed the transformed JSON.
