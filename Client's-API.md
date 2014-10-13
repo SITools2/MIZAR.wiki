@@ -700,8 +700,7 @@ To remove a layer, use the following method: `mizar.removeLayer(layer)`
 
 #### 3.6.7.5 - Remove observation from a layer
 To remove the given observation from layer use : `layer.removeFeature(observation)`<br/>
-NB: Currently this method is only available for layer of type VectorLayer.<br/>
-TODO: Make it available for all layers
+This method is only available for GeoJSON layer.<br/>
 
 #### 3.6.7.6 - Get metadata from an observation
 Each observation extracted from layer with command described in 3.6.6.3 has `properties` object containing all available metadata.
