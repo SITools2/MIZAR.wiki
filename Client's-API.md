@@ -190,16 +190,13 @@ To set the FOV level with Mizar, use the following method `mizar.setZoom(fovInDe
 * callback is a function to be called at the end of animation.
 
 ### 3.6 - Add a layer
-* TODO : Explain better the difference between openSearch and geoJson. Do you
-mean that geoJson should be used with number of objects less than
-1000?
 
 Five types of layers are available with Mizar : 
-* OpenSearch layer : Must be used if you want to display overlays with a number of records > 1000. The openSearch layer allows clients to search data on the server according to Healpix index and order numbers.
-* GeoJson layer : Must be used if you want to load the whole file in memory to display overlay.
+* OpenSearch layer : Must be used if you want to display overlays with a number of records > 10000. The openSearch layer allows clients to search data on the server according to Healpix index and order numbers.
+* GeoJson layer : Must be used if you want to load the whole file in memory to display overlay. Since it's loaded in memory, there could be some performance issues when the number of loaded features is more than 10000.
 * HIPS layer : Must be used to display only images
-* Grid coordinates
-* Planet layers
+* Grid coordinates : Currently there are two coordinate systems supported : Equatorial & Galactic.
+* Planet layers : Layers which used to represent planet raster data, based on WMS service.
 
 #### 3.6.1 - OpenSearch layer
 To add an opensearch Layer, use the following command:
