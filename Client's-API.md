@@ -709,7 +709,11 @@ To change opacity of the given layer use `layer.opacity(value)`, where value mus
 To change visibility of the given layer use `layer.visible(boolean)`.
 
 #### 3.6.7.9 - Highlight a shape
-This feature allows to hightlight a shape (point or polygon) by calling the following method `mizar.highlightObservation(featureData)` where featureData is an object containing : feature and layer.
+This feature allows to hightlight a shape (point or polygon) by calling the following method `mizar.highlightObservation(featureData, options)` where: <br/>
+* featureData is an object containing : Feature and layer.
+* options: Is an object containing highlight options:
+  - isExclusive : Boolean indicating if Mizar has to blur already selected observations before highligting the given one.
+  - color : The color of highlight
 
 For more details see [Explorer example](http://demonstrator.telespazio.com/mizar/examples/explorer.html)
 
