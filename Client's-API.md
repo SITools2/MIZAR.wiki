@@ -647,7 +647,7 @@ You can add elevation layer to your planet within "elevation" option, which coul
 <td>version</td><td>Version of wcs standard</td><td>A string : "2.0.x" or "1.0.x" is supported</td><td>2.0.0</td>
 </tr>
 <tr>
-<td>scale</td><td>Elevation scale value</td><td>A decimal value in [0, 1]</td><td>1</td>
+<td>scale</td><td>Elevation scale value</td><td>A decimal positive value</td><td>1</td>
 </tr>
 </table>
 
