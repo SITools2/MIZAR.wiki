@@ -353,7 +353,6 @@ To load a basic JSON file in Mizar as a GeoJSON layer, the "data" property is de
 </table>
 
 #### 3.6.3 - HIPS layer
-* TODO : dataType -- confusion between the meaning from 3.6.1, 3.6.2 and 3.6.3, 3.6.4, 3.6.5
 To add a HIPS Layer, use the following command:
 ```
 var myHipsLayerDesc = {
@@ -363,6 +362,7 @@ var myHipsLayerDesc = {
     "baseUrl" : "http://demonstrator.telespazio.com/sitools/Alasky/PLANCK/LFIColor30-44-70",
     "description": "Planck survey from CDS",
     "visible": false,
+    "format": "jpg",
     "attribution": "Planck backbround from <img width='48' height='32' src=\"css/images/cds.svg\" />",
     "background": false
 };
@@ -411,7 +411,7 @@ where the available options are the following:
 <td>color</td><td>HTML color of the overlay. If none, an automatic color is set</td><td>HTML color</td><td>Random color</td>
 </tr>
 <tr>
-<td>dataType</td><td>Datatype of the HIPS</td><td>Either jpeg or png</td><td>jpg</td>
+<td>format</td><td>Format of the HIPS</td><td>Either "jpg" or "png"</td><td>jpg</td>
 </tr>
 <tr>
 <td>fitsSupported</td><td>Set to true to represent FITS file in order to change the whole dynamic of the image</td><td>Either true or false</td><td>false</td>
@@ -501,7 +501,7 @@ where the description options are described as below :
 <td>numberOfLevels</td><td>Number of levels of HIPS</td><td>A numerical value >= 3 </td><td>5</td>
 </tr>
 <tr>
-<td>dataType</td><td>HIPS dataType</td><td>Either jpg or png</td><td>jpg</td>
+<td>format</td><td>HIPS format</td><td>Either jpg or png</td><td>jpg</td>
 </tr>
 <tr>
 <td>fitsSupported</td><td>Set to true when FITS is available in HIPS. This allows to load the FITS in a histogram and to change the cut</td><td>Either true or false</td><td>false</td>
