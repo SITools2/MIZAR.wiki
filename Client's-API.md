@@ -46,7 +46,8 @@ After calling, the variable mizar is the reference to Mizar instance.<br/>
 <br/>
 The different options are the following : 
 
-Basic options:
+### 3.1.1 - Basic options
+
 <table border="0">
 <tr>
 <th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
@@ -62,7 +63,7 @@ Basic options:
 </tr>
 </table>
 
-Navigation:
+### 3.1.2 - Navigation options
 <table border="0">
 <tr>
 <th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
@@ -84,7 +85,7 @@ Navigation:
 </tr>
 </table>
 
-Stats:
+### 3.1.3 - Stats
 <table border="0">
 <tr>
 <th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
@@ -97,6 +98,7 @@ Stats:
 </tr>
 </table>
 
+### 3.1.4 - Services
 In order to take the full benefit from using Mizar, there are services which are provided by SiTools2.
 Basically the initialization of "sitoolsBaseUrl" will be sufficient, but if you want to use your own service, it's still possible by defining "baseUrl" property for the following services:
 <table border="0">
@@ -133,6 +135,20 @@ Example:
 "nameResolver": {
     "baseUrl" : "http://demonstrator.telespazio.com/sitools/project/mizar/plugin/nameResolver"
 }
+
+Some of these services must be defined on layer initialization in "availableServices" parameter, such as: 
+ * OpenSearch : used to filter the open search results
+ * Moc : used to show(if it possible) the coverage(moc) layer for the given open search layer
+ * XMatch : used to extract the common coverage between to layers
+
+Example:
+mizar.addLayer({
+    "category": "Image",
+    "type": "DynamicOpenSearch",
+    "name": "Iso",
+    "serviceUrl": "http://demonstrator.telespazio.com/sitools/iso",
+    "availableServices": [ "Moc", "XMatch" ]
+});
 
 ### 3.2 - Set the GUI elements
 When embedding Mizar in the web page, it is possible to show or hide some GUI elements. In the following table, you will find the different methods to call so that you can control which element you want to show/hide.
@@ -257,13 +273,10 @@ where the description contains the following properties:
 <td>dataType</td><td>Datatype to represent in the menu</td><td>Either line or point</td><td>"line"</td>
 </tr>
 <tr>
-<td>moc</td><td>The MOC URL</td><td>an URL</td><td>TODO !</td>
-</tr>
-<tr>
 <td>opacity</td><td>The layer opacity</td><td>A decimal in [0, 1] </td><td>1</td>
 </tr>
 <tr>
-<td>availableServices</td><td>Set the services that can applied on the layer</td><td>TODO</td><td>TODO</td>
+<td>availableServices</td><td>Set the services that can be applied on the layer</td><td>The array containing the names of available services. For more details see: 3.1.4</td><td>[]</td>
 </tr>
 </table>
 
@@ -327,7 +340,7 @@ where the available options are the following:
 <td>dataType</td><td>Datatype to represent in the menu</td><td>Either line or point</td><td>"line"</td>
 </tr>
 <tr>
-<td>availableServices</td><td>Set the services that can applied on the layer</td><td>TODO</td><td>TODO</td>
+<td>availableServices</td><td>Set the services that can be applied on the layer</td><td>The array containing the names of available services. For more details see: 3.1.4</td><td>[]</td>
 </tr>
 </table>
 
@@ -414,7 +427,7 @@ where the available options are the following:
 <td>fitsSupported</td><td>Set to true to represent FITS file in order to change the whole dynamic of the image</td><td>Either true or false</td><td>false</td>
 </tr>
 <tr>
-<td>availableServices</td><td>Set the services that can applied on the layer</td><td>TODO</td><td>TODO</td>
+<td>availableServices</td><td>Set the services that can be applied on the layer</td><td>The array containing the names of available services. For more details see: 3.1.4</td><td>[]</td>
 </tr>
 </table>
 
