@@ -723,7 +723,7 @@ To change visibility of the given layer use `layer.visible(boolean)`.
 
 #### 3.6.7.9 - Highlight a shape
 This feature allows to hightlight a shape (point or polygon) by calling the following method `mizar.highlightObservation(featureData, options)` where: <br/>
-* featureData is an object containing : Feature and layer.
+* featureData is an object containing : feature and layer.
 * options: Is an object containing highlight options:
   - isExclusive : Boolean indicating if Mizar has to blur already selected observations before highligting the given one.
   - color : The color of highlight
@@ -743,6 +743,14 @@ For more details see [Moc example](http://demonstrator.telespazio.com/mizar/exam
 where layerArray is array of layers containing the MOC(not MOC layers themselves), which you want to intersect.
 
 For more details see [Moc example](http://demonstrator.telespazio.com/mizar/examples/moc.html)
+
+#### 3.6.7.12 - Request/remove FITS
+To request/remove fits of/from the given observation you should use these two snippets:<br/>
+`mizar.requestFits(featureData);` : to request<br/>
+`mizar.removeFits(featureData);` : to remove,<br/>
+where `featureData` is an object containing : feature and layer.
+
+For more details see [Explorer example](http://demonstrator.telespazio.com/mizar/examples/explorer.html)
 
 ### 3.7 - Data transfer with SAMP
 TODO : Bear in mind that a website may already implement specific SAMP logics, so you should be careful not to break existing SAMP functionality with your own one.
