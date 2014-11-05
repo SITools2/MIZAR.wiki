@@ -774,10 +774,31 @@ You can also use `mizar.convertVotable2JsonFromXML(xml, callback)`, where xml is
 Finally, to have a quick visualization of your votable, you can just drag'n'drop it on Mizar's canvas.
 
 ### 3.9 - Handling rendering
-TODO : Specify returned result format.
 
-This methods allows the user to know that the rendering of layers is over. The rendering concerns the layers and the movoTo method.<br/>
-`mizar.getRenderingStatus()` returns "finished" when the rendering is over
+Mizar and its layers can publish several events which could be used to handle rendering status:
+
+Mizar:
+ * "image:download" : when some observation download the FITS
+ * "image:add" : event published just before downloading FITS
+ * "image:remove" : event published when FITS of some observation has been removed
+ * "backgroundLayer:add" : when new background layer has been added
+ * "backgroundLayer:change" : when background imagery has been changed
+ * "additionalLayer:add" : when new additional layer has been added
+ * "mizarMode:toggle" : when mizar mode(Planet or Sky) has been toggled
+
+Layer:
+ * "visiblity:changed" : when the visibility of layer has been changed
+ * "features:added" : when layer received the new observations
+ * "startLoad" : when layer started sending the requests
+ * "endLoad" : when layer stopped sending the requests
+
+Example:
+```
+layer.subscribe("features:added", function(featureData){
+    // Show received features
+    console.log(featureData.features);
+});
+```
 
 ## 4 - Usage example
 ``` 
