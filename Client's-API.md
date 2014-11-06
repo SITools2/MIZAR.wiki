@@ -56,7 +56,7 @@ The different options are the following :
 <td>coordSystem</td><td>The initial coordinate system</td><td>Either EQ or GAL</td><td>EQ</td>
 </tr>
 <tr>
-<td>sitoolsBaseUrl</td><td>The url to SiTools2 server</td><td>String</td><td>http://demonstrator.telespazio.com/sitools (TBD)</td>
+<td>sitoolsBaseUrl</td><td>The url to SiTools2 server</td><td>String</td><td>http://demonstrator.telespazio.com/sitools</td>
 </tr>
 <tr>
 <td>debug</td><td>Mode debug</td><td>Either true or false</td><td>false</td>
@@ -132,9 +132,11 @@ Basically the initialization of "sitoolsBaseUrl" will be sufficient, but if you 
 </table>
 
 Example:
+```
 "nameResolver": {
     "baseUrl" : "http://demonstrator.telespazio.com/sitools/project/mizar/plugin/nameResolver"
 }
+```
 
 Some of these services must be defined on layer initialization in "availableServices" parameter, such as: 
  * OpenSearch : used to filter the open search results
@@ -142,6 +144,7 @@ Some of these services must be defined on layer initialization in "availableServ
  * XMatch : used to extract the common coverage between to layers
 
 Example:
+```
 mizar.addLayer({
     "category": "Image",
     "type": "DynamicOpenSearch",
@@ -149,6 +152,7 @@ mizar.addLayer({
     "serviceUrl": "http://demonstrator.telespazio.com/sitools/iso",
     "availableServices": [ "Moc", "XMatch" ]
 });
+```
 
 ### 3.2 - Set the GUI elements
 When embedding Mizar in the web page, it is possible to show or hide some GUI elements. In the following table, you will find the different methods to call so that you can control which element you want to show/hide.
@@ -731,7 +735,7 @@ This feature allows to hightlight a shape (point or polygon) by calling the foll
 For more details see [Explorer example](http://demonstrator.telespazio.com/mizar/examples/explorer.html)
 
 #### 3.6.7.10 - Request MOC for an existing layer
-`mizar.requestMoc(layer,callback);`
+`mizar.requestMoc(layer,callback)`
 where callback is a function to be called on success or fail of moc computation.
 The function gets passed one argument: mocLayer(null if no moc exists for the given layer);
 Once moc retrieved you can change its visibility like any other layer.
@@ -739,21 +743,20 @@ Once moc retrieved you can change its visibility like any other layer.
 For more details see [Moc example](http://demonstrator.telespazio.com/mizar/examples/moc.html)
 
 #### 3.6.7.11 - xMatch several MOCs
-`var intersectionLayer = mizar.xMatch(layerArray);`
+`var intersectionLayer = mizar.xMatch(layerArray)`
 where layerArray is array of layers containing the MOC(not MOC layers themselves), which you want to intersect.
 
 For more details see [Moc example](http://demonstrator.telespazio.com/mizar/examples/moc.html)
 
 #### 3.6.7.12 - Request/remove FITS
 To request/remove fits of/from the given observation you should use these two snippets:<br/>
-`mizar.requestFits(featureData);` : to request<br/>
-`mizar.removeFits(featureData);` : to remove,<br/>
+`mizar.requestFits(featureData)` : to request<br/>
+`mizar.removeFits(featureData)` : to remove,<br/>
 where `featureData` is an object containing : feature and layer.
 
 For more details see [Explorer example](http://demonstrator.telespazio.com/mizar/examples/explorer.html)
 
 ### 3.7 - Data transfer with SAMP
-TODO : Bear in mind that a website may already implement specific SAMP logics, so you should be careful not to break existing SAMP functionality with your own one.
 
 To benefit SAMP communication between Mizar and other application supporting SAMP protocol you'll need to activate the following GUI's:
 ```
