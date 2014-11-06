@@ -236,7 +236,7 @@ where the description contains the following properties:
 <tr>
 <th>Key</th><th>Description</th><th>Expected Value</th><th>Default value</th>
 </tr>
-<tr>
+<tr style="background-color: rgb(213, 247, 255);">
 <td colspan="4" align="center">Required</td></tr>
 </tr>
 <tr>
@@ -302,7 +302,7 @@ where the available options are the following:
 <tr>
 <th>Key</th><th>Description</th><th>Expected Value</th><th>Default value</th>
 </tr>
-<tr>
+<tr style="background-color: rgb(213, 247, 255);">
 <td colspan="4" align="center">Required</td></tr>
 </tr>
 <tr>
@@ -314,7 +314,7 @@ where the available options are the following:
 <tr>
 <td>data</td><td>The required value to represent the type of json</td><td>JSON<br/>For more details see the paragraph below</td><td>/</td>
 </tr>
-<tr>
+<tr style="background-color: rgb(213, 247, 255);">
 <td colspan="4" align="center">Optional</td></tr>
 </tr>
 <tr>
@@ -350,7 +350,7 @@ To load a basic JSON file in Mizar as a GeoJSON layer, the "data" property is de
 <tr>
 <th>Key</th><th>Description</th><th>Expected Value</th><th>Default value</th>
 </tr>
-<tr>
+<tr style="background-color: rgb(213, 247, 255);">
 <td colspan="4" align="center">Required</td></tr>
 </tr>
 <tr>
@@ -383,7 +383,7 @@ where the available options are the following:
 <tr>
 <th>Key</th><th>Description</th><th>Expected Value</th><th>Default value</th>
 </tr>
-<tr>
+<tr style="background-color: rgb(213, 247, 255);">
 <td colspan="4" align="center">Required</td></tr>
 </tr>
 <tr>
@@ -398,7 +398,7 @@ where the available options are the following:
 <tr>
 <td>background</td><td>A boolean to indicate that layer is an overlay</td><td>false</td><td>/</td>
 </tr>
-<tr>
+<tr style="background-color: rgb(213, 247, 255);">
 <td colspan="4" align="center">Optional</td></tr>
 </tr>
 <tr>
@@ -480,7 +480,7 @@ where the description options are described as below :
 <tr>
 <th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
 </tr>
-<tr>
+<tr style="background-color: rgb(213, 247, 255);">
 <td colspan="4" align="center">Required</td></tr>
 </tr>
 <tr>
@@ -495,7 +495,7 @@ where the description options are described as below :
 <tr>
 <td>background</td><td>A boolean to indicate that layer is a background</td><td>true</td><td>/</td>
 </tr>
-<tr>
+<tr style="background-color: rgb(213, 247, 255);">
 <td colspan="4" align="center">Optional</td></tr>
 </tr>
 <tr>
@@ -538,7 +538,7 @@ The grid description options are described in the following table:
 <tr>
 <th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
 </tr>
-<tr>
+<tr style="background-color: rgb(213, 247, 255);">
 <td colspan="4" align="center">Required</td></tr>
 </tr>
 <tr>
@@ -547,7 +547,7 @@ The grid description options are described in the following table:
 <tr>
 <td>type</td><td>The layer type</td><td>"coordinateGrid"</td><td>/</td>
 </tr>
-<tr>
+<tr style="background-color: rgb(213, 247, 255);">
 <td colspan="4" align="center">Optional</td></tr>
 </tr>
 <tr>
@@ -610,7 +610,7 @@ Basic options:
 <tr>
 <th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
 </tr>
-<tr>
+<tr style="background-color: rgb(213, 247, 255);">
 <td colspan="4" align="center">Required</td></tr>
 </tr>
 <tr>
@@ -619,7 +619,7 @@ Basic options:
 <tr>
 <td>type</td><td>The layer type</td><td>"Planet"</td><td>/</td>
 </tr>
-<tr>
+<tr style="background-color: rgb(213, 247, 255);">
 <td colspan="4" align="center">Optional</td></tr>
 </tr>
 <tr>
@@ -638,7 +638,7 @@ You can add elevation layer to your planet within "elevation" option, which coul
 <tr>
 <th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
 </tr>
-<tr>
+<tr style="background-color: rgb(213, 247, 255);">
 <td colspan="4" align="center">Required</td></tr>
 </tr>
 <tr>
@@ -647,7 +647,7 @@ You can add elevation layer to your planet within "elevation" option, which coul
 <tr>
 <td>coverage</td><td>The name of coverage to use</td><td></td><td>/</td>
 </tr>
-<tr>
+<tr style="background-color: rgb(213, 247, 255);">
 <td colspan="4" align="center">Optional</td></tr>
 </tr>
 <tr>
@@ -666,7 +666,7 @@ To vizualize the planet, you must define WMS layers which could be described wit
 <tr>
 <th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
 </tr>
-<tr>
+<tr style="background-color: rgb(213, 247, 255);">
 <td colspan="4" align="center">Required</td></tr>
 </tr>
 <tr>
@@ -678,7 +678,7 @@ To vizualize the planet, you must define WMS layers which could be described wit
 <tr>
 <td>layers</td><td>The list of layers to request</td><td>A string with layer names separated by "," character</td><td>/</td>
 </tr>
-<tr>
+<tr style="background-color: rgb(213, 247, 255);">
 <td colspan="4" align="center">Optional</td></tr>
 </tr>
 <tr>
