@@ -608,6 +608,16 @@ var = planetDesc = {
 mizar.addLayer(planetDesc);
 mizar.viewPlanet("Venus");
 ```
+Or, if the planet layer already exists(the case of : "Mars" & "Earth"), you can add new WMS layer to it by following snippet:
+```
+var earthLayer = mizar.getLayer("Earth");
+var wmsDesc = {
+    "name": "Earth layer",
+    "baseUrl": "http://link.to.mapserver"
+    "layers": "WMS-LayerName"
+}
+mizar.addLayer(wmsDesc, earthLayer);
+```
 The planet description options are described in the following table:
 Basic options:
 <table border="0">
