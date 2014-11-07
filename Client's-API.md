@@ -141,7 +141,7 @@ Example:
 Some of these services must be defined on layer initialization in "availableServices" parameter, such as: 
  * OpenSearch : used to filter the open search results
  * Moc : used to show(if it possible) the coverage(moc) layer for the given open search layer
- * XMatch : used to extract the common coverage between to layers
+ * XMatch : used to extract the common coverage between two layers
 
 Example:
 ```
