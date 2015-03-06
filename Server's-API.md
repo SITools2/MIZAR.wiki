@@ -51,11 +51,6 @@ The reverse name resolver is a service that provides the object name based on lo
 The API is the following : 
 <baseUrl>/nameResolver/**{referenceFrame}**/**{coordinates-order}**
 
-### 1 - Request query parameters
-|    parameter   |               Value                |       Description          |
-|----------------|:----------------------------------:|---------------------------:|
-| nameResolver   |  One of CDS, IMCCE, ALL (default)  | The selected name resolver |
-
 ### 1 - Request template parameter
 |    parameter   |               Value                |       Description          |
 |----------------|:----------------------------------:|---------------------------:|
@@ -69,7 +64,7 @@ The API is the following :
 * STATUS 503 : This error happens when the time between two queries is inferior to 6 seconds 
 * STATUS 404 : This error happens when no result is returned from the reverse name resolver 
 
-### 4 - GeoJSon format
+### 3 - GeoJSon format
 {
     "totalResults": 1,
     "type": "FeatureCollection",
