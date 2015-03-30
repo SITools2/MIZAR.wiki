@@ -20,7 +20,7 @@
 [_____ 3.6.4.2 - Set a custom background survey](#set_a_custom_background_survey)  
 [___ 3.6.5 - Add grid information](#add_grid_information)  
 [___ 3.6.6 - Planet layers](#planet_layers)  
-[___ 3.6.7 - MOC layer](#moc_layer)
+[___ 3.6.7 - MOC layer](#moc_layer)  
 [_3.7 - Operations on layers](#operations_on_layers)  
 [___ 3.7.1 - Get all layers](#get_all_layers)  
 [___ 3.7.2 - Get layer](#get_layer")  
