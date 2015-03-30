@@ -972,3 +972,13 @@ mizar.sky.subscribe("baseLayersReady", function(){
 | col 3 is      | right-aligned | $1600 |
 | col 2 is      | centered      |   $12 |
 | zebra stripes | are neat      |    $1 |
+
+TODO:
+properties.title
+properties.identifier
+properties.thumbnail
+properties.quicklook
+properties.others
+services.download
+services.download.mimetype (!!)
+services.download.url
