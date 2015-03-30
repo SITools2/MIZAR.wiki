@@ -99,74 +99,35 @@ The different options are the following :
 
 <a name="navigation_options"/>
 ### 3.1.2 - Navigation options
-<table border="0">
-<tr>
-<th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
-</tr>
-<tr>
-<td>initTarget</td><td>The initial position when Mizar starts</td><td>An array with coordinates (latitude and longitude) in decimal degrees in the system defined by initCoordinateSystems parameter</td><td>[0,0]</td>
-</tr>
-<tr>
-<td>minFov</td><td>The minimum field of view that Mizar can reach</td><td>A numerical value > 0</td><td>0.001</td>
-</tr>
-<tr>
-<td>initFov</td><td>The field of view in degree of the viewport when Mizar starts</td><td>0 &lt; A numerical value &lt; 180</td><td>20</td>
-</tr>
-<tr>
-<td>zoomFactor</td><td>The zoom factor that is applied when the user zooms in/out</td><td>A numerical value >= 0</td><td>0</td>
-</tr>
-<tr>
-<td>inertia</td><td>Use the inertia effect of the globe</td><td>Either true or false</td><td>false</td>
-</tr>
-</table>
+| Key           | Description                                    | Expected value      | Default value  |
+| ------------- |:----------------------------------------------:| -------------------:|---------------:|
+| initTarget    | The initial position when Mizar starts         |An array with coordinates (latitude and longitude) in decimal degrees in the system defined by initCoordinateSystems parameter |           [0,0]|
+| minFov        | The minimum field of view that Mizar can reach | A numerical value > 0 |        0.001 |
+| initFov       | The field of view in degree of the viewport when Mizar starts |0 &lt; A numerical value &lt; 180 | 20 |
+| zoomFactor    |The zoom factor that is applied when the user zooms in/out< | A numerical value >= 0 | 0 
+| inertia       | Use the inertia effect of the globe            | Either true or false |         false |
 
 <a name="stats"/>
 ### 3.1.3 - Stats
-<table border="0">
-<tr>
-<th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
-</tr>
-<tr>
-<td>verbose</td><td>Verbose mode</td><td>Either true or false</td><td>false</td>
-</tr>
-<tr>
-<td>visible</td><td>Is visible</td><td>Either true or false</td><td>false</td>
-</tr>
-</table>
+| Key           | Description                                    | Expected value      | Default value  |
+| ------------- |:----------------------------------------------:| -------------------:|---------------:|
+| verbose       | Verbose mode                                   |Either true or false | false          |
+| visible       | Is visible                                     | Either true or false| false          |
 
 <a name="services"/>
 ### 3.1.4 - Services
 In order to take the full benefit from using Mizar, there are services which are provided by SiTools2.
 Basically the initialization of "sitoolsBaseUrl" will be sufficient, but if you want to use your own service, it's still possible by defining "baseUrl" property for the following services:
-<table border="0">
-<tr>
-<th>Service</th><th>Option name</th>
-</tr>
-<tr>
-<td>Name resolver</td><td>nameResolver</td>
-</tr>
-<tr>
-<td>Reverse name resolver</td><td>reverseNameResolver</td>
-</tr>
-<tr>
-<td>Moc service</td><td>coverageService</td>
-</tr>
-<tr>
-<td>Solar objects</td><td>solarObjects</td>
-</tr>
-<tr>
-<td>Cut out</td><td>cutOut</td>
-</tr>
-<tr>
-<td>Healpix cut</td><td>healpixCut</td>
-</tr>
-<tr>
-<td>Context sharing</td><td>shortener</td>
-</tr>
-<tr>
-<td>Interconnection between applications using SAMP</td><td>votable2geojson</td>
-</tr>
-</table>
+| Service                                       | Option name                         |
+| --------------------------------------------- | -----------------------------------:|
+| Name resolver                                 | nameResolver                        |
+| Reverse name resolver                         | reverseNameResolver                 |
+| Moc service                                   | coverageService                     |
+| Solar objects                                 | solarObjects                        |
+| Cut out                                       | cutOut                              |
+| Healpix cut                                   | healpixCut                          |
+| Context sharing                               | shortener                           |
+|Interconnection between applications using SAMP| votable2geojson                     |
 
 Example:
 ```
@@ -194,42 +155,18 @@ mizar.addLayer({
 <a name="set_the_GUI_elements"/>
 ### 3.2 - Set the GUI elements
 When embedding Mizar in the web page, it is possible to show or hide some GUI elements. In the following table, you will find the different methods to call so that you can control which element you want to show/hide.
-
-<table border="0">
-<tr>
-<th>GUI element</th><th>Description</th><th>Method</th><th>Default value</th>
-</tr>
-<tr>
-<td>Compass</td><td>The compass to show the orientation in the sky</td><td>setCompassGui(boolean)</td><td>false</td>
-</tr>
-<tr>
-<td>Name resolver</td><td>The search position element</td><td>setNameResolverGui(boolean)</td><td>false</td>
-</tr>
-<tr>
-<td>2D map</td><td>The 2D map to know the position in the sky</td><td>set2dMapGui(boolean)</td><td>false</td>
-</tr>
-<tr>
-<td>ShortenerUrl</td><td>The link to share the current Mizar widget view</td><td>setShortenerUrlGui(boolean)</td><td>false</td>
-</tr>
-<tr>
-<td>Samp</td><td>The Samp protocol to allow communication between VO tools</td><td>setSampGui(boolean)</td><td>false</td>
-</tr>
-<tr>
-<td>Category</td><td>The category menu</td><td>setCategoryGui(boolean)</td><td>false</td>
-</tr>
-<tr>
-<td>Angle distance</td><td>The angle distance GUI to measure an angle distance</td><td>setAngleDistanceGui(boolean)</td><td>false</td>
-</tr>
-<tr>
-<td>ReverseNameResolver</td><td>The reverse name resolver GUI</td><td>setReverseNameResolverGui(boolean)</td><td>false</td>
-</tr>
-<tr>
-<td>Image viewer</td><td>The loaded images viewer</td><td>setImageViewerGui(boolean)</td><td>false</td>
-</tr>
-<tr>
-<td>Position tracker</td><td>Position tracker to display the mouse position in current coordinate system</td><td>setPositionTrackerGui(boolean)</td><td>true</td>
-</tr>
-</table>
+| GUI Element      | Description                          | Method                        | Option name |
+| ---------------- | ------------------------------------ | -----------------------------:| -----------:|
+| Compass          | The compass to show the orientation in the sky | setCompassGui(boolean) | false    |
+| Name resolver    | The search position element          | setNameResolverGui(boolean)   | false       |
+| 2D map           | The 2D map to know the position in the sky | set2dMapGui(boolean)    | false       |
+| ShortenerUrl     | The link to share the current Mizar widget view | setShortenerUrlGui(boolean) | false |
+| Samp             | The Samp protocol to allow communication between VO tools | setSampGui(boolean) | false |
+| Category         | The category menu                    | setCategoryGui(boolean)       | false       |
+| Angle distance   | The angle distance GUI to measure an angle distance | setAngleDistanceGui(boolean)|  false |
+| ReverseNameResolver | The reverse name resolver GUI     | setReverseNameResolverGui(boolean)| false   |
+| Image viewer     | The loaded images viewer             | setImageViewerGui(boolean)    | false       |
+| Position tracker | Position tracker to display the mouse position in the current coordinate system | setPositionTrackerGui(boolean) | true |
 
 <a name="point_to_a_given_location"/>
 ### 3.3 - Point to a given location
@@ -278,6 +215,7 @@ var openSearchDesc = {
 mizar.addLayer(openSearchDesc);
 ```
 where the description contains the following properties:
+
 <table border="0">
 <tr>
 <th>Key</th><th>Description</th><th>Expected Value</th><th>Default value</th>
@@ -957,11 +895,7 @@ mizar.sky.subscribe("baseLayersReady", function(){
     });
 });
 ```
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+
 
 TODO:
 properties.title
