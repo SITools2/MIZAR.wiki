@@ -156,7 +156,9 @@ mizar.addLayer({
 
 <a name="set_the_GUI_elements"/>
 ### 3.2 - Set the GUI elements
-When embedding Mizar in the web page, it is possible to show or hide some GUI elements. In the following table, you will find the different methods to call so that you can control which element you want to show/hide.
+When embedding Mizar in the web page, it is possible to show or hide some GUI elements. 
+![alt text](https://raw.githubusercontent.com/SITools2/RTWeb3D/gh-pages/images/GUI.png "MIZAR GUI")
+In the following table, you will find the different methods to call so that you can control which element you want to show/hide.
 
 | GUI Element      | Description                          | Method                        | Option name |
 | ---------------- | ------------------------------------ | -----------------------------:| -----------:|
