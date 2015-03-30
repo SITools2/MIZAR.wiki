@@ -34,7 +34,7 @@
 [___ 3.7.10 - Request MOC for an existing layer](#request_MOC_for_an_existing_layer)  
 [___ 3.7.11 - xMatch several MOCs](#xMatch_several_MOCs)  
 [___ 3.7.12 - Request_remove FITS](#Request_remove_FITS)    
-[_3.8 - How the the GeoJSON layer is represented in MIZAR](#geojson_representation)        
+[_3.8 - How the GeoJSON layer is represented in MIZAR](#geojson_representation)        
 [_3.9 - Data transfer with SAMP](#data_transfer_with_SAMP)   
 [_3.10 - Convert VOTable to JSON](#convert_VOTable_to_JSON)  
 [_3.11 - Handling rendering](#handling_rendering)  
@@ -846,7 +846,7 @@ Once Mizar is registered, there are several scenarios become available:
 * On every movement Mizar sends "coord.pointAt.sky" message with eye center ra/dec coordinates
 
 <a name="geojson_representation"/>
-### 3.8 - How the the GeoJSON layer is represented in MIZAR]
+### 3.8 - How the GeoJSON layer is represented in MIZAR]
 Here is a GeoJSON response :
 ```
 {
