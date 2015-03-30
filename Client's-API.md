@@ -51,7 +51,7 @@ Mizar Widget is a sky visualization tool running in a browser and able to both e
 <script type="text/javascript" src="http://voparis-sitools.obspm.fr/sitools/app/api/v1/jquery-1.9.1.min.js" charset="utf-8"></script>
 <!-- insert this snippet where you want MizarWidget viewer to appear and after the loading of jQuery -->
 <div id="mizarWidget-div" width="400" height="400"></div>
-<script type="text/javascript" src="http://voparis-sitools.obspm.fr/app/api/v1/mizarWidget.min.js" charset="utf-8"></script>
+<script type="text/javascript" src="http://mizarlite.ias.u-psud.fr/MizarWidget.min.js" charset="utf-8"></script>
 <script type="text/javascript">
 window.onload = function(){
     var options = {};
@@ -72,7 +72,7 @@ var options = {
     "stats": {
         "visible": true
     },
-    "sitoolsBaseUrl": "http://voparis-sitools.obspm.fr/sitools",
+    "sitoolsBaseUrl": "http://demonstrator.telespazio.com/sitools",
     "navigation": {
         "initTarget": [0,0],
         "initFov": 20,
