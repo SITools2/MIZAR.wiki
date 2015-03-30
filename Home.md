@@ -11,10 +11,5 @@ Introducing MIZAR - why <br/>we built it and what it does | Step by step tutoria
 
 ## Need help?
 You can use the [developers mailing list ](http://sourceforge.net/p/sitools2/bugs)(still on sourceforge, for 2014)
-<br/>
-<br/>
-<br/>
-<br/>
-[Home](/SITools2/RTWeb3D/wiki/Home) | [Tutorial Guide](/SITools2/RTWeb3D/wiki/Tutorial guide) | [Technical documentation](/SITools2/RTWeb3D/wiki/Technical documentation) | Copyright 2010-2014 CNES
-![CNES](http://sitools.akka.eu/img/logo_CNES.png)
+
 
