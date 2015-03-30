@@ -91,21 +91,11 @@ The different options are the following :
 
 <a name="basic_options"/>
 ### 3.1.1 - Basic options
-
-<table border="0">
-<tr>
-<th>Key</th><th>Description</th><th>Expected value</th><th>Default value</th>
-</tr>
-<tr>
-<td>coordSystem</td><td>The initial coordinate system</td><td>Either EQ or GAL</td><td>EQ</td>
-</tr>
-<tr>
-<td>sitoolsBaseUrl</td><td>The url to SiTools2 server</td><td>String</td><td>http://demonstrator.telespazio.com/sitools</td>
-</tr>
-<tr>
-<td>debug</td><td>Mode debug</td><td>Either true or false</td><td>false</td>
-</tr>
-</table>
+| Key           | Description                                    | Expected value      | Default value  |
+| ------------- |:----------------------------------------------:| -------------------:|---------------:|
+| coordSystem   | The initial coordinate system                  | Either EQ or GAL    |             EQ |
+| sitoolsBaseUrl| The url to SiTools2 server                     | String              |  http://demonstrator.telespazio.com/sitools |
+| debug         | Mode debug                                     | Either true or false|          false |
 
 <a name="navigation_options"/>
 ### 3.1.2 - Navigation options
