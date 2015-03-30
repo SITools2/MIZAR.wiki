@@ -1,6 +1,6 @@
 ##### Table of Contents  
 [1 - Overview](#overview)  
-[2 - Embedding in a web page](#embedding in a web page)  
+[2 - Embedding in a web page](#embedding_in_a_web_page)  
 [3 - JavaScript API](#javaScript API)  
 [  3.1 - Create a Mizar instance](#create a Mizar instance)  
 [    3.1.1 - Basic options](#basic options)  
@@ -42,7 +42,7 @@
 ## 1 - Overview
 Mizar Widget is a sky visualization tool running in a browser and able to both embed Mizar in a web page and to handle it through its JavaScript API.
 
-<a name="embedding in a web page"/>
+<a name="embedding_in_a_web_page"/>
 ## 2 - Embedding in a web page
 
 ``` 
