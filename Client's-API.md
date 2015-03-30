@@ -1,13 +1,6 @@
 ##### Table of Contents  
-[1 - Overview](#Overview) 
- 
-[2 - Embedding in a web page](#2 - Embedding in a web page)
+[Overview](#Overview) 
 
-[3 - JavaScript API](#3 - JavaScript API) 
-
-[3.1 - Create a Mizar instance](#3.1 - Create a Mizar instance)
-
-[3.1.1 - Basic options](##3.1.1 - Basic options)
 
 
 
