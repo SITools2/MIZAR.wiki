@@ -739,6 +739,9 @@ The MOC options are described in the following table:
 <td>category</td><td>Category where the MOC is grouped in the GUI</td><td>A string</td><td>"Other"</td>
 </tr>
 <tr>
+<td>description</td><td>The layer description</td><td>A long string </td><td>""</td>
+</tr>
+<tr>
 <td>visible</td><td>Set to true when the MOC must be visible</td><td>Either true or false</td><td>true</td>
 </tr>
 <tr>
