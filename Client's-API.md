@@ -118,6 +118,7 @@ The different options are the following :
 ### 3.1.4 - Services
 In order to take the full benefit from using Mizar, there are services which are provided by SiTools2.
 Basically the initialization of "sitoolsBaseUrl" will be sufficient, but if you want to use your own service, it's still possible by defining "baseUrl" property for the following services:
+
 | Service                                       | Option name                         |
 | --------------------------------------------- | -----------------------------------:|
 | Name resolver                                 | nameResolver                        |
@@ -155,6 +156,7 @@ mizar.addLayer({
 <a name="set_the_GUI_elements"/>
 ### 3.2 - Set the GUI elements
 When embedding Mizar in the web page, it is possible to show or hide some GUI elements. In the following table, you will find the different methods to call so that you can control which element you want to show/hide.
+
 | GUI Element      | Description                          | Method                        | Option name |
 | ---------------- | ------------------------------------ | -----------------------------:| -----------:|
 | Compass          | The compass to show the orientation in the sky | setCompassGui(boolean) | false    |
