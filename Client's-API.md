@@ -33,7 +33,7 @@
 [___ 3.7.9 - Highlight a shape](#highlight_a_shape)  
 [___ 3.7.10 - Request MOC for an existing layer](#request_MOC_for_an_existing_layer)  
 [___ 3.7.11 - xMatch several MOCs](#xMatch_several_MOCs)  
-[___ 3.7.12 - Request_remove FITS](#Request_remove_FITS)
+[___ 3.7.12 - Request_remove FITS](#Request_remove_FITS)    
 [_3.8 - How the the GeoJSON layer is represented in MIZAR](#geojson_representation)        
 [_3.9 - Data transfer with SAMP](#data_transfer_with_SAMP)   
 [_3.10 - Convert VOTable to JSON](#convert_VOTable_to_JSON)  
