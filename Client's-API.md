@@ -704,7 +704,7 @@ For more details see: [Mars example](http://demonstrator.telespazio.com/mizar/ex
 
 <a name="moc_layer"/>
 ### 3.6.7 - MOC layer
-In addition to data, a MOC can be displayed as below: <br/>
+In addition to data, a MOC in ICRS reference frame can be displayed as below: <br/>
 ```
 var mocDesc = {
     "category": "Other",
@@ -735,9 +735,6 @@ The MOC options are described in the following table:
 </tr>
 <tr>
 <td>category</td><td>Category where the MOC is grouped in the GUI</td><td>A string</td><td>"Other"</td>
-</tr>
-<tr>
-<td>coordSystem</td><td>Coordinate system represented by grid</td><td>Enum("EQ" or "GAL")</td><td>"EQ"</td>
 </tr>
 <tr>
 <td>visible</td><td>Set to true when the MOC must be visible</td><td>Either true or false</td><td>true</td>
