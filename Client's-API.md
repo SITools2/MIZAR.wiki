@@ -550,7 +550,7 @@ The grid description options are described in the following table:
 <td>category</td><td>Category where the grid is grouped in the GUI</td><td>A string</td><td>"Other"</td>
 </tr>
 <tr>
-<td>coordSystem</td><td>Coordinate system represented by grid</td><td>A string</td><td>EQ</td>
+<td>coordSystem</td><td>Coordinate system represented by grid</td><td>Enum("EQ" or "GAL")</td><td>"EQ"</td>
 </tr>
 <tr>
 <td>visible</td><td>Set to true when the grid must be visible</td><td>Either true or false</td><td>true</td>
