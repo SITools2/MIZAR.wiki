@@ -255,6 +255,7 @@ where the description contains the following properties:
 <tr>
 <td colspan="4" align="center">Optional</td></tr>
 </tr>
+<tr>
 <td>category</td><td>the category name to group the layer within a menu</td><td>A short string </td>
 <td>"Other"</td>
 </tr>
