@@ -283,6 +283,9 @@ where the description contains the following properties:
 <tr>
 <td>availableServices</td><td>Set the services that can be applied on the layer</td><td>The array containing the names of available services. For more details see: 3.1.4</td><td>[]</td>
 </tr>
+<tr>
+<td>displayProperties</td><td>List of keywords to present. The others keywords are presented in "others" keyword</td><td>example : identifier, title</td><td>[]</td>
+</tr>
 </table>
 
 #### 3.6.2 - GeoJson layer
