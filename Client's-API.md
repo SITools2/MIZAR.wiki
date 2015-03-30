@@ -33,10 +33,11 @@
 [___ 3.7.9 - Highlight a shape](#highlight_a_shape)  
 [___ 3.7.10 - Request MOC for an existing layer](#request_MOC_for_an_existing_layer)  
 [___ 3.7.11 - xMatch several MOCs](#xMatch_several_MOCs)  
-[___ 3.7.12 - Request_remove FITS](#Request_remove_FITS)  
-[_3.8 - Data transfer with SAMP](#data_transfer_with_SAMP)  
-[_3.9 - Convert VOTable to JSON](#convert_VOTable_to_JSON)  
-[_3.10 - Handling rendering](#handling_rendering)  
+[___ 3.7.12 - Request_remove FITS](#Request_remove_FITS)
+[_3.8 - How the the GeoJSON layer is represented in MIZAR](#geojson_representation)       
+[_3.9 - Data transfer with SAMP](#data_transfer_with_SAMP)   
+[_3.10 - Convert VOTable to JSON](#convert_VOTable_to_JSON)  
+[_3.11 - Handling rendering](#handling_rendering)  
 [4 - Usage example](#usage_example)  
 
 <a name="overview"/>
@@ -157,7 +158,7 @@ mizar.addLayer({
 <a name="set_the_GUI_elements"/>
 ### 3.2 - Set the GUI elements
 When embedding Mizar in the web page, it is possible to show or hide some GUI elements. 
-![alt text](https://raw.githubusercontent.com/SITools2/RTWeb3D/gh-pages/images/GUI.png "MIZAR GUI")
+![](https://raw.githubusercontent.com/SITools2/RTWeb3D/gh-pages/images/GUI.png "MIZAR GUI")
 In the following table, you will find the different methods to call so that you can control which element you want to show/hide.
 
 | GUI Element      | Description                          | Method                        | Option name |
@@ -843,6 +844,90 @@ Once Mizar is registered, there are several scenarios become available:
     - Click on ![](https://raw.githubusercontent.com/TPZF/RTWeb3D/master/app/css/images/exportSamp.png)
 * Send cutout-ed observation via samp(TODO : check it with background layers)
 * On every movement Mizar sends "coord.pointAt.sky" message with eye center ra/dec coordinates
+
+<a name="geojson_representation"/>
+### 3.8 - How the the GeoJSON layer is represented in MIZAR]
+Here is a GeoJSON response :
+```
+{
+   "features": [
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [[[199.89386974238522,-12.718711269167299],[199.8440358491079,-12.718711266507693],[199.8440310650965,-12.767322370100011],[199.89387452093231,-12.767322372770128],[199.89386974238522,-12.718711269167299]]],
+                "type": "Polygon"
+            },
+            "properties": {
+                "crs": {
+                    "type": "name",
+                    "properties": {
+                        "name": "equatorial.ICRS"
+                    }
+                },
+		"title":"HST_07909",
+		"identifier":"HST_07909_CS_WFPC2_F606W_WF",
+                "TelescopeName":"HST/HLA",
+		"Instrument":"WFPC2",
+		"Ra":199.871366999,
+		"Dec":-12.744627868,
+                "thumbnail":"https://c2.staticflickr.com/4/3671/10253524335_f8deed215f_s.jpg",
+		"quicklook":"https://www.dropbox.com/s/qlwi8cal8iuolqe/ngc5076.jpg",
+                "Category":"SCIENCE",
+		"others" : {
+		        "AccessRef":"http://archives.esac.esa.int/hst/proxy?file_id=HST_07909_CS_WFPC2_F606W_WF_DRZ",
+			"Type":"OBJECT,WFPC2,1,A2D7,F606W,,CAL",
+			"ProposalID":"7909",
+			"AssocID":"HST_07909_CS_WFPC2_F606W_WF",
+			"TimeCalibration":"CALIBRATED",
+			"CreatorVersion":"2.5.5 (Aug 27, 2009)",
+			"DisplayRef":"NONE",
+			"TimeStart":50884.8584947,
+		        "TimeExtent":800,
+		        "date-obs":"1998/03/12T20:49:13",
+			"DispersiveElement":"F606W",
+			"SpectralResolution":150.24,
+		        "SpatialCalibration":"CALIBRATED",
+			"Ncombine":2,
+		        "ProcessingType":"highly_processed",
+		        "SpectralStart":510.89,
+		        "Score":0,
+		        "PosAngle":0,
+		        "TimeStop":50884.8765502,
+		        "TargetName":"ANY",
+			"Collection":"HST",
+			"CoordRefFrame":"ICRS",
+			"Creator":"Space Telescope - European Coordinating Facility",
+			"Mode":"IMAGE,BROADBANDFILTER",
+			"SpectralResPower":3.9004924297332764,
+		        "FluxCalibration":"CALIBRATED",
+			"Publisher":"Space Telescope - European Coordinating Facility",
+			"Naxes":2,
+		        "SpectralLocation":586.01,
+		        "SpectralExtent":150.24,
+			"CoordProjection":"TAN",
+			"PIName":"CASERTANO STEFANO",
+			"TargetDescription":"UNIDENTIFIED;PARALLEL FIELD",
+			"FovRef":"hla_sia_WFPC2_46_242801069202",
+			"CreatorDID":"HST_07909_CS_WFPC2_F606W_WF",
+			"SpectralStop":661.13,
+		        "ProposalTitle":"POMS Test Proposal: WFII parallel archive proposal",
+			"TimeLocation":50884.867522450004
+		}
+            },
+            "services": {
+                  "download":{
+                   "mimetype":"image/fits",
+                   "url":"http://archives.esac.esa.int/hst/proxy?file_id=HST_07909_CS_WFPC2_F606W_WF_DRZ"
+                   }
+             }
+        }],
+   "totalResults": 1,
+   "type": "FeatureCollection"
+}
+``` 
+Its representation in MIZAR is the following:  
+![](https://raw.githubusercontent.com/SITools2/RTWeb3D/gh-pages/images/properties.png "Representation in MIZAR")
+
 
 <a name="convert_VOTable_to_JSON"/>
 ### 3.9 - Convert VOTable to JSON
