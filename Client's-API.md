@@ -1,42 +1,42 @@
 ##### Table of Contents  
 [1 - Overview](#overview)  
 [2 - Embedding in a web page](#embedding_in_a_web_page)  
-[3 - JavaScript API](#javaScript API)  
-[  3.1 - Create a Mizar instance](#create a Mizar instance)  
-[    3.1.1 - Basic options](#basic options)  
-[    3.1.2 - Navigation options](#navigation options)  
+[3 - JavaScript API](#javaScript_API)  
+[  3.1 - Create a Mizar instance](#create_a_Mizar_instance)  
+[    3.1.1 - Basic options](#basic_options)  
+[    3.1.2 - Navigation options](#navigation_options)  
 [    3.1.3 - Stats](#stats)  
 [    3.1.4 - Services](#services)  
-[  3.2 - Set the GUI elements](#set the GUI elements) 
-[  3.3 - Point to a given location](#point to a given location)  
-[  3.4 - Get the current fov](#get the current fov)  
-[  3.5 - Go to a FOV level](#go to a FOV level)  
-[  3.6 - Add a layer](#add a layer)  
-[    3.6.1 - Opensearch layer](#openSearch layer)  
-[    3.6.2 - GeoJson layer](#GeoJson layer)  
-[    3.6.3 - HIPS layer](#HIPS layer)  
-[    3.6.4 - Background Layer](#background layer)  
-[      3.6.4.1 - Set a predefined background survey](#set a predefined background survey)  
-[      3.6.4.2 - Set a custom background survey](#set a custom background survey)  
-[    3.6.5 - Add grid information](#add grid information)  
-[    3.6.6 - Planet layers](#planet layers)  
-[    3.6.7 - Operations on layers](#operations on layers)  
-[      3.6.7.1 - Get all layers](#get all layers)  
-[      3.6.7.2 - Get layer](#get layer")  
-[      3.6.7.3 - Get all observations from a layer](#get all observations from a layer)  
-[      3.6.7.4 - Remove a layer](#remove a layer)  
-[      3.6.7.5 - Remove observation from a layer](#remove observation from a layer)  
-[      3.6.7.6 - Get metadata from an observation](#get metadata from an observation)  
-[      3.6.7.7 - Handel opacity](#handle opacity)  
-[      3.6.7.8 - Handle visibility](#handle visibility)  
-[      3.6.7.9 - Highlight a shape](#highlight a shape)  
-[      3.6.7.10 - Request MOC for an existing layer](#request MOC for an existing layer)  
-[      3.6.7.11 - xMatch several MOCs](#xMatch several MOCs)  
-[      3.6.7.12 - Request_remove FITS](#Request_remove FITS)  
-[  3.7 - Data transfer with SAMP](#data transfer with SAMP)  
-[  3.8 - Convert VOTable to JSON](#convert VOTable to JSON)  
-[  3.9 - Handling rendering](#handling rendering)  
-[4 - Usage example](#usage example)  
+[  3.2 - Set the GUI elements](#set_the_GUI_elements) 
+[  3.3 - Point to a given location](#point_to_a_given_location)  
+[  3.4 - Get the current fov](#get_the_current_fov)  
+[  3.5 - Go to a FOV level](#go_to_a_FOV_level)  
+[  3.6 - Add a layer](#add_a_layer)  
+[    3.6.1 - Opensearch layer](#openSearch_layer)  
+[    3.6.2 - GeoJson layer](#GeoJson_layer)  
+[    3.6.3 - HIPS layer](#HIPS_layer)  
+[    3.6.4 - Background Layer](#background_layer)  
+[      3.6.4.1 - Set a predefined background survey](#set_a_predefined_background_survey)  
+[      3.6.4.2 - Set a custom background survey](#set_a_custom_background_survey)  
+[    3.6.5 - Add grid information](#add_grid_information)  
+[    3.6.6 - Planet layers](#planet_layers)  
+[    3.6.7 - Operations on layers](#operations_on_layers)  
+[      3.6.7.1 - Get all layers](#get_all_layers)  
+[      3.6.7.2 - Get layer](#get_layer")  
+[      3.6.7.3 - Get all observations from a layer](#get_all_observations_from_a_layer)  
+[      3.6.7.4 - Remove a layer](#remove_a_layer)  
+[      3.6.7.5 - Remove observation from a layer](#remove_observation_from_a_layer)  
+[      3.6.7.6 - Get metadata from an observation](#get_metadata_from_an_observation)  
+[      3.6.7.7 - Handel opacity](#handle_opacity)  
+[      3.6.7.8 - Handle visibility](#handle_visibility)  
+[      3.6.7.9 - Highlight a shape](#highlight_a_shape)  
+[      3.6.7.10 - Request MOC for an existing layer](#request_MOC_for_an_existing_layer)  
+[      3.6.7.11 - xMatch several MOCs](#xMatch_several_MOCs)  
+[      3.6.7.12 - Request_remove FITS](#Request_remove_FITS)  
+[  3.7 - Data transfer with SAMP](#data_transfer_with_SAMP)  
+[  3.8 - Convert VOTable to JSON](#convert_VOTable_to_JSON)  
+[  3.9 - Handling rendering](#handling_rendering)  
+[4 - Usage example](#usage_example)  
 
 <a name="overview"/>
 ## 1 - Overview
@@ -58,11 +58,11 @@ window.onload = function(){
 }
 </script>
 ```
-<a name="javaScript API"/>
+<a name="javaScript_API"/>
 ## 3 - JavaScript API
 This JavaScript will let you to create your own instance of Mizar bound to a given div element of your web page. This API provides methods to interact in your web page with the navigation, data and services of MIZAR. A description of this API is available as below.
 
-<a name="create a Mizar instance"/>
+<a name="create_a_Mizar_instance"/>
 ### 3.1 - Create a Mizar instance
 Insert the embedding code in your web page. 
 ```
@@ -89,7 +89,7 @@ After calling, the variable mizar is the reference to Mizar instance.<br/>
 <br/>
 The different options are the following : 
 
-<a name="basic options"/>
+<a name="basic_options"/>
 ### 3.1.1 - Basic options
 
 <table border="0">
@@ -107,7 +107,7 @@ The different options are the following :
 </tr>
 </table>
 
-<a name="navigation options"/>
+<a name="navigation_options"/>
 ### 3.1.2 - Navigation options
 <table border="0">
 <tr>
@@ -201,7 +201,7 @@ mizar.addLayer({
 });
 ```
 
-<a name="set the GUI elements"/>
+<a name="set_the_GUI_elements"/>
 ### 3.2 - Set the GUI elements
 When embedding Mizar in the web page, it is possible to show or hide some GUI elements. In the following table, you will find the different methods to call so that you can control which element you want to show/hide.
 
@@ -241,7 +241,7 @@ When embedding Mizar in the web page, it is possible to show or hide some GUI el
 </tr>
 </table>
 
-<a name="point to a given location"/>
+<a name="point_to_a_given_location"/>
 ### 3.3 - Point to a given location
 To point to a given location with Mizar, use the following method `goTo(position, callback)` where position can be expressed as:
 * coordinates in hms/dms in the reference frame : `mizar.goTo("0:42:14.33 41:16:7.5")`
@@ -249,18 +249,18 @@ To point to a given location with Mizar, use the following method `goTo(position
 * object name : `mizar.goTo("m31", function(response){ console.log(response.features) });`
 and callback is a function to be called on name resolver request success, which gets passed the result of search if the position has been expressed as object name.
 
-<a name="get the current fov"/>
+<a name="get_the_current_fov"/>
 ### 3.4 - Get the current fov
 To get the current field of view(fov) use the following command:
 `mizar.getCurrentFov();`
 
-<a name="go to a FOV level"/>
+<a name="go_to_a_FOV_level"/>
 ### 3.5 - Go to a FOV level
 To set the FOV level with Mizar, use the following method `mizar.setZoom(fovInDegrees, callback)` where:
 * fovInDegrees is expressed in decimal degrees and takes the value in range [0, 180]
 * callback is a function to be called at the end of animation.
 
-<a name="add a layer"/>
+<a name="add_a_layer"/>
 ### 3.6 - Add a layer
 Five types of layers are available with Mizar : 
 * OpenSearch layer : Must be used if you want to display overlays with a number of records > 10000. The openSearch layer allows clients to search data on the server according to Healpix index and order numbers.
@@ -269,7 +269,7 @@ Five types of layers are available with Mizar :
 * Grid coordinates : Currently there are two coordinate systems supported : Equatorial & Galactic.
 * Planet layers : Layers which used to represent planet raster data, based on WMS service.
 
-<a name="openSearch layer"/>
+<a name="openSearch_layer"/>
 #### 3.6.1 - OpenSearch layer
 To add an opensearch Layer, use the following command:
 ```
@@ -340,7 +340,7 @@ where the description contains the following properties:
 </tr>
 </table>
 
-<a name="GeoJson layer"/>
+<a name="GeoJson_layer"/>
 #### 3.6.2 - GeoJson layer
 To add a GeoJson Layer, use the following command: <br/>
 ```
@@ -423,7 +423,7 @@ To load a basic JSON file in Mizar as a GeoJSON layer, the "data" property is de
 <tr>
 </table>
 
-<a name="HIPS layer"/>
+<a name="HIPS_layer"/>
 #### 3.6.3 - HIPS layer
 To add a HIPS Layer, use the following command:
 ```
@@ -493,9 +493,9 @@ where the available options are the following:
 </tr>
 </table>
 
-<a name="background layer"/>
+<a name="background_layer"/>
 #### 3.6.4 - Background layer
-<a name="set a predefined background survey"/>
+<a name="set_a_predefined_background_survey"/>
 ##### 3.6.4.1 - Set a predefined background survey
 There are several background surveys that are predefined by Mizar, which you can find in "data/backgroundSurveys.json".
 
@@ -523,7 +523,7 @@ Where `surveyName` can be :
 * Ka DR4-33GHz-9.1mm
 * K DR4-23Ghz-13mm 
 
-<a name="set a custom background survey"/>
+<a name="set_a_custom_background_survey"/>
 ##### 3.6.4.2 - Set a custom background survey
 To set a custom background survey, use the following command:
 ```
@@ -583,7 +583,7 @@ where the description options are described as below :
 </tr>
 </table>
 
-<a name="add grid information"/>
+<a name="add_grid_information"/>
 ### 3.6.5 - Add grid information
 In addition to data, adaptative grid information can be displayed as below: <br/>
 ```
@@ -639,7 +639,7 @@ The grid description options are described in the following table:
 </tr>
 </table>
 
-<a name="planet layers"/>
+<a name="planet_layers"/>
 ### 3.6.6 Planet layers
 
 By default Mizar provides 2 planet layers : "Mars" & "Earth".
@@ -771,42 +771,42 @@ To vizualize the planet, you must define WMS layers which could be described wit
 
 For more details see: [Mars example](http://demonstrator.telespazio.com/mizar/examples/Mars.html)
 
-<a name="operations on layers"/>
+<a name="operations_on_layers"/>
 ### 3.6.7 Operations on layers
-<a name="get all layers"/>
+<a name="get_all_layers"/>
 #### 3.6.7.1 - Get all layers
 To get all layers, use the following method : `mizar.getLayers()`
 
-<a name="get layer"/>
+<a name="get_layer"/>
 #### 3.6.7.2 - Get layer
 To get a single layer, use `mizar.getLayer(layerName)` where layerName is name of layer defined in backgroundSurveys.json.
 
-<a name="get all observations from a layer"/>
+<a name="get_all_observations_from_a_layer"/>
 #### 3.6.7.3 - Get all observations from a layer
 To get all observations from a layer, use the following method : `mizar.getLayer(layerName).features`
 
-<a name="remove a layer"/>
+<a name="remove_a_layer"/>
 #### 3.6.7.4 - Remove a layer
 To remove a layer, use the following method: `mizar.removeLayer(layer)`
 
-<a name="remove observation from a layer"/>
+<a name="remove_observation_from_a_layer"/>
 #### 3.6.7.5 - Remove observation from a layer
 To remove the given observation from layer use : `layer.removeFeature(observation)`<br/>
 This method is only available for GeoJSON layer.<br/>
 
-<a name="get metadata from an observation"/>
+<a name="get_metadata_from_an_observation"/>
 #### 3.6.7.6 - Get metadata from an observation
 Each observation extracted from layer with command described in 3.6.6.3 has `properties` object containing all available metadata.
 
-<a name="handle opacity"/>
+<a name="handle_opacity"/>
 #### 3.6.7.7 - Handle opacity
 To change opacity of the given layer use `layer.opacity(value)`, where value must be in range [0, 1].
 
-<a name="handle visibility"/>
+<a name="handle_visibility"/>
 #### 3.6.7.8 - Handle visibility
 To change visibility of the given layer use `layer.visible(boolean)`.
 
-<a name="highlight a shape"/>
+<a name="highlight_a_shape"/>
 #### 3.6.7.9 - Highlight a shape
 This feature allows to hightlight a shape (point or polygon) by calling the following method `mizar.highlightObservation(featureData, options)` where: <br/>
 * featureData is an object containing : feature and layer.
@@ -816,7 +816,7 @@ This feature allows to hightlight a shape (point or polygon) by calling the foll
 
 For more details see [Explorer example](http://demonstrator.telespazio.com/mizar/examples/explorer.html)
 
-<a name="request MOC for an existing layer"/>
+<a name="request_MOC_for_an_existing_layer"/>
 #### 3.6.7.10 - Request MOC for an existing layer
 `mizar.requestMoc(layer,callback)`
 where callback is a function to be called on success or fail of moc computation.
@@ -825,14 +825,14 @@ Once moc retrieved you can change its visibility like any other layer.
 
 For more details see [Moc example](http://demonstrator.telespazio.com/mizar/examples/moc.html)
 
-<a name="xMatch several MOCs"/>
+<a name="xMatch_several_MOCs"/>
 #### 3.6.7.11 - xMatch several MOCs
 `var intersectionLayer = mizar.xMatch(layerArray)`
 where layerArray is array of layers containing the MOC(not MOC layers themselves), which you want to intersect.
 
 For more details see [Moc example](http://demonstrator.telespazio.com/mizar/examples/moc.html)
 
-<a name="Request_remove FITS"/>
+<a name="Request_remove_FITS"/>
 #### 3.6.7.12 - Request/remove FITS
 To request/remove fits of/from the given observation you should use these two snippets:<br/>
 `mizar.requestFits(featureData)` : to request<br/>
@@ -841,7 +841,7 @@ where `featureData` is an object containing : feature and layer.
 
 For more details see [Explorer example](http://demonstrator.telespazio.com/mizar/examples/explorer.html)
 
-<a name="data transfer with SAMP"/>
+<a name="data_transfer_with_SAMP"/>
 ### 3.7 - Data transfer with SAMP
 
 To benefit SAMP communication between Mizar and other application supporting SAMP protocol you'll need to activate the following GUI's:
@@ -863,7 +863,7 @@ Once Mizar is registered, there are several scenarios become available:
 * Send cutout-ed observation via samp(TODO : check it with background layers)
 * On every movement Mizar sends "coord.pointAt.sky" message with eye center ra/dec coordinates
 
-<a name="convert VOTable to JSON"/>
+<a name="convert_VOTable_to_JSON"/>
 ### 3.8 - Convert VOTable to JSON
 To make easier the interface with VO services, a converter is available by calling the following command: `mizar.convertVotable2JsonFromURL(url, callback)`, where url is the url to votable and callback is a function which gets passed the transformed JSON.
 
@@ -871,7 +871,7 @@ You can also use `mizar.convertVotable2JsonFromXML(xml, callback)`, where xml is
 
 Finally, to have a quick visualization of your votable, you can just drag'n'drop it on Mizar's canvas.
 
-<a name="handling rendering"/>
+<a name="handling_rendering"/>
 ### 3.9 - Handling rendering
 
 Mizar and its layers can publish several events which could be used to handle rendering status:
@@ -899,7 +899,7 @@ layer.subscribe("features:added", function(featureData){
 });
 ```
 
-<a name="usage example"/>
+<a name="usage_example"/>
 ## 4 - Usage example
 ``` 
 // Init Mizar
