@@ -1,2 +1,2 @@
-[Home](/SITools2/RTWeb3D/wiki/Home) | [Tutorial Guide](/SITools2/RTWeb3D/wiki/Tutorial guide) | [Technical documentation](/SITools2/RTWeb3D/wiki/Technical documentation) | Copyright 2010-2014 CNES
+[Home](/SITools2/RTWeb3D/wiki/Home) | [Tutorial Guide](/SITools2/RTWeb3D/wiki/Tutorial guide) | [Technical documentation](/SITools2/RTWeb3D/wiki/Technical documentation) | Copyright 2010-2015 CNES
 ![CNES](http://sitools.akka.eu/img/logo_CNES.png)
