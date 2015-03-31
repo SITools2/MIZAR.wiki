@@ -1158,14 +1158,3 @@ mizar.sky.subscribe("baseLayersReady", function(){
     });
 });
 ```
-
-
-TODO:
-properties.title
-properties.identifier
-properties.thumbnail
-properties.quicklook
-properties.others
-services.download
-services.download.mimetype (!!)
-services.download.url
