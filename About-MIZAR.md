@@ -32,3 +32,5 @@ MIZAR is also a JavaScript API that makes able its control by developers from a 
 - Viewport visualisation on a map in Mollweide projection 
 - Grid coordinate (galactic, equatorial) 
 - Compass
+
+## 3 - Architecture  
