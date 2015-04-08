@@ -3,6 +3,8 @@
 [2 - Reverse name resolver](#reverse_name_resolver)  
 [3 - Shortener URL](#shortener_url)  
 [4 - Acquisition search](#acquisition_search)
+[5 - HIPS](#hips)
+[6 - UWS](#uws)
 
 <a name="name_resolver"/>
 ## 1 - Name resolver
@@ -279,3 +281,11 @@ GET <baseUrl>/moc
 * JSON : Retrieves a MOC as JSON. This implementation is provided by CDS.
 * PNG :  Retrieves a MOC as PNG. 
 * txt : Retrieves a MOC as a string describing the sky coverage.
+
+<a name="hips"/>
+## 5 - HIPS
+[HIPS service](http://aladin.u-strasbg.fr/hips/HiPS_technical_doc_v2.pdf)
+
+<a name="uws"/>
+## 6 - UWS
+TODO
