@@ -1,7 +1,7 @@
 ##### Table of Contents  
 [1 - Name resolver](#name_resolver)  
 [2 - Reverse name resolver](#reverse_name_resolver)  
-[3 - Shortener URL](#shortener_url)
+[3 - Shortener URL](#shortener_url)  
 [4 - Acquisition search](#acquisition_search)
 
 <a name="name_resolver"/>
@@ -100,16 +100,16 @@ The resource is the following :
 }
 
 <a name="shortener_url"/>
-## 2 - Shortener URL
+## 3 - Shortener URL
 The shortener URL allows a user to save the context of his GUI to the server. Then, the server comes back an URL that allows any users knowing this URL to load the saved context
 
 The API is the following : 
 <baseUrl>/shortener/**shortenerID**
 
-### 2.1 POST <baseUrl>/shortener
+### 3.1 POST <baseUrl>/shortener
 Creates a shortener ID
 
-#### 2.1.1 - Create a new URL to save the context
+#### 3.1.1 - Create a new URL to save the context
 The posted messsage looks like to that:
 
 context:{
@@ -157,46 +157,46 @@ context:{
    "up":[0,0,1]
 }
 
-#### 2.1.2 - Available response status and representations
+#### 3.1.2 - Available response status and representations
 * STATUS 200 : OK - shortener identifier (a String)
 * STATUS 500 : Unexpected error - text/html
 * STATUS 400 : Context parameter is empty or the json is unvalid
 
 
-### 2.2 GET <baseUrl>/shortener/**shortenerID**
+### 3.2 GET <baseUrl>/shortener/**shortenerID**
 Returns the saved context
 
-#### 2.2.1 - Request query template
+#### 3.2.1 - Request query template
 |    parameter   |               Value                |       Description          |
 |----------------|:----------------------------------:|---------------------------:|
 | shortenerID    | A String                           | The shortener identifier   |
 
-#### 2.2.2 - Available response status and representations
+#### 3.2.2 - Available response status and representations
 * STATUS 200 : OK - GeoJson
 * STATUS 500 : Unexpected error - text/html
 * STATUS 400 : shortener ID does not exist
 
 <a name="acquisition_search"/>
-## 3 - Acquisition search
+## 4 - Acquisition search
 This API allows an open search query application based on a Cone Search Protocol or Simple Image Access Protocol.
 
 The resources are the following : 
-<baseUrl>/
-<baseUrl>/search
-<baseUrl>/dico/**name**
-<baseUrl>/moc
+<baseUrl>/ 
+<baseUrl>/search 
+<baseUrl>/dico/**name** 
+<baseUrl>/moc 
 
 
-### 3.1 - <baseUrl>/
+### 4.1 - <baseUrl>/
 Returns the description of the openSearch service for VO Services.
 
-GET <baseUrl>/
+GET <baseUrl>/ 
 
-#### 3.1.1 - Available response status and representations
+#### 4.1.1 - Available response status and representations
 * STATUS 200 : OK - XML
 * STATUS 500 : Unexpected error - text/html
 
-#### 3.1.2 - XML response
+#### 4.1.2 - XML response
 `<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/" xmlns:astro="http://a9.com/-/opensearch/extensions/astro/1.0/" xmlns:sitools="http://sitools2.sourceforge.net/opensearchextensions/1.0" xmlns:time="http://a9.com/-/opensearch/extensions/time/1.0/">
 <ShortName>SITools2 search</ShortName>
 <Description>
@@ -215,9 +215,9 @@ Search data Copyright 2012 2013, SITools2, All Rights Reserved
 </OpenSearchDescription>
 `
 
-### 3.2 - <baseUrl>/search
+### 4.2 - <baseUrl>/search
 
-#### 3.2.1 - Request query parameters
+#### 4.2.1 - Request query parameters
 |    parameter   |               Value                |       Description          |
 |----------------|:----------------------------------:|---------------------------:|
 | healpix (required)|  integer                        | Pixel number               |
@@ -225,11 +225,11 @@ Search data Copyright 2012 2013, SITools2, All Rights Reserved
 | format(required)|  json                             | Output format              |
 | coordSystem(required)|  EQUATORIAL OR GALACTIC      | Healpix coordinate system  |
 
-#### 3.2.2 - Available response status and representations
+#### 4.2.2 - Available response status and representations
 * STATUS 200 : OK - GeoJSON
 * STATUS 500|400 : Unexpected error - text/html
 
-#### 3.2.3 - GeoJSon format
+#### 4.2.3 - GeoJSon format
 `
 {
 totalResults: 1,
@@ -251,30 +251,30 @@ properties: {
 }]}
 `
 
-### 3.3 - <baseUrl>/dico/**name**
+### 4.3 - <baseUrl>/dico/**name**
 Retrieving the keyword definition.
 
 GET <baseUrl>/dico/**name**
 
-#### 3.3.1 - Request template parameter
+#### 4.3.1 - Request template parameter
 |    parameter   |               Value                |       Description          |
 |----------------|:----------------------------------:|---------------------------:|
 | name           |  String                            |   Key                      |
 
-#### 3.3.2 - Available response status and representations
+#### 4.3.2 - Available response status and representations
 * STATUS 200 : OK - The definition of the key as string
 * STATUS 500 | 400| 404 : Error - text/html
 
-### 3.4 <baseUrl>/moc
+### 4.4 <baseUrl>/moc
 Computing the sky coverage
 
 GET <baseUrl>/moc
 
-#### 3.4.1 - Available response status and representations
+#### 4.4.1 - Available response status and representations
 * STATUS 200 : OK - FITS (image/fits), JSON (application/json), PNG (image/png), txt (text/plain)
 * STATUS 500 | 400 : Error - text/html
 
-#### 3.4.2 - Formats
+#### 4.4.2 - Formats
 * FITS : Retrieves a MOC as FITS. This implementation is provided by CDS.
 * JSON : Retrieves a MOC as JSON. This implementation is provided by CDS.
 * PNG :  Retrieves a MOC as PNG. 
