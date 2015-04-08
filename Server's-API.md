@@ -109,7 +109,7 @@ The API is the following :
 Creates a shortener ID
 
 #### 2.1.1 - Create a new URL to save the context
-The messsages posted looks like to that:
+The posted messsage looks like to that:
 
 context:{
   "initTarget":[0,0,-57210770.8278],
