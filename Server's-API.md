@@ -1,7 +1,7 @@
 ##### Table of Contents  
 [1 - Name resolver](#name_resolver)  
 [2 - Reverse name resolver](#reverse_name_resolver)  
-
+[3 - Shortener URL](#shortener_url)
 
 <a name="name_resolver"/>
 ## 1 - Name resolver
@@ -15,7 +15,7 @@ The API is the following :
 |----------------|:----------------------------------:|---------------------------:|
 | nameResolver   |  One of CDS, IMCCE, ALL (default)  | The selected name resolver |
 
-### 1.2 - Request template parameter
+### 1.2 - Request template parameters
 |    parameter   |               Value                |       Description          |
 |----------------|:----------------------------------:|---------------------------:|
 | objectName     |  (required)                        | Object name to resolve     |
@@ -97,3 +97,79 @@ The API is the following :
 "identifier":"*  27 Psc "            }        }
     ]
 }
+
+<a name="shortener_url"/>
+## 2 - Shortener URL
+The shortener URL allows a user to save the context of his GUI to the server. Then, the server comes back an URL that allows any users knowing this URL to load the saved context
+
+The API is the following : 
+<baseUrl>/shortener/**shortenerID**
+
+### 2.1 POST <baseUrl>/shortener
+Creates a shortener ID
+
+#### 2.1.1 - Create a new URL to save the context
+The messsages posted looks like to that:
+context:{
+  "initTarget":[0,0,-57210770.8278],
+  "fov":20,
+  "visibility":{
+      "SAMP":true,
+      "Constellations":false,
+      "Brighten stars":true,
+      "Equatorial grid":false,
+      "Galactic grid":false,
+      "WISE RGB":false,
+      "SpitzerI1I2I4color":false,
+      "IRIS":false,
+      "Deep CFHTLS":false,
+      "CFHTLS Wide":false,
+      "2MASS":false,
+      "RASS":false,
+      "NVSS":false,
+      "DSS":true,
+      "SDSS":false,
+      "PlanckCMB":false,
+      "Planck-HFI-857":false,
+      "Planck-HFI-545":false,
+      "Planck-HFI-353":false,
+      "Planck-HFI-217":false,
+      "Planck-HFI-143":false,
+      "Planck-HFI-100":false,
+      "Healpix grid":false,
+      "Pacs-SAG4-Herschel":false,
+      "Spire-SAG4-Herschel":false,
+      "ESO":false,
+      "HST":false,
+      "Iso":false,
+      "SPM4":false,
+      "USNO-B1.0":false,
+      "Planets":true,
+      "IMCCE":false,
+      "Exoplanets":false,
+      "Corot exo":false,
+      "Corot astero":false,
+      "Mars":false,
+      "Earth":false
+   },
+   "up":[0,0,1]
+}
+
+#### 2.1.2 - Available response status and representations
+* STATUS 200 : OK - shortener identifier (a String)
+* STATUS 500 : Unexpected error - text/html
+* STATUS 400 : Context parameter is empty or the json is unvalid
+
+
+### 2.2 GET <baseUrl>/shortener/**shortenerID**
+Returns the saved context
+
+#### 2.2.1 - Request query template
+|    parameter   |               Value                |       Description          |
+|----------------|:----------------------------------:|---------------------------:|
+| shortenerID    | A String                           | The shortener identifier   |
+
+#### 2.2.2 - Available response status and representations
+* STATUS 200 : OK - GeoJson
+* STATUS 500 : Unexpected error - text/html
+* STATUS 400 : shortener ID does not exist
