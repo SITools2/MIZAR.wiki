@@ -2,8 +2,8 @@
 [1 - Name resolver](#name_resolver)  
 [2 - Reverse name resolver](#reverse_name_resolver)  
 [3 - Shortener URL](#shortener_url)  
-[4 - Acquisition search](#acquisition_search)
-[5 - HIPS](#hips)
+[4 - Acquisition search](#acquisition_search)  
+[5 - HIPS](#hips)  
 [6 - UWS](#uws)
 
 <a name="name_resolver"/>
