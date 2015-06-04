@@ -521,7 +521,7 @@ where the description options are described as below :
 ### 3.6.5 - Add grid information
 In addition to data, adaptative grid information can be displayed as below: <br/>
 ```
-var = gridDesc = {
+var gridDesc = {
     "category": "Coordinate systems",
     "type": "coordinateGrid",
     "name": "Equatorial grid",
