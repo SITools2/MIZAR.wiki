@@ -580,7 +580,7 @@ By default Mizar provides 2 planet layers : "Mars" & "Earth".
 To view the planet layer use: `mizar.viewPlanet(planetName);` where planet name is "Mars" or "Earth".<br/>
 You can also add your custom planet layer with the following snippet:
 ```
-var = planetDesc = {
+var planetDesc = {
     "category": "Planets",
     "type": "Planet",
     "name": "Venus",
@@ -593,7 +593,7 @@ var = planetDesc = {
     "baseImageries": [
         {
             "name": "VenusMOC",
-            "baseUrl": "http://demonstrator.telespazio.com/venus"
+            "baseUrl": "http://demonstrator.telespazio.com/venus",
             "layers": "WMS-LayerName",
             "format": "image/png"
         }[,
@@ -607,13 +607,18 @@ mizar.viewPlanet("Venus");
 ```
 Or, if the planet layer already exists(the case of : "Mars" & "Earth"), you can add new WMS layer to it by following snippet:
 ```
-var earthLayer = mizar.getLayer("Earth");
-var wmsDesc = {
-    "name": "Earth layer",
-    "baseUrl": "http://link.to.mapserver"
-    "layers": "WMS-LayerName"
-}
-mizar.addLayer(wmsDesc, earthLayer);
+var marsLayer = mizar.getLayer("Mars");
+var planetDesc = {
+   "name": "Mars Mola",
+   "type": "WMS",
+   "category": "Planets",
+   "visible": false,
+   "baseUrl": "http://demonstrator.telespazio.com/ms-mars",
+   "layers": "MOLA_Color",
+   "format": "image/png",
+   "attribution": "my attribution"
+};
+mizar.addLayer(planetDesc,marsLayer);
 ```
 The planet description options are described in the following table:
 Basic options:
