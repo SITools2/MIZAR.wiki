@@ -158,7 +158,7 @@ mizar.addLayer({
 <a name="set_the_GUI_elements"/>
 ### 3.2 - Set the GUI elements
 When embedding Mizar in the web page, it is possible to show or hide some GUI elements. 
-![](https://raw.githubusercontent.com/SITools2/RTWeb3D/gh-pages/images/GUI.png "MIZAR GUI")
+![](https://raw.githubusercontent.com/SITools2/MIZAR/gh-pages/images/GUI.png "MIZAR GUI")
 In the following table, you will find the different methods to call so that you can control which element you want to show/hide.
 
 | GUI Element      | Description                          | Method                        | Option name |
@@ -961,7 +961,7 @@ To benefit SAMP communication between Mizar and other application supporting SAM
 mizar.setSampGui(true);
 mizar.setCategoryGui(true);
 ```
-To register Mizar on SAMP Hub, just click on ![](https://raw.githubusercontent.com/TPZF/RTWeb3D/master/app/css/images/samp_off.png) icon, then click on "Register" button.
+To register Mizar on SAMP Hub, just click on ![](https://raw.githubusercontent.com/SITools2/MIZAR/master/src/mizar/css/images/samp_off.png) icon, then click on "Register" button.
 Once Mizar is registered, there are several scenarios become available:
 * Send the VOTable and images from Hub application to visualize in Mizar
 * Send background in viewport to other application:
@@ -971,7 +971,7 @@ Once Mizar is registered, there are several scenarios become available:
 * Send fits of the given observation
     - Show layer containing observations
     - Click on observation which you want to be sent
-    - Click on ![](https://raw.githubusercontent.com/TPZF/RTWeb3D/master/app/css/images/exportSamp.png)
+    - Click on ![](https://raw.githubusercontent.com/SITools2/MIZAR/master/src/mizar/css/images/exportSamp.png)
 * Send cutout-ed observation via samp(TODO : check it with background layers)
 * On every movement Mizar sends "coord.pointAt.sky" message with eye center ra/dec coordinates
 
@@ -1056,7 +1056,7 @@ Here is a GeoJSON response :
 }
 ``` 
 Its representation in MIZAR is the following:  
-![](https://raw.githubusercontent.com/SITools2/RTWeb3D/gh-pages/images/properties.png "Representation in MIZAR")
+![](https://raw.githubusercontent.com/SITools2/MIZAR/gh-pages/images/properties.png "Representation in MIZAR")
 
 
 <a name="convert_VOTable_to_JSON"/>
