@@ -1,4 +1,4 @@
 The Mizar V2.0 API is composée of two parts : 
-1. mizar-lite : a set of JavaScript objets for adding layers, layer's services, navigation and GUI components without external dependencies. This mizar-lite must be viewed as a library
-2. mizar : a set of JavaScript components that can be added by déclaration. When a GUI component is added, the external services / layers / navigation handled by Mizar-lite are automatically added.
+  * mizar-lite : a set of JavaScript objets for adding layers, layer's services, navigation and GUI components without external dependencies. This mizar-lite must be viewed as a library
+  * mizar : a set of JavaScript components that can be added by déclaration. When a GUI component is added, the external services / layers / navigation handled by Mizar-lite are automatically added.
 
