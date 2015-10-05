@@ -78,7 +78,7 @@ The different options are the following :
 | visible       | Is visible                                     | Either true or false| false          |
 
 <a name="mlite_services"/>
-### 1.3.2 - Services
+### 1.3.2 - Basic Services
 A lot of services are defined in SITools2. As below, the list of available services
 
 | Service                                       | Description                         |
@@ -87,8 +87,6 @@ A lot of services are defined in SITools2. As below, the list of available servi
 | Reverse name resolver                         | Returns the name according to a given position in a coordinate system                 |
 | Coverage service                              | Returns the intersection of several MOC |
 | Solar objects                                 | Returns solar objects according to both a given position and date. The position is expressed in the current coordinate system                        |
-| Cut out                                       | Returns an image (FITS or JPEG) from a FITS image and a shape                              |
-| Healpix cut                                   | Returns an image (FITS or JPEG) from a Halpix files                          |
 | Context sharing                               | Returns the user's context                            |
 |Interconnection between applications using SAMP| Returns data as GeoJSON                     |
 
@@ -162,7 +160,48 @@ var serviceID = mizar.addService(parser,{
 | type          | Structure type                                 | service             |                |
 | url           | Service URL with the template of {longitude, latitude, radius, coordinateSystem}| String |                |
 
-#### 1.3.2.5 - Cut out
+#### 1.3.2.5 - ContextSharing
+The following code compute a cut of a Healpix in a selected area.
+```
+var mizar = new MizarWidget('#mizarWidget-div', options);
+var serviceID = mizar.addService(parser,{
+    "type": "service",
+    "Url":  "....",
+});
+```
+
+| Key           | Description                                    | Expected value      | Default value  |
+| ------------- |:----------------------------------------------:| -------------------:|---------------:|
+| parser        | The objet to transform the output service URL to the right format|   |                |
+| type          | Structure type                                 | uws                 |                |
+| url           | an URL with parameters                     | String              |                |
+
+
+#### 1.3.2.6 - SAMP
+TODO
+
+#### 1.3.2.7 - Handling services
+```
+var mizar = new MizarWidget('#mizarWidget-div', options);
+var serviceID = mizar.addService(parser,{
+    "type": "service",
+    "Url":  "....",
+});
+
+serviceID.put({key=value [,key=value]}};
+var result = serviceID.get();
+```
+
+### 1.3.3 - UWS Services
+
+A lot of services are defined in SITools2. As below, the list of available services
+
+| Service                                       | Description                         |
+| --------------------------------------------- | -----------------------------------:|
+| Cut out                                       | Returns an image (FITS or JPEG) from a FITS image and a shape                              |
+| Healpix cut                                   | Returns an image (FITS or JPEG) from a Halpix files                          |
+
+#### 1.3.3.1 - Cut out
 The following code compute a cut of an image in a selected area.
 ```
 var mizar = new MizarWidget('#mizarWidget-div', options);
@@ -179,7 +218,7 @@ var uwsID = mizar.addService(parser,{
 | type          | Structure type                                 | uws                 |                |
 | url           | an URL with UWS parameters                     | String              |                |
 
-#### 1.3.2.6 - Healpix cut
+#### 1.3.3.2 - Healpix cut
 The following code compute a cut of a Healpix in a selected area.
 ```
 var mizar = new MizarWidget('#mizarWidget-div', options);
@@ -194,27 +233,6 @@ var uwsID = mizar.addService(parser,{
 | parser        | The objet to transform the UWS output to GeoJSON |                   |                |
 | type          | Structure type                                 | uws                 |                |
 | url           | an URL with UWS parameters                     | String              |                |
-
-#### 1.3.2.7 - ContextSharing
-The following code compute a cut of a Healpix in a selected area.
-```
-var mizar = new MizarWidget('#mizarWidget-div', options);
-var serviceID = mizar.addService(parser,{
-    "type": "service",
-    "Url":  "....",
-});
-```
-
-| Key           | Description                                    | Expected value      | Default value  |
-| ------------- |:----------------------------------------------:| -------------------:|---------------:|
-| parser        | The objet to transform the output service URL to the right format|   |                |
-| type          | Structure type                                 | uws                 |                |
-| url           | an URL with UWS parameters                     | String              |                |
-
-#### 1.3.2.7 - SAMP
-TODO
-
-
 
 Some of these services must be defined on layer initialization in "availableServices" parameter, such as: 
  * OpenSearch : used to filter the open search results
@@ -232,6 +250,17 @@ mizar.addLayer({
 });
 ```
 
+#### 1.3.3.3 - Handling services
+```
+var mizar = new MizarWidget('#mizarWidget-div', options);
+var serviceID = mizar.addService(parser,{
+    "type": "service",
+    "Url":  "....",
+});
+
+serviceID.put({key=value [,key=value]}};
+var result = serviceID.get();
+```
 <a name="mlite_set_the_GUI_elements"/>
 ### 1.3.2 - Set the GUI elements
 When embedding Mizar in the web page, it is possible to show or hide some GUI elements. 
