@@ -60,7 +60,7 @@ The different options are the following :
 | Key           | Description                                    | Expected value      | Default value  |
 | ------------- |:----------------------------------------------:| -------------------:|---------------:|
 | coordSystem   | The initial coordinate system                  | One of these values [ECLIPTIC, EQUATORIAL.ICRS, GALACTIC, SUPER_GALACTIC, GEOGRAPHIC]    |             EQUATORIAL.ICRS |
-| projection    | Projection's name                              | One of these values [NONE, CAR, AIT, AUG, MERC, MOLL] |          NONE |
+| projection    | Projection's name                              | One of these values [NONE, CAR, AIT, AUG, MER, MOL] |          NONE |
 | debug         | Mode debug                                     | Either true or false|          false |
 
 <a name="mlite_navigation_options"/>
