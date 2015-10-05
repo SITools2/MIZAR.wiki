@@ -39,14 +39,33 @@ var options = {
         "visible": true
     },
     "navigation": {
-        "initTarget": [0,0],
+        "initTarget": [0,0,0],
         "initFov": 20,
         "minFov": 0.001,
         "zoomFactor": 0
     },
     "nameResolver": {
        "zoomFov": 2
+    },
+    "reverseNameResolver": {
+       ...
+    },
+    "coverageService": {
+       ...
+    },
+    "solarObject": {
+       ...
+    },
+    "cutout": {
+       ...
+    },
+    "zscale": {
+       ...
+    },
+    "healpixCut: {
+       ...
     }
+    TBD
 };
 var mizar = new MizarWidget('#mizarWidget-div', options);
 ```
@@ -67,8 +86,8 @@ The different options are the following :
 ### 1.3.1.2 - Navigation options
 | Key           | Description                                    | Expected value      | Default value  |
 | ------------- |:----------------------------------------------:| -------------------:|---------------:|
-| initTarget    | The initial position when Mizar starts         |An array with coordinates (latitude and longitude) in decimal degrees in the system defined by initCoordinateSystems parameter |           [0,0]|
-| minFov        | The minimum field of view that Mizar can reach | A numerical value > 0 |        0.001 |
+| initTarget    | The initial position when Mizar starts         |An array with coordinates (latitude, longitude and rotation around North pole) in decimal degrees in the defined coordinate system |           [0,0,0]|
+| minFov        | The minimum field of view in degree that Mizar can reach | A numerical value > 0 |        0.001 |
 | initFov       | The field of view in degree of the viewport when Mizar starts |0 &lt; A numerical value &lt; 180 | 20 |
 | zoomFactor    |The zoom factor that is applied when the user zooms in/out< | A numerical value >= 0 | 0 
 | inertia       | Use the inertia effect of the globe            | Either true or false |         false |
