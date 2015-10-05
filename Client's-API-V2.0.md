@@ -43,29 +43,7 @@ var options = {
         "initFov": 20,
         "minFov": 0.001,
         "zoomFactor": 0
-    },
-    "nameResolver": {
-       "zoomFov": 2
-    },
-    "reverseNameResolver": {
-       ...
-    },
-    "coverageService": {
-       ...
-    },
-    "solarObject": {
-       ...
-    },
-    "cutout": {
-       ...
-    },
-    "zscale": {
-       ...
-    },
-    "healpixCut: {
-       ...
     }
-    TBD
 };
 var mizar = new MizarWidget('#mizarWidget-div', options);
 ```
