@@ -187,9 +187,9 @@ var serviceID = mizar.addService(parser,{
     "type": "service",
     "Url":  "....",
 });
-
-serviceID.put({key=value [,key=value]}};
-var result = serviceID.get();
+var service = mizar.getService(serviceID);
+service.put({key=value [,key=value]}};
+var result = service.get();
 ```
 
 ### 1.3.3 - UWS Services
@@ -233,6 +233,19 @@ var uwsID = mizar.addService(parser,{
 | parser        | The objet to transform the UWS output to GeoJSON |                   |                |
 | type          | Structure type                                 | uws                 |                |
 | url           | an URL with UWS parameters                     | String              |                |
+
+#### 1.3.3.3 - Handling services
+```
+var mizar = new MizarWidget('#mizarWidget-div', options);
+var uwsID = mizar.addService(parser,{
+    "type": "uws",
+    "Url":  "....",
+});
+var service = mizar.getUwsService(uwsID);
+service.put({key=value [,key=value]}};
+var status = service.getStatus();
+var result = service.get();
+```
 
 Some of these services must be defined on layer initialization in "availableServices" parameter, such as: 
  * OpenSearch : used to filter the open search results
