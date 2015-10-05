@@ -25,12 +25,10 @@ window.onload = function(){
 </script>
 ```
 
-<a name="mlite_javaScript_API"/>
-## 1.3 - JavaScript's API
-This JavaScript will let you to create your own instance of Mizar bound to a given div element of your web page. This API provides methods to interact in your web page with the navigation, data and services of MIZAR. A description of this API is available as below.
+This JavaScript API will let you to create your own instance of Mizar bound to a given div element of your web page. This API provides methods to interact in your web page with the navigation, data and services of MIZAR. A description of this API is available as below.
 
 <a name="mlite_create_a_Mizar_instance"/>
-### 1.3.1 - Create a Mizar instance
+## 1.3 - Create a Mizar instance
 Insert the embedding code in your web page. 
 ```
 var options = {
@@ -53,7 +51,7 @@ After calling, the variable mizar is the reference to Mizar instance.<br/>
 The different options are the following : 
 
 <a name="mlite_basic_options"/>
-#### 1.3.1.1 - Basic options
+### 1.3.1 - Basic options
 | Key           | Description                                    | Expected value      | Default value  |
 | ------------- |:----------------------------------------------:| -------------------:|---------------:|
 | coordSystem   | The initial coordinate system                  | One of these values [ECLIPTIC, EQUATORIAL.ICRS, GALACTIC, SUPER_GALACTIC, GEOGRAPHIC]    |             EQUATORIAL.ICRS |
@@ -61,7 +59,7 @@ The different options are the following :
 | debug         | Mode debug                                     | Either true or false|          false |
 
 <a name="mlite_navigation_options"/>
-#### 1.3.1.2 - Navigation options
+### 1.3.2 - Navigation options
 | Key           | Description                                    | Expected value      | Default value  |
 | ------------- |:----------------------------------------------:| -------------------:|---------------:|
 | initTarget    | The initial position when Mizar starts         |An array with coordinates (latitude, longitude and rotation around North pole) in decimal degrees in the defined coordinate system |           [0,0,0]|
@@ -71,15 +69,15 @@ The different options are the following :
 | inertia       | Use the inertia effect of the globe            | Either true or false |         false |
 
 <a name="mlite_stats"/>
-#### 1.3.1.3 - Stats
+### 1.3.3 - Stats
 | Key           | Description                                    | Expected value      | Default value  |
 | ------------- |:----------------------------------------------:| -------------------:|---------------:|
 | verbose       | Verbose mode                                   |Either true or false | false          |
 | visible       | Is visible                                     | Either true or false| false          |
 
 <a name="mlite_services"/>
-### 1.3.2 - Basic Services
-A lot of services are defined in SITools2. As below, the list of available services
+## 1.4 - Basic Services
+As below, the list of available services
 
 | Service                                       | Description                         |
 | --------------------------------------------- | -----------------------------------:|
@@ -90,7 +88,7 @@ A lot of services are defined in SITools2. As below, the list of available servi
 | Context sharing                               | Returns the user's context                            |
 |Interconnection between applications using SAMP| Returns data as GeoJSON                     |
 
-#### 1.3.2.1 - Name resolver
+### 1.4.1 - Name resolver
 The following code adds a name resolver in the current coordinate system.
 ```
 var mizar = new MizarWidget('#mizarWidget-div', options);
@@ -110,7 +108,7 @@ var serviceID = mizar.addService(parser,{
 | zoomFov       | Fov to reach in degrees                        | a float number > 0  |           15   |
 | duration      | Time in seconds to reach the expected FOV      | a int > 0           |           3000 |
 
-#### 1.3.2.2 - Reverse Name resolver
+### 1.4.2 - Reverse Name resolver
 The following code adds a reverse name resolver in the current coordinate system.
 ```
 var mizar = new MizarWidget('#mizarWidget-div', options);
@@ -126,7 +124,7 @@ var serviceID = mizar.addService(parser,{
 | type          | Structure type                                 | service             |                |
 | url           | Service URL with the template of {longitude, latitude, coordinateSystem, radius}| String |                |
 
-#### 1.3.2.3 - Coverage service
+### 1.4.3 - Coverage service
 The following code computes the service of several layers coverage.
 ```
 var mizar = new MizarWidget('#mizarWidget-div', options);
@@ -143,7 +141,7 @@ var serviceID = mizar.addService(parser,{
 | type          | Structure type                                 | service             |                |
 | url           | Service URL with the template of {urls}. Each url is separated by a ";"| String |                |
 
-#### 1.3.2.4 - Solar objects
+### 1.4.4 - Solar objects
 The following code adds solar objects position for a given FOV and date.
 ```
 var mizar = new MizarWidget('#mizarWidget-div', options);
@@ -160,7 +158,7 @@ var serviceID = mizar.addService(parser,{
 | type          | Structure type                                 | service             |                |
 | url           | Service URL with the template of {longitude, latitude, radius, coordinateSystem}| String |                |
 
-#### 1.3.2.5 - ContextSharing
+### 1.4.5 - ContextSharing
 The following code compute a cut of a Healpix in a selected area.
 ```
 var mizar = new MizarWidget('#mizarWidget-div', options);
@@ -177,10 +175,10 @@ var serviceID = mizar.addService(parser,{
 | url           | an URL with parameters                     | String              |                |
 
 
-#### 1.3.2.6 - SAMP
+### 1.4.6 - SAMP
 TODO
 
-#### 1.3.2.7 - Handling services
+### 1.4.7 - Handling services
 ```
 var mizar = new MizarWidget('#mizarWidget-div', options);
 var serviceID = mizar.addService(parser,{
@@ -192,7 +190,7 @@ service.put({key=value [,key=value]}};
 var result = service.get();
 ```
 
-### 1.3.3 - UWS Services
+## 1.5 - UWS Services
 
 A lot of services are defined in SITools2. As below, the list of available services
 
@@ -201,7 +199,7 @@ A lot of services are defined in SITools2. As below, the list of available servi
 | Cut out                                       | Returns an image (FITS or JPEG) from a FITS image and a shape                              |
 | Healpix cut                                   | Returns an image (FITS or JPEG) from a Halpix files                          |
 
-#### 1.3.3.1 - Cut out
+### 1.5.1 - Cut out
 The following code compute a cut of an image in a selected area.
 ```
 var mizar = new MizarWidget('#mizarWidget-div', options);
@@ -218,7 +216,7 @@ var uwsID = mizar.addService(parser,{
 | type          | Structure type                                 | uws                 |                |
 | url           | an URL with UWS parameters                     | String              |                |
 
-#### 1.3.3.2 - Healpix cut
+### 1.5.2 - Healpix cut
 The following code compute a cut of a Healpix in a selected area.
 ```
 var mizar = new MizarWidget('#mizarWidget-div', options);
@@ -234,7 +232,7 @@ var uwsID = mizar.addService(parser,{
 | type          | Structure type                                 | uws                 |                |
 | url           | an URL with UWS parameters                     | String              |                |
 
-#### 1.3.3.3 - Handling services
+### 1.5.3 - Handling services
 ```
 var mizar = new MizarWidget('#mizarWidget-div', options);
 var uwsID = mizar.addService(parser,{
@@ -247,7 +245,7 @@ var status = service.getStatus();
 var result = service.get();
 ```
 
-### 1.3.4 - Layers
+## 1.6 - Layers
 Five types of layers are available with Mizar : 
 * OpenSearch layer : Must be used if you want to display overlays with a number of records > 10000. The openSearch layer allows clients to search data on the server according to Healpix index and order numbers.
 * GeoJson layer : Must be used if you want to load the whole file in memory to display overlay. Since it's loaded in memory, there could be some performance issues when the number of loaded features is more than 10000.
@@ -256,7 +254,7 @@ Five types of layers are available with Mizar :
 * Planet layers : Layers which used to represent planet raster data, based on WMS service.
 
 <a name="openSearch_layer"/>
-#### 1.3.4.1 - OpenSearch layer
+### 1.6.1 - OpenSearch layer
 To add an opensearch Layer, use the following command:
 ```
 var openSearchDesc = {
@@ -328,7 +326,7 @@ where the description contains the following properties:
 </table>
 
 <a name="GeoJson_layer"/>
-#### 1.3.4.2 - GeoJson layer
+### 1.6.2 - GeoJson layer
 To add a GeoJson Layer, use the following command: <br/>
 ```
 var geoJsonDesc = {
@@ -411,7 +409,7 @@ To load a basic JSON file in Mizar as a GeoJSON layer, the "data" property is de
 </table>
 
 <a name="HIPS_layer"/>
-#### 1.3.4.3 - HIPS layer
+### 1.6.3 - HIPS layer
 To add a HIPS Layer, use the following command:
 ```
 var myHipsLayerDesc = {
@@ -481,9 +479,9 @@ where the available options are the following:
 </table>
 
 <a name="background_layer"/>
-#### 1.3.4.4 - Background layer
+### 1.6.4 - Background layer
 <a name="set_a_predefined_background_survey"/>
-##### 1.3.4.4.1 - Set a predefined background survey
+#### 1.6.4.1 - Set a predefined background survey
 There are several background surveys that are predefined by Mizar, which you can find in "data/backgroundSurveys.json".
 
 To set a background survey with Mizar, use the following command :
@@ -511,7 +509,7 @@ Where `surveyName` can be :
 * K DR4-23Ghz-13mm 
 
 <a name="set_a_custom_background_survey"/>
-##### 1.3.4.4.2 - Set a custom background survey
+#### 1.6.4.2 - Set a custom background survey
 To set a custom background survey, use the following command:
 ```
 var customSurveyDescription = {
@@ -571,7 +569,7 @@ where the description options are described as below :
 </table>
 
 <a name="add_grid_information"/>
-#### 1.3.4.5 - Add grid information
+### 1.6.5 - Add grid information
 In addition to data, adaptative grid information can be displayed as below: <br/>
 ```
 var gridDesc = {
@@ -627,7 +625,7 @@ The grid description options are described in the following table:
 </table>
 
 <a name="planet_layers"/>
-#### 1.3.4.5 Planet layers
+### 1.6.6 Planet layers
 
 By default Mizar provides 2 planet layers : "Mars" & "Earth".
 To view the planet layer use: `mizar.viewPlanet(planetName);` where planet name is "Mars" or "Earth".<br/>
@@ -764,7 +762,7 @@ To vizualize the planet, you must define WMS layers which could be described wit
 For more details see: [Mars example](http://demonstrator.telespazio.com/mizar/examples/Mars.html)
 
 <a name="moc_layer"/>
-#### 1.3.4.6 - MOC layer
+### 1.6.7 - MOC layer
 In addition to data, a MOC in ICRS reference frame can be displayed as below: <br/>
 ```
 var mocDesc = {
