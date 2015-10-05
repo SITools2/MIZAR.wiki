@@ -247,6 +247,8 @@ var status = service.getStatus();
 var result = service.get();
 ```
 
+### 1.3.4 - Layers
+
 Some of these services must be defined on layer initialization in "availableServices" parameter, such as: 
  * OpenSearch : used to filter the open search results
  * Moc : used to show(if it possible) the coverage(moc) layer for the given open search layer
@@ -263,17 +265,7 @@ mizar.addLayer({
 });
 ```
 
-#### 1.3.3.3 - Handling services
-```
-var mizar = new MizarWidget('#mizarWidget-div', options);
-var serviceID = mizar.addService(parser,{
-    "type": "service",
-    "Url":  "....",
-});
 
-serviceID.put({key=value [,key=value]}};
-var result = serviceID.get();
-```
 <a name="mlite_set_the_GUI_elements"/>
 ### 1.3.2 - Set the GUI elements
 When embedding Mizar in the web page, it is possible to show or hide some GUI elements. 
