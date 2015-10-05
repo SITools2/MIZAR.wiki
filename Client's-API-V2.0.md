@@ -84,20 +84,137 @@ A lot of services are defined in SITools2. As below, the list of available servi
 | Service                                       | Description                         |
 | --------------------------------------------- | -----------------------------------:|
 | Name resolver                                 | Returns the position according to a name. The position is expressed in the current coordinate system |
-| Reverse name resolver                         | Returns the name according to a position given in a coordinate system                 |
-| Moc service                                   | coverageService                     |
-| Solar objects                                 | solarObjects                        |
-| Cut out                                       | cutOut                              |
-| Healpix cut                                   | healpixCut                          |
-| Context sharing                               | shortener                           |
-|Interconnection between applications using SAMP| votable2geojson                     |
+| Reverse name resolver                         | Returns the name according to a given position in a coordinate system                 |
+| Coverage service                              | Returns the intersection of several MOC |
+| Solar objects                                 | Returns solar objects according to both a given position and date. The position is expressed in the current coordinate system                        |
+| Cut out                                       | Returns an image (FITS or JPEG) from a FITS image and a shape                              |
+| Healpix cut                                   | Returns an image (FITS or JPEG) from a Halpix files                          |
+| Context sharing                               | Returns the user's context                            |
+|Interconnection between applications using SAMP| Returns data as GeoJSON                     |
 
-Example:
+#### 1.3.2.1 - Name resolver
+The following code adds a name resolver in the current coordinate system.
 ```
-"nameResolver": {
-    "baseUrl" : "http://demonstrator.telespazio.com/sitools/project/mizar/plugin/nameResolver"
-}
+var mizar = new MizarWidget('#mizarWidget-div', options);
+var serviceID = mizar.addService(parser,{
+    "type": "service",
+    "Url":  "....",
+    "zoomFov" : 15,
+    "duration" : 3000
+});
 ```
+
+| Key           | Description                                    | Expected value      | Default value  |
+| ------------- |:----------------------------------------------:| -------------------:|---------------:|
+| parser        | The objet to transform the output from the service URL to GeoJSON |  |                |
+| type          | Structure type                                 | service             |                |
+| url           | Service URL with the template of {name}        | String              | CDS,IMCCE,inernal for sky mode  |
+| zoomFov       | Fov to reach in degrees                        | a float number > 0  |           15   |
+| duration      | Time in seconds to reach the expected FOV      | a int > 0           |           3000 |
+
+#### 1.3.2.2 - Reverse Name resolver
+The following code adds a reverse name resolver in the current coordinate system.
+```
+var mizar = new MizarWidget('#mizarWidget-div', options);
+var serviceID = mizar.addService(parser,{
+    "type": "service",
+    "Url":  "....",
+});
+```
+
+| Key           | Description                                    | Expected value      | Default value  |
+| ------------- |:----------------------------------------------:| -------------------:|---------------:|
+| parser        | The objet to transform the output from the service URL to GeoJSON |  |                |
+| type          | Structure type                                 | service             |                |
+| url           | Service URL with the template of {longitude, latitude, coordinateSystem, radius}| String |                |
+
+#### 1.3.2.3 - Coverage service
+The following code computes the service of several layers coverage.
+```
+var mizar = new MizarWidget('#mizarWidget-div', options);
+var serviceID = mizar.addService(parser,{
+    "type": "service",
+    "name": "coverageService",
+    "Url":  "....",
+});
+```
+
+| Key           | Description                                    | Expected value      | Default value  |
+| ------------- |:----------------------------------------------:| -------------------:|---------------:|
+| parser        | The objet to transform the output from the service URL to GeoJSON |  NULL|              NULL  |
+| type          | Structure type                                 | service             |                |
+| url           | Service URL with the template of {urls}. Each url is separated by a ";"| String |                |
+
+#### 1.3.2.4 - Solar objects
+The following code adds solar objects position for a given FOV and date.
+```
+var mizar = new MizarWidget('#mizarWidget-div', options);
+var serviceID = mizar.addService(parser,{
+    "type": "service",
+    "ID": "solarObjects",
+    "Url":  "....",
+});
+```
+
+| Key           | Description                                    | Expected value      | Default value  |
+| ------------- |:----------------------------------------------:| -------------------:|---------------:|
+| parser        | The objet to transform the output from the service URL to GeoJSON |  |                |
+| type          | Structure type                                 | service             |                |
+| url           | Service URL with the template of {longitude, latitude, radius, coordinateSystem}| String |                |
+
+#### 1.3.2.5 - Cut out
+The following code compute a cut of an image in a selected area.
+```
+var mizar = new MizarWidget('#mizarWidget-div', options);
+var uwsID = mizar.addService(parser,{
+    "type": "uws",
+    "ID": "cutOut",
+    "Url":  "....",
+});
+```
+
+| Key           | Description                                    | Expected value      | Default value  |
+| ------------- |:----------------------------------------------:| -------------------:|---------------:|
+| parser        | The objet to transform the UWS output to GeoJSON |                   |                |
+| type          | Structure type                                 | uws                 |                |
+| url           | an URL with UWS parameters                     | String              |                |
+
+#### 1.3.2.6 - Healpix cut
+The following code compute a cut of a Healpix in a selected area.
+```
+var mizar = new MizarWidget('#mizarWidget-div', options);
+var uwsID = mizar.addService(parser,{
+    "type": "uws",
+    "Url":  "....",
+});
+```
+
+| Key           | Description                                    | Expected value      | Default value  |
+| ------------- |:----------------------------------------------:| -------------------:|---------------:|
+| parser        | The objet to transform the UWS output to GeoJSON |                   |                |
+| type          | Structure type                                 | uws                 |                |
+| url           | an URL with UWS parameters                     | String              |                |
+
+#### 1.3.2.7 - ContextSharing
+The following code compute a cut of a Healpix in a selected area.
+```
+var mizar = new MizarWidget('#mizarWidget-div', options);
+var serviceID = mizar.addService(parser,{
+    "type": "service",
+    "Url":  "....",
+});
+```
+
+| Key           | Description                                    | Expected value      | Default value  |
+| ------------- |:----------------------------------------------:| -------------------:|---------------:|
+| parser        | The objet to transform the output service URL to the right format|   |                |
+| type          | Structure type                                 | uws                 |                |
+| url           | an URL with UWS parameters                     | String              |                |
+
+#### 1.3.2.7 - SAMP
+TODO
+
+
 
 Some of these services must be defined on layer initialization in "availableServices" parameter, such as: 
  * OpenSearch : used to filter the open search results
