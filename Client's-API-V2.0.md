@@ -936,3 +936,74 @@ A MOC example:
  2037312,2037313,2037315,2037324,2037328,2037329]
 }
 ```
+
+<a name="operations_on_layers"/>
+#### 1.3.4.7 Operations on layers
+
+<a name="get_all_layers"/>
+##### 1.3.4.7.1 - Get all layers
+To get all layers, use the following method : `mizar.getLayers()`
+
+<a name="get_layer"/>
+##### 1.3.4.7.2 - Get layer
+To get a single layer, use `mizar.getLayer(layerID)` where layerID is the ID that is returned when the layer is added.
+
+<a name="get_all_observations_from_a_layer"/>
+##### 1.3.4.7.3 - Get all observations from a layer
+To get all observations from a layer, use the following method : `mizar.getLayer(layerName).features`
+
+<a name="remove_a_layer"/>
+#### 1.3.4.7.4 - Remove a layer
+To remove a layer, use the following method: `mizar.removeLayer(layer)`
+
+<a name="remove_observation_from_a_layer"/>
+#### 1.3.4.7.5 - Remove observation from a layer
+To remove the given observation from layer use : `layer.removeFeature(observation)`<br/>
+This method is only available for GeoJSON layer.<br/>
+
+<a name="get_metadata_from_an_observation"/>
+#### 1.3.4.7.6 - Get metadata from an observation
+Each observation extracted from layer has `properties` object containing all available metadata.
+
+<a name="handle_opacity"/>
+##### 1.3.4.7.7 - Handle opacity
+To change opacity of the given layer use `layer.opacity(value)`, where value must be in range [0, 1].
+
+<a name="handle_visibility"/>
+##### 1.3.4.7.8 - Handle visibility
+To change visibility of the given layer use `layer.visible(boolean)`.
+
+<a name="highlight_a_shape"/>
+##### 1.3.4.7.9 - Highlight a shape
+This feature allows to hightlight a shape (point or polygon) by calling the following method `mizar.highlightObservation(featureData, options)` where: <br/>
+* featureData is an object containing : feature and layer.
+* options: Is an object containing highlight options:
+  - isExclusive : Boolean indicating if Mizar has to blur already selected observations before highligting the given one.
+  - color : The color of highlight
+
+For more details see [Explorer example](http://demonstrator.telespazio.com/mizar/examples/explorer.html)
+
+<a name="request_MOC_for_an_existing_layer"/>
+##### 1.3.4.7.10 - Request MOC for an existing layer
+`mizar.requestMoc(layer,callback)`
+where callback is a function to be called on success or fail of moc computation.
+The function gets passed one argument: mocLayer(null if no moc exists for the given layer);
+Once moc retrieved you can change its visibility like any other layer.
+
+For more details see [Moc example](http://demonstrator.telespazio.com/mizar/examples/moc.html)
+
+<a name="xMatch_several_MOCs"/>
+##### 1.3.4.7.11 - xMatch several MOCs
+`var intersectionLayer = mizar.xMatch(layerArray)`
+where layerArray is array of layers containing the MOC(not MOC layers themselves), which you want to intersect.
+
+For more details see [Moc example](http://demonstrator.telespazio.com/mizar/examples/moc.html)
+
+<a name="Request_remove_FITS"/>
+##### 1.3.4.7.12 - Request/remove FITS
+To request/remove fits of/from the given observation you should use these two snippets:<br/>
+`mizar.requestFits(featureData)` : to request<br/>
+`mizar.removeFits(featureData)` : to remove,<br/>
+where `featureData` is an object containing : feature and layer.
+
+For more details see [Explorer example](http://demonstrator.telespazio.com/mizar/examples/explorer.html)
