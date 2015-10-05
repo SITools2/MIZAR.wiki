@@ -1318,7 +1318,7 @@ where the description options are described as below :
 </table>
 
 <a name="mlite_add_grid_information"/>
-### 1.3.6.5 - Add grid information
+#### 1.3.6.5 - Add grid information
 In addition to data, adaptative grid information can be displayed as below: <br/>
 ```
 var gridDesc = {
@@ -1374,7 +1374,7 @@ The grid description options are described in the following table:
 </table>
 
 <a name="mlite_planet_layers"/>
-### 1.3.6.6 Planet layers
+#### 1.3.6.6 Planet layers
 
 By default Mizar provides 2 planet layers : "Mars" & "Earth".
 To view the planet layer use: `mizar.viewPlanet(planetName);` where planet name is "Mars" or "Earth".<br/>
@@ -1511,7 +1511,7 @@ To vizualize the planet, you must define WMS layers which could be described wit
 For more details see: [Mars example](http://demonstrator.telespazio.com/mizar/examples/Mars.html)
 
 <a name="mlite_moc_layer"/>
-### 1.3.6.7 - MOC layer
+#### 1.3.6.7 - MOC layer
 In addition to data, a MOC in ICRS reference frame can be displayed as below: <br/>
 ```
 var mocDesc = {
