@@ -34,11 +34,10 @@ This JavaScript will let you to create your own instance of Mizar bound to a giv
 Insert the embedding code in your web page. 
 ```
 var options = {
-    "coordSystem": "EQ",
+    "coordSystem": "EQUATORIAL.ICRS",
     "stats": {
         "visible": true
     },
-    "sitoolsBaseUrl": "http://demonstrator.telespazio.com/sitools",
     "navigation": {
         "initTarget": [0,0],
         "initFov": 20,
@@ -60,8 +59,8 @@ The different options are the following :
 ### 1.3.1.1 - Basic options
 | Key           | Description                                    | Expected value      | Default value  |
 | ------------- |:----------------------------------------------:| -------------------:|---------------:|
-| coordSystem   | The initial coordinate system                  | Either EQ or GAL    |             EQ |
-| sitoolsBaseUrl| The url to SiTools2 server                     | String              |  http://demonstrator.telespazio.com/sitools |
+| coordSystem   | The initial coordinate system                  | One of these values [ECLIPTIC, EQUATORIAL.ICRS, GALACTIC, SUPER_GALACTIC, GEOGRAPHIC]    |             EQUATORIAL.ICRS |
+| projection    | Projection's name                              | One of these values [NONE, CAR, AIT, AUG, MERC, MOLL] |          NONE |
 | debug         | Mode debug                                     | Either true or false|          false |
 
 <a name="mlite_navigation_options"/>
