@@ -53,7 +53,7 @@ After calling, the variable mizar is the reference to Mizar instance.<br/>
 The different options are the following : 
 
 <a name="mlite_basic_options"/>
-### 1.3.1.1 - Basic options
+#### 1.3.1.1 - Basic options
 | Key           | Description                                    | Expected value      | Default value  |
 | ------------- |:----------------------------------------------:| -------------------:|---------------:|
 | coordSystem   | The initial coordinate system                  | One of these values [ECLIPTIC, EQUATORIAL.ICRS, GALACTIC, SUPER_GALACTIC, GEOGRAPHIC]    |             EQUATORIAL.ICRS |
@@ -61,7 +61,7 @@ The different options are the following :
 | debug         | Mode debug                                     | Either true or false|          false |
 
 <a name="mlite_navigation_options"/>
-### 1.3.1.2 - Navigation options
+#### 1.3.1.2 - Navigation options
 | Key           | Description                                    | Expected value      | Default value  |
 | ------------- |:----------------------------------------------:| -------------------:|---------------:|
 | initTarget    | The initial position when Mizar starts         |An array with coordinates (latitude, longitude and rotation around North pole) in decimal degrees in the defined coordinate system |           [0,0,0]|
@@ -71,21 +71,20 @@ The different options are the following :
 | inertia       | Use the inertia effect of the globe            | Either true or false |         false |
 
 <a name="mlite_stats"/>
-### 1.3.1.3 - Stats
+#### 1.3.1.3 - Stats
 | Key           | Description                                    | Expected value      | Default value  |
 | ------------- |:----------------------------------------------:| -------------------:|---------------:|
 | verbose       | Verbose mode                                   |Either true or false | false          |
 | visible       | Is visible                                     | Either true or false| false          |
 
 <a name="mlite_services"/>
-### 1.3.1.4 - Services
-In order to take the full benefit from using Mizar, there are services which are provided by SiTools2.
-Basically the initialization of "sitoolsBaseUrl" will be sufficient, but if you want to use your own service, it's still possible by defining "baseUrl" property for the following services:
+### 1.3.2 - Services
+A lot of services are defined in SITools2. As below, the list of available services
 
-| Service                                       | Option name                         |
+| Service                                       | Description                         |
 | --------------------------------------------- | -----------------------------------:|
-| Name resolver                                 | nameResolver                        |
-| Reverse name resolver                         | reverseNameResolver                 |
+| Name resolver                                 | Returns the position according to a name. The position is expressed in the current coordinate system |
+| Reverse name resolver                         | Returns the name according to a position given in a coordinate system                 |
 | Moc service                                   | coverageService                     |
 | Solar objects                                 | solarObjects                        |
 | Cut out                                       | cutOut                              |
