@@ -47,7 +47,7 @@ Mizar Widget is a sky visualization tool running in a browser and able to both e
 <a name="embedding_in_a_web_page"/>
 ## 2 - Embedding in a web page
 
-``` 
+```html 
 <!-- you can skip the following line if your page already integrates the jQuery library --> 
 <script type="text/javascript" src="http://voparis-sitools.obspm.fr/sitools/app/api/v1/jquery-1.9.1.min.js" charset="utf-8"></script>
 <!-- insert this snippet where you want MizarWidget viewer to appear and after the loading of jQuery -->
@@ -67,7 +67,7 @@ This JavaScript will let you to create your own instance of Mizar bound to a giv
 <a name="create_a_Mizar_instance"/>
 ### 3.1 - Create a Mizar instance
 Insert the embedding code in your web page. 
-```
+```javascript
 var options = {
     "coordSystem": "EQ",
     "stats": {
@@ -133,9 +133,32 @@ Basically the initialization of "sitoolsBaseUrl" will be sufficient, but if you 
 |Interconnection between applications using SAMP| votable2geojson                     |
 
 Example:
+##### Name Resolver
+You can define your own Name Resolver by specifing a jsObject. 3 Name Resolver are already available :
+
+   - DefaultNameResolver : to use by default
+   - CDSNameResolver : to use when CDS Name Resolver Url is specified
+   - DictionaryNameResolver : to use on Planet Layer
+
+
+```json
+"nameResolver" : {
+    "zoomFov": 2,
+    "jsObject" : "./name_resolver/DefaultNameResolver"
+}
 ```
-"nameResolver": {
-    "baseUrl" : "http://demonstrator.telespazio.com/sitools/project/mizar/plugin/nameResolver"
+```json
+"nameResolver" : {
+    "zoomFov": 2,
+    "jsObject" : "./name_resolver/CDSNameResolver",
+    "baseUrl" : "http://..."
+}
+```
+```json
+"nameResolver" : {
+    "zoomFov": 2,
+    "jsObject" : "./name_resolver/DictionaryNameResolver",
+    "baseUrl" : "http://mizar/mars_resolver.json"
 }
 ```
 
@@ -145,7 +168,7 @@ Some of these services must be defined on layer initialization in "availableServ
  * XMatch : used to extract the common coverage between two layers
 
 Example:
-```
+```javascript
 mizar.addLayer({
     "category": "Image",
     "type": "DynamicOpenSearch",
@@ -205,7 +228,7 @@ Five types of layers are available with Mizar :
 <a name="openSearch_layer"/>
 #### 3.6.1 - OpenSearch layer
 To add an opensearch Layer, use the following command:
-```
+```javascript
 var openSearchDesc = {
     "category": "Herschel-SAG4",
     "type": "DynamicOpenSearch",
@@ -277,7 +300,7 @@ where the description contains the following properties:
 <a name="GeoJson_layer"/>
 #### 3.6.2 - GeoJson layer
 To add a GeoJson Layer, use the following command: <br/>
-```
+```javascript
 var geoJsonDesc = {
     "category": "Other",
     "type": "GeoJSON",
@@ -360,7 +383,7 @@ To load a basic JSON file in Mizar as a GeoJSON layer, the "data" property is de
 <a name="HIPS_layer"/>
 #### 3.6.3 - HIPS layer
 To add a HIPS Layer, use the following command:
-```
+```javascript
 var myHipsLayerDesc = {
     "category": "Image",
     "type": "healpix",
@@ -460,7 +483,7 @@ Where `surveyName` can be :
 <a name="set_a_custom_background_survey"/>
 ##### 3.6.4.2 - Set a custom background survey
 To set a custom background survey, use the following command:
-```
+```javascript
 var customSurveyDescription = {
     "type": "healpix",
     "name": "Planck LFIColor30-44-70",
@@ -520,7 +543,7 @@ where the description options are described as below :
 <a name="add_grid_information"/>
 ### 3.6.5 - Add grid information
 In addition to data, adaptative grid information can be displayed as below: <br/>
-```
+```javascript
 var gridDesc = {
     "category": "Coordinate systems",
     "type": "coordinateGrid",
@@ -579,7 +602,7 @@ The grid description options are described in the following table:
 By default Mizar provides 2 planet layers : "Mars" & "Earth".
 To view the planet layer use: `mizar.viewPlanet(planetName);` where planet name is "Mars" or "Earth".<br/>
 You can also add your custom planet layer with the following snippet:
-```
+```javascript
 var planetDesc = {
     "category": "Planets",
     "type": "Planet",
@@ -606,7 +629,7 @@ mizar.addLayer(planetDesc);
 mizar.viewPlanet("Venus");
 ```
 Or, if the planet layer already exists(the case of : "Mars" & "Earth"), you can add new WMS layer to it by following snippet:
-```
+```javascript
 var marsLayer = mizar.getLayer("Mars");
 var planetDesc = {
    "name": "Mars Mola",
@@ -713,7 +736,7 @@ For more details see: [Mars example](http://demonstrator.telespazio.com/mizar/ex
 <a name="moc_layer"/>
 ### 3.6.7 - MOC layer
 In addition to data, a MOC in ICRS reference frame can be displayed as below: <br/>
-```
+```javascript
 var mocDesc = {
     "category": "Other",
     "type": "Moc",
@@ -759,7 +782,7 @@ The MOC options are described in the following table:
 </table>
 
 A MOC example:
-```
+```json
 {
 "6":[22043,23620,30237,30331,30439,30450],
 "7":[85845,85847,88161,88162,88163,88166,88169,88186,88261,88307,88308,88310,
@@ -957,7 +980,7 @@ For more details see [Explorer example](http://demonstrator.telespazio.com/mizar
 ### 3.8 - Data transfer with SAMP
 
 To benefit SAMP communication between Mizar and other application supporting SAMP protocol you'll need to activate the following GUI's:
-```
+```javascript
 mizar.setSampGui(true);
 mizar.setCategoryGui(true);
 ```
@@ -978,7 +1001,7 @@ Once Mizar is registered, there are several scenarios become available:
 <a name="geojson_representation"/>
 ### 3.8 - How the GeoJSON layer is represented in MIZAR]
 Here is a GeoJSON response :
-```
+```json
 {
    "features": [
         {
@@ -1088,7 +1111,7 @@ Layer:
  * "endLoad" : when layer stopped sending the requests
 
 Example:
-```
+```javascript
 layer.subscribe("features:added", function(featureData){
     // Show received features
     console.log(featureData.features);
@@ -1097,7 +1120,7 @@ layer.subscribe("features:added", function(featureData){
 
 <a name="usage_example"/>
 ## 4 - Usage example
-``` 
+```javascript
 // Init Mizar
 var options = {
     navigation: {
